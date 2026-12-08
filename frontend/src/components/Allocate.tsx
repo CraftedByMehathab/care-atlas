@@ -71,9 +71,12 @@ export default function Allocate(p: Props) {
   const overrides = run?.constraints.overrides ?? [];
   // Before the first plan the choice is held here; afterwards the saved run is the source of truth.
   const [details, setDetails] = useState(false);
+  // The tablet cap and ranking choice stay out of the way unless they are in use.
+  const [showAdvanced, setShowAdvanced] = useState(false);
   const [firstRanking, setFirstRanking] = useState<RankingMode>("need");
   const ranking = run?.constraints.ranking ?? firstRanking;
   const submit = (d = dollars, c: number | null = capOn ? capN : null, o: Override[] = overrides, r: RankingMode = ranking) => p.onRecalculate(Math.round(d * 100), c, o, r);
+  const advanced = showAdvanced || capOn || ranking === "impact";
   const chooseRanking = (r: RankingMode) => {
     if (r === ranking) return;
     if (run) submit(run.budget_cents / 100, run.constraints.max_tablet_tracts, overrides, r);
@@ -141,32 +144,42 @@ export default function Allocate(p: Props) {
               {budgetInvalid ? "Enter zero or a positive dollar amount." : "Zero is valid and funds nothing."}
             </div>
           </div>
+          {advanced ? (
+            <>
           <div className="field">
-            <label>
-              <input type="checkbox" checked={capOn} onChange={(e) => setCapOn(e.target.checked)} disabled={p.locked} /> Cap tablet kit tracts
-            </label>
-            <div className="input-inline">
-              <input aria-label="Maximum tablet kit tracts" inputMode="numeric" value={cap} onChange={(e) => setCap(e.target.value)} disabled={!capOn || p.locked} aria-invalid={capInvalid} />
-              <span className="muted">tracts</span>
-            </div>
-            <div className={`help ${capInvalid ? "err" : ""}`}>{capInvalid ? "Enter a whole number of tracts." : "Keeps the highest-scored tracts; the rest are deferred."}</div>
-          </div>
-          <div className="field">
-            <span className="field-label" id="rank-label">
-              Rank candidates by
-            </span>
-            <div className="seg" role="radiogroup" aria-labelledby="rank-label">
-              <button type="button" role="radio" aria-checked={ranking === "need"} className={ranking === "need" ? "on" : ""} disabled={p.locked || p.calculating} onClick={() => chooseRanking("need")}>
-                Need first
+                <label>
+                  <input type="checkbox" checked={capOn} onChange={(e) => setCapOn(e.target.checked)} disabled={p.locked} /> Cap tablet kit tracts
+                </label>
+                <div className="input-inline">
+                  <input aria-label="Maximum tablet kit tracts" inputMode="numeric" value={cap} onChange={(e) => setCap(e.target.value)} disabled={!capOn || p.locked} aria-invalid={capInvalid} />
+                  <span className="muted">tracts</span>
+                </div>
+                <div className={`help ${capInvalid ? "err" : ""}`}>{capInvalid ? "Enter a whole number of tracts." : "Keeps the highest-scored tracts; the rest are deferred."}</div>
+              </div>
+              <div className="field">
+                <span className="field-label" id="rank-label">
+                  Rank candidates by
+                </span>
+                <div className="seg" role="radiogroup" aria-labelledby="rank-label">
+                  <button type="button" role="radio" aria-checked={ranking === "need"} className={ranking === "need" ? "on" : ""} disabled={p.locked || p.calculating} onClick={() => chooseRanking("need")}>
+                    Need first
+                  </button>
+                  <button type="button" role="radio" aria-checked={ranking === "impact"} className={ranking === "impact" ? "on" : ""} disabled={p.locked || p.calculating} onClick={() => chooseRanking("impact")}>
+                    Impact per dollar
+                  </button>
+                </div>
+                <div className="help">
+                  {ranking === "need" ? "Lowest predicted checkup rate first: where it is worst." : "Most expected added checkups per dollar. Rests on placeholder assumptions."}
+                </div>
+              </div>
+            </>
+          ) : (
+            <div className="field">
+              <button type="button" className="btn btn-sm btn-ghost more" onClick={() => setShowAdvanced(true)}>
+                More options
               </button>
-              <button type="button" role="radio" aria-checked={ranking === "impact"} className={ranking === "impact" ? "on" : ""} disabled={p.locked || p.calculating} onClick={() => chooseRanking("impact")}>
-                Impact per dollar
-              </button>
             </div>
-            <div className="help">
-              {ranking === "need" ? "Lowest predicted checkup rate first: where it is worst." : "Most expected added checkups per dollar. Rests on placeholder assumptions."}
-            </div>
-          </div>
+          )}
           <div className="field field-go">
             <button className="btn btn-primary" disabled={budgetInvalid || capInvalid || p.calculating || p.locked || (!!run && !dirty)}>
               {p.calculating ? "Working…" : run ? "Recalculate" : "Recommend a plan"}
