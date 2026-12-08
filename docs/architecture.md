@@ -73,7 +73,7 @@ sequenceDiagram
 - Follow a proposal or allocation from its artifact URI to the Discovery snapshot, query, tract row and source table. For a tablet estimate, check the ACS device and connectivity evidence and the allocation's reason codes. Cellular-only household counts cannot establish usable coverage at a proposed delivery location, so tablet candidates stay conditional until coverage is verified. The allocation includes integer-cent totals and reconciles spending plus the remaining balance with the budget.
 - The equity audit compares funded tracts with the covered Mississippi sample after allocation. It records both denominators, the percentage-point differences and a reason if the funded cohort is empty. Audit demographics stay outside the ranking and model inputs.
 
-The demo pairs the live BigQuery ML explanation in the Track 2 planner with the saved evidence, deterministic allocation and cited export for the same tract in Atlas. [Worked demo](run-guide.md#demo-the-checkup-gap-to-grant-calculation)
+The demo pairs the live BigQuery ML explanation in the Track 2 planner with the saved evidence, deterministic allocation and cited export for the same tract in Atlas. [Project differentiator and worked example](differentiator.md)
 
 ## Sessions, artifacts and identity
 
