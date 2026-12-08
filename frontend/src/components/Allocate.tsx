@@ -413,11 +413,11 @@ export default function Allocate(p: Props) {
                     <th scope="col" className="num">Cost</th>
                     {showImpact && (
                       <>
-                    <th scope="col" className="num" title="Adults in the households reached, assuming one household per location or kit.">Adults reached <Tag kind="fixture">Estimate</Tag></th>
-                        <th scope="col" className="num" title="Expected additional adults with a yearly checkup, per year. A placeholder assumption with its range, not a finding.">Added checkups / yr <Tag kind="fixture">Placeholder assumptions</Tag></th>
+                    <th scope="col" className="num" title="Adults in the households reached, assuming one household per location or kit.">Adults reached (est.)</th>
+                        <th scope="col" className="num" title="Expected additional adults with a yearly checkup, per year. A placeholder assumption with its range, not a finding.">Added checkups / yr (est.)</th>
                       </>
                     )}
-                    <th scope="col" className="num" title="Predicted share of adults with a routine checkup, and how far that is from the state rate.">Predicted checkup rate <Tag kind="predicted" /></th>
+                    <th scope="col" className="num" title="Predicted share of adults with a routine checkup, and how far that is from the state rate.">Predicted checkup rate</th>
                     <th scope="col">Your call</th>
                   </tr>
                 </thead>

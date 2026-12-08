@@ -273,12 +273,9 @@ export default function Workspace() {
   }, [phase, planView, selRow, run]);
 
   const context = [
-    scenario ? `${scenario.scenario_id}` : "Opening scenario",
-    run ? `${run.run_id} · ${usdShort(run.budget_cents)}${run.constraints.max_tablet_tracts !== null ? ` · cap ${run.constraints.max_tablet_tracts}` : ""}` : null,
+    run ? `${usdShort(run.budget_cents)} plan${run.constraints.max_tablet_tracts !== null ? `, cap ${run.constraints.max_tablet_tracts}` : ""}` : "No plan yet",
     selRow ? `${selRow.inputs.tract_label}, ${selRow.inputs.county_name}` : "no tract selected",
-  ]
-    .filter(Boolean)
-    .join(" · ");
+  ].join(" · ");
 
   const guide = GUIDE[`${phase}:${phase === "plan" ? planView : evalView}`];
   const go = (target: string) => {
@@ -328,18 +325,13 @@ export default function Workspace() {
             <i>Budget</i> <b>{run ? usd(run.budget_cents) : "not set yet"}</b>
             {locked ? " · frozen" : ""}
           </span>
-          <span className="keep" title="Scenario and saved run">
-            <i>Scenario</i>{" "}
-            <span className="mono">
-              {scenario?.scenario_id ?? "…"} · {run?.run_id ?? "no plan yet"}
+          {scenario?.source_evaluation_id && (
+            <span className="keep" title="This scenario revises an earlier evaluation">
+              <i>Revises</i> <span className="mono">{scenario.source_evaluation_id}</span>
             </span>
-            {scenario?.source_evaluation_id ? ` · revises ${scenario.source_evaluation_id}` : ""}
-          </span>
+          )}
           <span className="keep" title="Geographic scope: 65 census tracts in six Mississippi counties">
             <i>Scope</i> Mississippi · 6 counties · 65 tracts
-          </span>
-          <span title="Program context">
-            <i>Program</i> Digital healthcare access grant
           </span>
         </div>
         <div className="top-end">
