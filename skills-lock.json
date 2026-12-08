@@ -1,0 +1,166 @@
+{
+  "skills": {
+    "adk-agent-builder": {
+      "commit": "0a9d8462238ecf67f07b2558cb9964bd186a8558",
+      "computedHash": "3dccd3a5d385161fbfeeece048f9579a01d167a6e55e5102ee325f9876123745",
+      "skillPath": ".agents/skills/adk-agent-builder/SKILL.md",
+      "source": "google/adk-python",
+      "sourceType": "github"
+    },
+    "adk-architecture": {
+      "commit": "0a9d8462238ecf67f07b2558cb9964bd186a8558",
+      "computedHash": "81cde9a82ad79202803cc1b6e5bd3441635ae3411262728bc49076c137cff431",
+      "skillPath": ".agents/skills/adk-architecture/SKILL.md",
+      "source": "google/adk-python",
+      "sourceType": "github"
+    },
+    "adk-bot-review": {
+      "commit": "4beb68c9f5846876ee419be67582f258a3fd9a8e",
+      "computedHash": "a56318224474405e85b0694b105621acd6718df840a9dc4357f7518222acb074",
+      "skillPath": ".agents/skills/adk-bot-review/SKILL.md",
+      "source": "google/adk-docs",
+      "sourceType": "github"
+    },
+    "adk-debug": {
+      "commit": "0a9d8462238ecf67f07b2558cb9964bd186a8558",
+      "computedHash": "a478fc8afea41b354d52de6377dfed24c5ebc5ae85e84c82dca09364c92f3cb9",
+      "skillPath": ".agents/skills/adk-debug/SKILL.md",
+      "source": "google/adk-python",
+      "sourceType": "github"
+    },
+    "adk-git": {
+      "commit": "0a9d8462238ecf67f07b2558cb9964bd186a8558",
+      "computedHash": "f3d20b0008c5042a901c79a8a7232c6bc1995a43b7da65fdee68de95d17fea19",
+      "skillPath": ".agents/skills/adk-git/SKILL.md",
+      "source": "google/adk-python",
+      "sourceType": "github"
+    },
+    "adk-review": {
+      "commit": "0a9d8462238ecf67f07b2558cb9964bd186a8558",
+      "computedHash": "0b1a6e1e02fc7a3b73d110bfadd032e07e88ab7aeb43302d538e7002695a59e5",
+      "skillPath": ".agents/skills/adk-review/SKILL.md",
+      "source": "google/adk-python",
+      "sourceType": "github"
+    },
+    "adk-sample-creator": {
+      "commit": "0a9d8462238ecf67f07b2558cb9964bd186a8558",
+      "computedHash": "9153cd12a40a0398c3ea539fceb448f50efc83eb16c62e376be37b6111935ab3",
+      "skillPath": ".agents/skills/adk-sample-creator/SKILL.md",
+      "source": "google/adk-python",
+      "sourceType": "github"
+    },
+    "adk-setup": {
+      "commit": "0a9d8462238ecf67f07b2558cb9964bd186a8558",
+      "computedHash": "10f91992d325a99f428c2b982b652117efda8c6f1c1119c1f19f4d4f3d9320b6",
+      "skillPath": ".agents/skills/adk-setup/SKILL.md",
+      "source": "google/adk-python",
+      "sourceType": "github"
+    },
+    "adk-style": {
+      "commit": "0a9d8462238ecf67f07b2558cb9964bd186a8558",
+      "computedHash": "0534f55ec2ca7e51aefb763e772e98cd7360f47e6f2e9e0965795bcf7292c999",
+      "skillPath": ".agents/skills/adk-style/SKILL.md",
+      "source": "google/adk-python",
+      "sourceType": "github"
+    },
+    "adk-unit-design": {
+      "commit": "0a9d8462238ecf67f07b2558cb9964bd186a8558",
+      "computedHash": "46c06a807100d1a2185ef4bdfe12b8b98ff232ff374d6d121a2aacf40b4fe1fc",
+      "skillPath": ".agents/skills/adk-unit-design/SKILL.md",
+      "source": "google/adk-python",
+      "sourceType": "github"
+    },
+    "adk-unit-guide": {
+      "commit": "0a9d8462238ecf67f07b2558cb9964bd186a8558",
+      "computedHash": "4885b408179db249aaff955059495e84bb9645da1aa736162545c3ac50cb6c45",
+      "skillPath": ".agents/skills/adk-unit-guide/SKILL.md",
+      "source": "google/adk-python",
+      "sourceType": "github"
+    },
+    "adk-verify-snippets": {
+      "commit": "0a9d8462238ecf67f07b2558cb9964bd186a8558",
+      "computedHash": "e68f3c8590a476d00c635ec811f0febf7c4f9131a59579eaa8b8042d60363d15",
+      "skillPath": ".agents/skills/adk-verify-snippets/SKILL.md",
+      "source": "google/adk-python",
+      "sourceType": "github"
+    },
+    "api-reference-audit": {
+      "commit": "4beb68c9f5846876ee419be67582f258a3fd9a8e",
+      "computedHash": "88bba2531dcbdb2a3185286630bf64097766059c0aeef58cca82b0d8215ea20a",
+      "skillPath": ".agents/skills/api-reference-audit/SKILL.md",
+      "source": "google/adk-docs",
+      "sourceType": "github"
+    },
+    "bigquery-basics": {
+      "commit": "7ed844c6ea4113a9a845657bf83078254a5de22f",
+      "computedHash": "a0655f7b51372cf95643a88964e82466e5a4e2c51543b8b0c3d7229a70f5bcae",
+      "skillPath": "skills/cloud/bigquery-basics/SKILL.md",
+      "source": "google/skills",
+      "sourceType": "github"
+    },
+    "google-agents-cli-adk-code": {
+      "commit": "75e3caa3ef729da3bcde6bf3cb8f572f2bd47f4d",
+      "computedHash": "e53182177a022bb544455dac0bef4900b0c4d1f87e1ce3310f755fde9beab8b9",
+      "skillPath": "skills/google-agents-cli-adk-code/SKILL.md",
+      "source": "google/agents-cli",
+      "sourceType": "github"
+    },
+    "google-agents-cli-deploy": {
+      "commit": "75e3caa3ef729da3bcde6bf3cb8f572f2bd47f4d",
+      "computedHash": "61ec01f1542fd5c058725127ee9b7b7c51f13950cbfaff4b0edd70438c579afc",
+      "skillPath": "skills/google-agents-cli-deploy/SKILL.md",
+      "source": "google/agents-cli",
+      "sourceType": "github"
+    },
+    "google-agents-cli-eval": {
+      "commit": "75e3caa3ef729da3bcde6bf3cb8f572f2bd47f4d",
+      "computedHash": "b84e9ff8240007ac1675180077b8e9eb2e4d435bf48b7fd89bdc7b63b0959e01",
+      "skillPath": "skills/google-agents-cli-eval/SKILL.md",
+      "source": "google/agents-cli",
+      "sourceType": "github"
+    },
+    "google-agents-cli-observability": {
+      "commit": "75e3caa3ef729da3bcde6bf3cb8f572f2bd47f4d",
+      "computedHash": "47f83f68d3b1c43bcbdce7f81ed1a99364d2440ea136a15fc059ce90a5a7bc47",
+      "skillPath": "skills/google-agents-cli-observability/SKILL.md",
+      "source": "google/agents-cli",
+      "sourceType": "github"
+    },
+    "google-agents-cli-publish": {
+      "commit": "75e3caa3ef729da3bcde6bf3cb8f572f2bd47f4d",
+      "computedHash": "8549cc1619ec2f3697750fc52f41991f026251d247d85acfc46f5aa2fa88c51f",
+      "skillPath": "skills/google-agents-cli-publish/SKILL.md",
+      "source": "google/agents-cli",
+      "sourceType": "github"
+    },
+    "google-agents-cli-scaffold": {
+      "commit": "75e3caa3ef729da3bcde6bf3cb8f572f2bd47f4d",
+      "computedHash": "d7a054c79c3199c95deac49b106f862d3c74e2633f7781edf4d957cbd3e7c7d5",
+      "skillPath": "skills/google-agents-cli-scaffold/SKILL.md",
+      "source": "google/agents-cli",
+      "sourceType": "github"
+    },
+    "google-agents-cli-workflow": {
+      "commit": "75e3caa3ef729da3bcde6bf3cb8f572f2bd47f4d",
+      "computedHash": "7549342176d02b9f3fbb7e0927332b19c5e30b073efe6c2c38e292c8b9361d80",
+      "skillPath": "skills/google-agents-cli-workflow/SKILL.md",
+      "source": "google/agents-cli",
+      "sourceType": "github"
+    },
+    "integration-create": {
+      "commit": "4beb68c9f5846876ee419be67582f258a3fd9a8e",
+      "computedHash": "45692f31a8717e5114cabab49baf3c450a0d6957fb9438d9602577feab59a5ff",
+      "skillPath": ".agents/skills/integration-create/SKILL.md",
+      "source": "google/adk-docs",
+      "sourceType": "github"
+    },
+    "integration-review": {
+      "commit": "4beb68c9f5846876ee419be67582f258a3fd9a8e",
+      "computedHash": "4de34ba273438183f54c04fb31d911ace95463419bc5978e879ec88f03f0e803",
+      "skillPath": ".agents/skills/integration-review/SKILL.md",
+      "source": "google/adk-docs",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

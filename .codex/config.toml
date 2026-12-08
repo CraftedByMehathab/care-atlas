@@ -1,0 +1,10 @@
+[mcp_servers.adk-docs]
+command = "uvx"
+args = [
+    "--from", "mcpdoc",
+    "--with", "mcp<2",
+    "mcpdoc",
+    "--urls", "AgentDevelopmentKit:https://adk.dev/llms.txt",
+    "--transport", "stdio",
+]
+startup_timeout_sec = 60

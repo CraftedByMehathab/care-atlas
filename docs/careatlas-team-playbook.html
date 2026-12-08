@@ -37,13 +37,13 @@
 <div class="scroll" tabindex="0" role="region" aria-label="Delivery sequence"><table><thead><tr><th>When</th><th>Parallel work</th><th>Handoff gate</th></tr></thead><tbody>
 <tr><td>0:00–0:30</td><td>Agree on state, rules, audit cohort and typed fixtures. Data starts load. Agent builds ADK shell. UI builds against fixture responses.</td><td>Freeze v1 contract, name the cloud resources and select contrasting demo cases.</td></tr>
 <tr><td>0:30–1:45</td><td>Data validates tables, trains baseline and supplies sample explanations. Agent builds rules and budget tests, then deploys a stub early. UI wires Discover and Allocate.</td><td>Real tract evidence parses against the same contract as fixtures.</td></tr>
-<tr><td>1:45–3:00</td><td>Connect live scoring, matching, reallocation, audit and memo. Validate cloud identity and errors, then wire the UI to the deployed endpoint.</td><td>One end-to-end run and one follow-up budget change pass in Cloud Run or Agent Runtime.</td></tr>
+<tr><td>1:45–3:00</td><td>Connect live scoring, matching, reallocation, audit and memo. Validate cloud identity and errors, then wire the UI to the deployed endpoint.</td><td>One end-to-end run and one follow-up budget change pass against Atlas on Agent Runtime.</td></tr>
 <tr><td>3:00–4:30</td><td>Run edge cases and rehearse. Once live Plan passes, add the labeled Evaluate prototype. Product owns fixtures and UI, Data reviews definitions and denominators, and Agent checks calculations. Capture metrics and record the live walkthrough.</td><td>Keep the required Plan demo runnable even if optional screens are cut.</td></tr>
 </tbody></table></div>
 </section>
 <section id="architecture">
-<div class="label muted">Agent design</div><h2>One planner, deterministic decisions</h2>
-<p><strong>Ship one Python ADK orchestrator using Gemini.</strong> It interprets the planner’s intent, validates or clarifies scope, routes calls and writes evidence-backed explanations. It reads the active scenario and structured outputs through allowlisted tools. The application owns demo approval and freezes the source snapshot. The model cannot approve, spend, query arbitrary SQL or change the ranking.</p>
+<div class="label muted">Agent design</div><h2>Atlas and its planning specialists</h2>
+<p><strong>Atlas owns the conversation.</strong> It interprets the planner’s intent and delegates to the Evidence, Allocation, Equity and Proposal specialists. All five Python ADK agents run on Google Agent Runtime. Each specialist returns its result to Atlas. Allowlisted tools perform the calculations and retrieve evidence. The application owns explicit demo approval and freezes the run, KPI baselines and targets. The <a href="frontend-backend-contract.md">frontend–backend contract</a> defines how the Next.js workspace submits edits, consumes progress and loads saved runs.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Tool responsibilities"><table><thead><tr><th>Tool or adapter</th><th>Reads → returns</th><th>Testable constraints</th></tr></thead><tbody>
 <tr><td><strong>Discovery &amp; matching</strong><br><code>score_and_match</code> · required custom tool</td><td>BQML explanations, ACS and FCC features, safety-net and closure context → ranked tract evidence, up to three signed drivers, candidate and reason codes.</td><td>Live <code>ML.EXPLAIN_PREDICT</code>, fixed parameterized query, spatial joins without row multiplication, pinned rule version, stable GEOID tie-break. Mark weak or missing evidence.</td></tr>
 <tr><td><strong>Scenario allocation</strong><br><code>allocate</code></td><td>Candidates, budget, costs and eligibility constraints → funded, conditional, deferred or ineligible rows, totals and reasons.</td><td>Compute in integer cents. Recalculate on changes, preserve prior run and enforce every hard cap. Report infeasible minimums and unused dollars explicitly.</td></tr>
@@ -52,12 +52,12 @@
 <tr><td><strong>Performance Evaluator</strong><br><code>evaluate_performance</code> · P1/P2 prototype</td><td>Read-only approved proposal, baseline and targets plus aggregate reported results or labeled fixtures → scorecard, variances, comparable trends and geography/cohort comparisons, evidence gaps and recommendation context.</td><td>Compute in code. Match periods, units, metric definitions and denominators. Surface low coverage and missing metrics. Gemini explains findings and suggests improvements from tool output. Human review precedes any planning revision.</td></tr>
 </tbody></table></div>
 <p>Use BigQuery’s built-in MCP server or Google’s MCP Toolbox for Databases for at least one demonstrated interaction. Scope service identity to required read views and query jobs. Keep writes and broad data access outside the model toolset. Bound query size, result rows and execution time. Version the model, input snapshot, rules and assumption set together.</p>
-<h3>Optional sub-agents after the live release gates pass</h3>
+<h3>Additional reviewers after the live release gates pass</h3>
 <ul>
 <li><strong>Evidence reviewer.</strong> Read-only access to the proposal fact bundle and sources. Flags unsupported claims or missing caveats. Evaluate by seeding an invented claim and checking that it is flagged.</li>
 <li><strong>Impact reviewer.</strong> Consider a separate read-only reviewer after the sprint if independent review is needed. It reads validated KPI deltas and evidence gaps and flags unsupported claims. During the hackathon the same orchestrator handles outcome interpretation and improvement recommendations.</li>
 </ul>
-<p class="muted">Discovery, matching, allocation and equity are tool responsibilities. The proposal writer is a mode of the same planner for the hackathon.</p>
+<p class="muted">The Proposal specialist drafts its memo from the selected run, the equity audit and their cited evidence.</p>
 </section>
 <section id="data">
 <div class="label muted">Data handoff</div><h2>Source tables and shared contracts</h2>
@@ -81,7 +81,7 @@
 <p>Prioritize the five planning tables. The starter snapshot provides historical routine checkup, device and demographic baselines plus modeled broadband availability. Evaluate can later ingest aggregate provider reports for locations connected, devices delivered and spending, usage reports for active subscriptions or devices, and comparable follow-up healthcare utilization for telehealth and routine checkup outcomes. Compare outcomes by geography or eligible cohort only where data are comparable and denominators support reporting.</p>
 <p>Keep the hackathon results fixture separate from source tables. Capture delivery, adoption and outcome indicators separately. A before-and-after difference is descriptive. A causal impact estimate requires a defensible comparison design and compatible longitudinal observations.</p>
 <h3>Proposed v1 handoff</h3>
-<p>Field names below are proposed API aliases. Data and agent owners should agree on mappings to the actual BQML output before integration.</p>
+<p>The sketch below records the data team's proposed fields. Use the <a href="frontend-backend-contract.md">frontend–backend contract</a> for browser-facing payloads. Data and agent owners should agree on mappings to the actual BQML output before integration.</p>
 <pre><code>ScenarioRequest
   scenario_id, state_code="MS", county_fips[], eligible_interventions[]
   budget_cents, cost_assumption_version, rule_version, geographic_caps
@@ -128,7 +128,7 @@ EvaluationResult
 <tr><td>Agent · $2M → $1.4M, then hard caps</td><td>New run, no duplicate projects, pinned prior run, deterministic replay, funded cost plus remainder equals budget, no excluded or unverified projects counted as approved awards. Exercise zero and negative budgets, ties, excluded counties and impossible or unresolved minimums.</td></tr>
 <tr><td>Data + Agent · audit fixture and zero funded</td><td>Independently reproduce shares and percentage-point deltas for a hand-checkable fixture. Coverage is visible, zero denominator yields unavailable and audit columns never appear in model, matching or scoring inputs.</td></tr>
 <tr><td>Product + Agent · approval and performance evaluation</td><td>Approval locks the run, baseline and targets. The 30/50 fixture calculates 60% activation and −20 pp vs. the 80% target. Test missing data, zero denominators, mismatched periods, incomparable cohorts and metric direction. Simulated rows retain their labels in exports and summaries. Recommendations cite metrics and can lead to a linked scenario. Before-and-after changes carry no causal claim.</td></tr>
-<tr><td>Integration · cloud and failure replay</td><td>Demonstrate Python ADK, Google-managed MCP, a custom tool and live BQML explanations from Cloud Run or Agent Runtime. Force timeout or missing data and confirm clear recovery without fabricated evidence or silent fixture substitution.</td></tr>
+<tr><td>Integration · cloud and failure replay</td><td>Demonstrate Python ADK, Google-managed MCP, a custom tool and live BQML explanations from Agent Runtime. Force timeout or missing data and confirm clear recovery without fabricated evidence or silent fixture substitution.</td></tr>
 </tbody></table></div>
 <div class="note sim"><strong>Illustrative Evaluate fixture.</strong> At 90 days, 30 of 50 enrolled households are active (60%) against an 80% target, a −20 percentage-point variance. Recommend checking coverage and onboarding barriers before changing the next allocation. Leave healthcare outcomes pending until compatible follow-up data arrive.</div>
 <h3>Submission checklist</h3>
