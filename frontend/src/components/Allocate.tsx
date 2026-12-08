@@ -133,7 +133,7 @@ export default function Allocate(p: Props) {
             <label htmlFor="budget">{run ? "Grant budget (hypothetical)" : "How much is there to allocate? (hypothetical)"}</label>
             <div className="input-money">
               <span>$</span>
-              <input id="budget" inputMode="numeric" value={budget} onChange={(e) => setBudget(group(e.target.value))} disabled={p.locked} aria-invalid={budgetInvalid} aria-describedby="budget-help" />
+              <input id="budget" inputMode="numeric" value={budget} onChange={(e) => setBudget(group(e.target.value))} disabled={p.locked} aria-invalid={budgetInvalid} aria-describedby={budgetInvalid ? "budget-help" : undefined} title="Zero is valid and funds nothing." />
             </div>
             <div className="presets">
               {PRESETS.map((d) => (
@@ -142,37 +142,37 @@ export default function Allocate(p: Props) {
                 </button>
               ))}
             </div>
-            <div id="budget-help" className={`help ${budgetInvalid ? "err" : ""}`}>
-              {budgetInvalid ? "Enter zero or a positive dollar amount." : "Zero is valid and funds nothing."}
-            </div>
+            {budgetInvalid && (
+              <div id="budget-help" className="help err">
+                Enter zero or a positive dollar amount.
+              </div>
+            )}
           </div>
           {advanced ? (
             <>
           <div className="field">
                 <label>
-                  <input type="checkbox" checked={capOn} onChange={(e) => setCapOn(e.target.checked)} disabled={p.locked} /> Cap tablet kit tracts
+                  <input type="checkbox" checked={capOn} onChange={(e) => setCapOn(e.target.checked)} disabled={p.locked} /> <span title="Keeps the highest-priority tablet tracts; the rest are deferred.">Cap tablet kit tracts</span>
                 </label>
                 <div className="input-inline">
                   <input aria-label="Maximum tablet kit tracts" inputMode="numeric" value={cap} onChange={(e) => setCap(e.target.value)} disabled={!capOn || p.locked} aria-invalid={capInvalid} />
                   <span className="muted">tracts</span>
                 </div>
-                <div className={`help ${capInvalid ? "err" : ""}`}>{capInvalid ? "Enter a whole number of tracts." : "Keeps the highest-scored tracts; the rest are deferred."}</div>
+                {capInvalid && <div className="help err">Enter a whole number of tracts.</div>}
               </div>
               <div className="field">
                 <span className="field-label" id="rank-label">
                   Rank candidates by
                 </span>
                 <div className="seg" role="radiogroup" aria-labelledby="rank-label">
-                  <button type="button" role="radio" aria-checked={ranking === "need"} className={ranking === "need" ? "on" : ""} disabled={p.locked || p.calculating} onClick={() => chooseRanking("need")}>
+                  <button type="button" role="radio" title="Lowest predicted checkup rate first: where it is worst." aria-checked={ranking === "need"} className={ranking === "need" ? "on" : ""} disabled={p.locked || p.calculating} onClick={() => chooseRanking("need")}>
                     Need first
                   </button>
-                  <button type="button" role="radio" aria-checked={ranking === "impact"} className={ranking === "impact" ? "on" : ""} disabled={p.locked || p.calculating} onClick={() => chooseRanking("impact")}>
+                  <button type="button" role="radio" title="Most expected added checkups per dollar. Rests on placeholder assumptions." aria-checked={ranking === "impact"} className={ranking === "impact" ? "on" : ""} disabled={p.locked || p.calculating} onClick={() => chooseRanking("impact")}>
                     Impact per dollar
                   </button>
                 </div>
-                <div className="help">
-                  {ranking === "need" ? "Lowest predicted checkup rate first: where it is worst." : "Most expected added checkups per dollar. Rests on placeholder assumptions."}
-                </div>
+                {ranking === "impact" && <div className="help">Rests on placeholder assumptions.</div>}
               </div>
             </>
           ) : (
@@ -186,9 +186,7 @@ export default function Allocate(p: Props) {
             <button className="btn btn-primary" disabled={budgetInvalid || capInvalid || p.calculating || p.locked || (!!run && !dirty)}>
               {p.calculating ? "Working…" : run ? "Recalculate" : "Recommend a plan"}
             </button>
-            <div className="help">
-              {p.locked ? "This plan is frozen by an approved proposal." : !run ? "The tool recommends; you confirm or adjust." : dirty ? "Saves a new run. Earlier runs stay readable." : "Controls match the saved plan."}
-            </div>
+            {p.locked && <div className="help">Frozen by an approved proposal.</div>}
           </div>
         </form>
       </section>
@@ -438,8 +436,9 @@ export default function Allocate(p: Props) {
                         <td>
                           <span className={`dot dot-${r.intervention}`} />
                           {INTERVENTION_LABELS[r.intervention]}
-                          <span className="sub">
-                            {num(r.units)} {r.intervention === "tablet_kit" ? "kits" : "locations"}
+{" "}
+                          <span className="muted small">
+                            · {num(r.units)} {r.intervention === "tablet_kit" ? "kits" : "locations"}
                           </span>
                         </td>
                         <td>

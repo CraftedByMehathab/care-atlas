@@ -422,3 +422,6 @@ details summary { cursor: pointer; color: var(--teal-dark); }
 
 .context-line { color: var(--ink-2); margin-bottom: 10px; }
 .context-line b { color: var(--ink); }
+
+.field-go { padding-top: 21px; }
+.scenario .more { margin-top: 21px; }
