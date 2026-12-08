@@ -372,7 +372,7 @@ export default function Workspace() {
             <div className="guide">
               <span className="guide-step">{guide.step}</span>
               <p>
-                <b>{guide.ask}</b> {guide.how}
+                <b title={guide.how}>{guide.ask}</b>
               </p>
               {guide.next && (
                 <button className="btn btn-sm" onClick={() => go(guide.next![1])}>
