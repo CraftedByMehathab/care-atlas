@@ -1,6 +1,19 @@
 # Status
 
-**Current phase:** Phase 2 (site header and navigation) is done. Phase 3 (polish and deploy) is next.
+**Current phase:** Phase 3a (accessibility pass and container) is done. Phase 3b (deploy to Cloud Run) is planned and next.
+
+## Phase 3a checks (2026-12-08)
+
+| Check | Result |
+|---|---|
+| `npm run lint`, `format:check`, `typecheck` | Pass |
+| `npm test` | 24 passed |
+| `npm run test:e2e` (adds keyboard reach and focus on `/`, `/signin` and `/dashboard`, and axe on `/signin`) | 66 passed, 3 skipped by width |
+| Lighthouse 13.7.0 accessibility, mobile and desktop presets, production build | 100 on `/`, `/signin` and `/dashboard` (signed in) |
+| `npm run test:e2e` against the `careatlas-web` container | 66 passed, 3 skipped by width |
+| `careatlas-web-migrate` on an empty database | Created `User`, `Account`, `Session` and `VerificationToken` |
+| Runner image | 450 MB, runs as `node`, no `.env` file inside |
+| Migrate image | 2.77 GB, because it carries the full dev install. It only runs as a job. |
 
 ## Phase 2 checks (2026-12-08)
 
@@ -55,10 +68,19 @@
 | 2026-12-08 | The header shows the user's name linking to `/dashboard`. Sign out stays on the dashboard. |
 | 2026-12-08 | Run npm through `nvm use` (Node 24). On Node 22, Vitest's jsdom fails to load with `ERR_REQUIRE_ESM`. |
 
+| 2026-12-08 | The accessibility pass found nothing to fix. Text links keep the browser's default focus outline, which the keyboard test accepts as visible. |
+| 2026-12-08 | Lighthouse stays a manual check recorded here. axe runs in the e2e suite and covers the same rules. |
+| 2026-12-08 | The Docker build pins npm 11.5.1. npm 11.21, in `node:24-slim`, rejects the lockfile for missing optional platform packages under Vite's nested `lightningcss`. Refreshing the lockfile with npm 11.21 fixes it too, but then local npm should be upgraded to match. |
+| 2026-12-08 | One Dockerfile builds the runner and the migrate image, so the runtime image has no Prisma CLI. |
+| 2026-12-08 | Phase 3b deploys to the agent's Qwiklabs project in `us-central1`, on the Cloud Run URL. It is temporary, so the runbook must rebuild from scratch in a new project. |
+| 2026-12-08 | Anyone with a Google account can sign in. The OAuth consent screen is published so sign-in isn't limited to test users. |
+
 ## Open questions
 
+- Two local Postgres containers come from `compose.yaml`: `frontend-postgres-1` (older, holds port 5433, used by every test) and `careatlas-postgres-1` (created by `npm run db:up` after `name: careatlas` was added, no port). Remove one with the owner's go-ahead.
+- Move to a lasting Google Cloud project before the lab project expires. `docs/DEPLOY.md` is written to rebuild there.
+- The frontend–backend contract still describes the post-approval Evaluate fixture and KPI targets and names views Allocate and Equity. Review with the backend owner to align it with the four steps.
 - Project domain for deployment
 - "Proposal" names both step 2 (Atlas's funding proposal) and the specialist that writes the board memo. Consider renaming the specialist, for example to Memo, with the backend owner.
-- Who owns the Cloud Run service and project for the frontend
-- Who creates the Google OAuth client (needed for the manual sign-in check), and whether sign-in is limited to an allowlist of emails or domains
+- Which Google Cloud project owns the OAuth client in `.env.local`. The Cloud Run redirect URI is added there.
 - The root agent guide puts scenario runs and approvals in Firestore. Confirm with the backend owner that PostgreSQL holds only auth data, or agree to move those records to it.

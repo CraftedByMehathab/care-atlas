@@ -1,0 +1,16 @@
+node_modules
+.next
+generated
+.env*
+!.env.example
+tests
+playwright.config.ts
+vitest.config.mts
+test-results
+playwright-report
+coverage
+docs
+*.md
+Dockerfile
+.dockerignore
+tsconfig.tsbuildinfo

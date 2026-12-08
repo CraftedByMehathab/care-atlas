@@ -16,7 +16,10 @@
     "db:migrate": "prisma migrate dev",
     "db:generate": "prisma generate",
     "postinstall": "prisma generate",
-    "typecheck": "next typegen && tsc --noEmit"
+    "typecheck": "next typegen && tsc --noEmit",
+    "docker:build": "docker build -t careatlas-web . && docker build --target migrate -t careatlas-web-migrate .",
+    "docker:migrate": "docker run --rm --env-file .env.local -e DATABASE_URL=postgresql://careatlas:careatlas@host.docker.internal:5433/careatlas careatlas-web-migrate",
+    "docker:run": "docker run --rm -p 3000:8080 --env-file .env.local -e DATABASE_URL=postgresql://careatlas:careatlas@host.docker.internal:5433/careatlas careatlas-web"
   },
   "dependencies": {
     "@auth/prisma-adapter": "2.11.3",
