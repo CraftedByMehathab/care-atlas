@@ -28,7 +28,7 @@ You will build it for **one state**, not for everywhere. Which of the six states
 | **Team lead** | [Step 0](#step-0-organize-your-team) · [How you'll be judged](#how-youll-be-judged) | [Going further](#going-further) (read it *before* writing code, not right before the demo) |
 | **Data lane** | [Step 4, load the data](#step-4-load-the-data) · [What you'll have](#what-youll-have) | [The data, and why we chose it](#the-data-and-why-we-chose-it) · Section 13 of the notebook |
 | **Agent lane** | [What you're building](#what-youre-building) · [The technology](#the-technology-youll-use) | [`agent/README.md`](agent/README.md) · [Questions that need more than we gave you](#questions-that-need-more-than-we-gave-you) |
-| **Front end lane** | [Front end lane](#front-end-lane-2-people) | [Your output artifact](#your-output-artifact-the-intervention-allocation-plan) |
+| **Front end lane** | [Next.js workspace](frontend/README.md) · [Frontend–backend contract](docs/frontend-backend-contract.md) | [Your output artifact](#your-output-artifact-the-intervention-allocation-plan) |
 | **Story lane** | [Your output artifact](#your-output-artifact-the-intervention-allocation-plan) | [The data](#the-data-and-why-we-chose-it) (know what is empirical vs. modeled, because judges check) |
 
 **Three things everybody should know by the end of hour one**, whatever lane you are in:
@@ -368,6 +368,8 @@ Never pass `audit_black_share`, `audit_hispanic_share`, `audit_asian_share`, `au
 
 ## What's in this repository
 
+Start with the [project handoff](project/README.md), [blueprint index](doc/ARTIFACT/README.md) and [agent development guide](agend.md).
+
 ```text
 README.md                                         This challenge brief and team runbook.
 notebooks/c_telehealth_01_load_explore.ipynb      Step 1: Load, explore, and validate all 5 tables.
@@ -375,7 +377,9 @@ notebooks/c_telehealth_90_publish_snapshot.ipynb  Maintainers only (publishes sn
 scripts/load.sh                                   Headless CLI fallback that loads and verifies your state.
 scripts/README.md                                 Usage and verification notes for scripts/load.sh.
 data/*.parquet                                    Pre-staged 6-state GeoParquet starter tables (see data/README.md).
-agent/                                            Empty on purpose. Your ADK agent goes here.
+agent/                                            ADK agent workspace and local development setup.
+frontend/                                         Next.js workspace owned by the frontend teammate.
+docs/frontend-backend-contract.md                 Proposed v1 HTTP, streaming and screen data contracts.
 ```
 
 ---
