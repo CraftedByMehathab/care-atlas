@@ -3,6 +3,8 @@
 **Agents for Impact 2026**
 
 > [!NOTE]
+> **Reviewing CareAtlas?** Start with the [project differentiator](docs/differentiator.md) for a verified tract example, the funding calculation, and the steps to reproduce it.
+>
 > **Running CareAtlas?** The [architecture](docs/architecture.md) shows how Atlas, its specialists, and Google Cloud fit together. The [backend run guide](docs/run-guide.md) shows how to configure access, run the scenario scripts, and inspect the saved reports.
 
 ---
