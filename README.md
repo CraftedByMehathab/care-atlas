@@ -368,7 +368,7 @@ Never pass `audit_black_share`, `audit_hispanic_share`, `audit_asian_share`, `au
 
 ## What's in this repository
 
-Start with the [project handoff](project/README.md), [blueprint index](doc/ARTIFACT/README.md) and [agent development guide](agend.md).
+Start with the [project handoff](project/README.md), [blueprint index](doc/ARTIFACT/README.md) and [agent development guide](AGENTS.md).
 
 ```text
 README.md                                         This challenge brief and team runbook.
