@@ -39,11 +39,14 @@ def main() -> None:
         return
     if not args.service_account or not settings.artifact_bucket or not settings.firestore_database:
         parser.error("Deployment requires an existing runtime service account, bucket and Firestore database.")
+    # The SDK accepts requirement specifiers, so keep file comments out of the API payload.
+    requirements = [line for line in (_ROOT / "requirements-runtime.txt").read_text().splitlines()
+                    if line.strip() and not line.lstrip().startswith("#")]
     config = {
         "display_name": "careatlas-dev",
         "staging_bucket": f"gs://{settings.artifact_bucket}",
         "gcs_dir_name": "deployment/careatlas-dev",
-        "requirements": [*(_ROOT / "requirements-runtime.txt").read_text().splitlines(),
+        "requirements": [*requirements,
                          "google-cloud-aiplatform[agent_engines,adk]==1.165.1",
                          f"cloudpickle=={version('cloudpickle')}", f"pydantic=={version('pydantic')}"],
         "service_account": args.service_account,

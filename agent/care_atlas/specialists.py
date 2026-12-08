@@ -10,6 +10,7 @@ from google.adk import Agent
 from google.adk.tools import ToolContext
 from google.api_core.exceptions import GoogleAPICallError
 from google.auth.exceptions import GoogleAuthError
+from google.genai import types
 from opentelemetry import trace
 
 from .artifacts import ArtifactStore, json_bytes
@@ -99,13 +100,19 @@ def artifact_tools(store: ArtifactStore, role: str) -> list:
     return [save_artifact, get_artifact]
 
 
-def build_specialists(model, evidence: EvidenceQueries, store: ArtifactStore) -> list[Agent]:
+def build_specialists(
+    model,
+    evidence: EvidenceQueries,
+    store: ArtifactStore,
+    generation_config: types.GenerateContentConfig | None,
+) -> list[Agent]:
     """Build Discovery, Allocation, Proposal and Evaluation for Atlas to invoke.
 
     Args:
         model: Configured Gemini model shared by the ADK agents.
         evidence: Bounded BigQuery adapter for discovery and post-allocation audit.
         store: Repository for immutable, session-scoped task artifacts.
+        generation_config: Model-specific inference settings shared with Atlas.
 
     Returns:
         Four role-restricted agent definitions with their domain and artifact tools.
@@ -276,6 +283,7 @@ def build_specialists(model, evidence: EvidenceQueries, store: ArtifactStore) ->
          [evaluate_approval]),
     ]
     return [Agent(name=name, model=model, description=description,
+                  generate_content_config=generation_config,
                   instruction=f"{_BOUNDS} {instruction} Return the primary tool result and its exact artifact URIs. "
                   "Summarize unavailable or missing inputs in one sentence. Use the primary tool only once per task.",
                   tools=[*tools, *artifact_tools(store, name)])

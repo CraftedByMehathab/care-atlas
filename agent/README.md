@@ -18,12 +18,12 @@ agents-cli --version
 agent/.venv/bin/adk --version
 ```
 
-Copy `agent/care_atlas/.env.example` to `agent/care_atlas/.env` and set `GOOGLE_CLOUD_PROJECT` to the team's authorized development project. The app uses Application Default Credentials for Gemini and BigQuery. Run `gcloud auth application-default login` if you need local credentials. The example defaults to Gemini 3.5 Flash in `global` and uses the `a4i_telehealth` BigQuery dataset in the configured project. [Google Cloud application credentials](https://cloud.google.com/docs/authentication/provide-credentials-adc) · [Gemini model locations](https://docs.cloud.google.com/gemini/platform/models/gemini/3-5-flash)
+Copy `agent/care_atlas/.env.example` to `agent/care_atlas/.env` and set `GOOGLE_CLOUD_PROJECT` to the team's authorized development project. The app uses Application Default Credentials for Gemini and BigQuery. Run `gcloud auth application-default login` if you need local credentials. Atlas and its specialists default to `gemini-4-neon` in `global` and use the `a4i_telehealth` BigQuery dataset in the configured project. If an existing `.env` pins a previous model, update or remove `CAREATLAS_GEMINI_MODEL` to use Neon. [Google Cloud application credentials](https://cloud.google.com/docs/authentication/provide-credentials-adc) · [Gemini 4 Neon availability](https://docs.cloud.google.com/gemini/platform/models/gemini/4-neon)
 
 Run one turn with in-memory sessions from the repository root.
 
 ```bash
-agent/.venv/bin/adk run agent/care_atlas --in_memory --timeout 45s \
+agent/.venv/bin/adk run agent/care_atlas --in_memory --timeout 240s \
   'What was the observed routine checkup rate and gap for Mississippi census tract 28011950100? Include the year and source.'
 ```
 
@@ -90,7 +90,7 @@ Run `PYTHONPATH=agent agent/.venv/bin/python -m pytest -q agent/tests` for deter
 |---|---|
 | Deployment | `careatlas-dev` in `us-central1`, resource `projects/566273655859/locations/us-central1/reasoningEngines/7600177039542321152` |
 | Evidence | `a4i_telehealth` in `US`. Discovery uses read-only SQL and fixed MCP queries. |
-| Model | Gemini 3.5 Flash on `global`. The optional live BQML model setting is empty in this deployment. |
+| Model | Gemini 4 Neon on `global`, with `LOW` thinking for tool routing and summarization. The optional live BQML model setting is empty in this deployment. |
 | Artifact bytes | `gs://qwiklabs-gcp-00-1216275f54af-careatlas-dev`, with public access prevention and uniform bucket-level access |
 | Artifact manifests | Firestore Native database `careatlas-dev` in `us-central1` |
 | Runtime identity | `careatlas-runtime@qwiklabs-gcp-00-1216275f54af.iam.gserviceaccount.com` |
@@ -120,7 +120,7 @@ See Section 13 of [`notebooks/c_telehealth_01_load_explore.ipynb`](../notebooks/
 
 This deployment uses `agent/main.py` and `agent/requirements.txt`. The named scenario scripts use the Agent Runtime deployment above and its separate dependency file.
 
-- **Live Revision:** `care-atlas-ms-track2-00009-qcx` (`us-east1`, project `qwiklabs-gcp-00-1216275f54af`)
-- **ADK Web UI:** `https://care-atlas-ms-track2-gkqil37uvq-ue.a.run.app/dev-ui/`
-- **Agent Package:** `agent/ms_grant_planner/` (`root_agent`, `gemini-2.5-flash` on Vertex AI + Google-managed BigQuery MCP `https://bigquery.googleapis.com/mcp` + 4 Mississippi Track 2 BigQuery ML tools)
+- **Region and project** `us-east1`, `qwiklabs-gcp-00-1216275f54af`.
+- **ADK Web UI** [Track 2 planner](https://care-atlas-ms-track2-gkqil37uvq-ue.a.run.app/adk/dev-ui/).
+- **Agent package** `agent/ms_grant_planner/` defaults to Gemini 4 Neon on `global` with `LOW` thinking for interactive BigQuery tool use. It uses Google-managed BigQuery MCP and four Mississippi Track 2 BigQuery ML tools. Set `CAREATLAS_GEMINI_MODEL` in the Cloud Run environment to override the model.
 - **BigQuery ML DDL:** [`sql/ms_track2_bqml_pipeline.sql`](../sql/ms_track2_bqml_pipeline.sql)

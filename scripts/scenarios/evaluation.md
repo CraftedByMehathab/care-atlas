@@ -2,9 +2,17 @@
 
 This flow requires `--approve-demo`. It approves only the draft produced in the fresh demo session.
 
-## Prompt (discovery, allocation, proposal, proposal_pdf, proposal_csv)
+## Prompt (discovery)
 
-Use Discovery for Mississippi tract `28011950100`. Allocate a $1.4 million Track 2 demo budget for that tract and draft a proposal with its PDF and CSV. Return each artifact URI.
+Use Discovery for Mississippi tract `28011950100`. Return the observed checkup rate and Discovery artifact URI.
+
+## Prompt (allocation)
+
+Use the exact Discovery artifact from the previous turn to allocate a $1.4 million Track 2 demo budget for that tract. Return the Allocation artifact URI.
+
+## Prompt (proposal, proposal_pdf, proposal_csv)
+
+Draft a board proposal from the Allocation artifact in the previous turn. Return the draft, PDF and CSV artifact URIs.
 
 ## Approve demo proposal
 

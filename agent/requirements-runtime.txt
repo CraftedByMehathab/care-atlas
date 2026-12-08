@@ -1,4 +1,6 @@
 google-adk==2.16.0
+# Gemini 4 Neon requires Google Gen AI SDK 2.34.0 or later.
+google-genai>=2.34.0,<3
 google-auth>=2.0,<3
 requests>=2.32.4,<3
 google-cloud-bigquery>=3.30,<4

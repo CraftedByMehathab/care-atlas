@@ -31,8 +31,20 @@ def build_atlas(settings: Settings) -> Agent:
     model = Gemini(model=settings.gemini_model, client_kwargs={
         "enterprise": True, "project": settings.project_id, "location": settings.gemini_location,
     })
+    # Tools supply the evidence and decisions. Retry only inference so a
+    # transient rate limit does not restart the tool workflow.
+    generation_config = (
+        types.GenerateContentConfig(
+            thinking_config=types.ThinkingConfig(thinking_level="LOW"),
+            max_output_tokens=4096,
+            http_options=types.HttpOptions(
+                retry_options=types.HttpRetryOptions(attempts=4, initial_delay=5, max_delay=20, jitter=3),
+            ),
+        )
+        if settings.gemini_model == "gemini-4-neon" else None
+    )
     store = ArtifactStore(settings)
-    specialists = build_specialists(model, EvidenceQueries(settings), store)
+    specialists = build_specialists(model, EvidenceQueries(settings), store, generation_config)
 
     def prepare_turn(callback_context: CallbackContext) -> None:
         """Derive scope from the authenticated runtime session, never model arguments."""
@@ -66,6 +78,7 @@ def build_atlas(settings: Settings) -> Agent:
 
     return Agent(
         name="atlas", model=model, description="CareAtlas planner for Mississippi Track 2 broadband and devices.",
+        generate_content_config=generation_config,
         instruction=(
             "You are Atlas, the planner's conversational contact. Work only on the 65 covered Mississippi "
             "tracts and their grant planning or approved evaluation. Ask for a missing tract, county or budget "
