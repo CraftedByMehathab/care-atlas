@@ -76,7 +76,8 @@ export default function Workspace() {
   const [approving, setApproving] = useState(false);
   const [proposalError, setProposalError] = useState<string | null>(null);
   const [evaluation, setEvaluation] = useState<Evaluation | null>(null);
-  const [assistantOpen, setAssistantOpen] = useState(true);
+  // Atlas starts collapsed so the workspace has the full width; asking a question opens it.
+  const [assistantOpen, setAssistantOpen] = useState(false);
   const [msgs, setMsgs] = useState<ChatMsg[]>([]);
   const [chatBusy, setChatBusy] = useState(false);
   const [methodOpen, setMethodOpen] = useState(false);
