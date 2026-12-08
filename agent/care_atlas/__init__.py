@@ -1,0 +1,1 @@
+"""CareAtlas ADK application package."""

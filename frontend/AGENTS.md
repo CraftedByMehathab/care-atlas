@@ -27,9 +27,9 @@ This is the Next.js app for CareAtlas. The current pilot is the public landing p
 ## Project references
 
 - [Frontend–backend contract v1](../docs/frontend-backend-contract.md): API operations, SSE events, retries and acceptance checks
-- [Design brief](../docs/careatlas-design-prompt.md): screens and the demo walkthrough
-- [Team playbook](../docs/careatlas-team-playbook.html): scope, data rules and release criteria
-- [Project handoff](../project/README.md): team ownership
+- [Workspace plan](../docs/careatlas-team-playbook.html#workspace) covers screens and the demo walkthrough.
+- [Team playbook](../docs/careatlas-team-playbook.html) covers scope, team ownership and release criteria.
+- [Backend scenario scripts](../scripts/README.md) exercise the hosted agent and its artifacts.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

@@ -27,7 +27,7 @@ You will build it for **one state**, not for everywhere. Which of the six states
 | **Everyone, together** | [The four things](#the-four-things-youre-working-with) · [Three tracks](#three-tracks-one-architecture) · [What you're building](#what-youre-building) · [Now pick your state](#now-pick-your-state) | Agree on these before anyone opens a keyboard |
 | **Team lead** | [Step 0](#step-0-organize-your-team) · [How you'll be judged](#how-youll-be-judged) | [Going further](#going-further) (read it *before* writing code, not right before the demo) |
 | **Data lane** | [Step 4, load the data](#step-4-load-the-data) · [What you'll have](#what-youll-have) | [The data, and why we chose it](#the-data-and-why-we-chose-it) · Section 13 of the notebook |
-| **Agent lane** | [What you're building](#what-youre-building) · [The technology](#the-technology-youll-use) | [`agent/README.md`](agent/README.md) · [Questions that need more than we gave you](#questions-that-need-more-than-we-gave-you) |
+| **Agent lane** | [CareAtlas architecture](docs/architecture.md) · [What you're building](#what-youre-building) · [The technology](#the-technology-youll-use) | [`agent/README.md`](agent/README.md) · [Questions that need more than we gave you](#questions-that-need-more-than-we-gave-you) |
 | **Front end lane** | [Next.js workspace](frontend/README.md) · [Frontend–backend contract](docs/frontend-backend-contract.md) | [Your output artifact](#your-output-artifact-the-intervention-allocation-plan) |
 | **Story lane** | [Your output artifact](#your-output-artifact-the-intervention-allocation-plan) | [The data](#the-data-and-why-we-chose-it) (know what is empirical vs. modeled, because judges check) |
 
@@ -301,7 +301,7 @@ bash scripts/load.sh CA              # or AL, GA, TX, NY
 bash scripts/load.sh --list          # list all six pre-staged states
 ```
 
-Invoke it with `bash` rather than `./scripts/load.sh` so file permissions never block you. Every run replaces tables cleanly (`--replace`), so switching states or re-running is completely safe.
+Invoke it with `bash scripts/load.sh`. Each load replaces the destination tables with `--replace`. Confirm the project, dataset and state before reloading shared data.
 
 ### What you'll have
 
@@ -368,17 +368,18 @@ Never pass `audit_black_share`, `audit_hispanic_share`, `audit_asian_share`, `au
 
 ## What's in this repository
 
-Start with the [team implementation playbook](docs/careatlas-team-playbook.html), [project handoff](project/README.md) and [agent development guide](AGENTS.md).
+Start with the [team implementation playbook](docs/careatlas-team-playbook.html), [backend scenario scripts](scripts/README.md) and [agent development guide](AGENTS.md).
 
 ```text
 README.md                                         This challenge brief and team runbook.
 notebooks/c_telehealth_01_load_explore.ipynb      Step 1: Load, explore, and validate all 5 tables.
 notebooks/c_telehealth_90_publish_snapshot.ipynb  Maintainers only (publishes snapshots to Cloud Storage).
 scripts/load.sh                                   Headless CLI fallback that loads and verifies your state.
-scripts/README.md                                 Usage and verification notes for scripts/load.sh.
+scripts/README.md                                 Hosted scenario runner, prompt files and data loader.
 data/*.parquet                                    Pre-staged 6-state GeoParquet starter tables (see data/README.md).
 agent/                                            ADK agent workspace and local development setup.
 frontend/                                         Next.js workspace owned by the frontend teammate.
+docs/architecture.md                              CareAtlas agents, deployment and implementation plan.
 docs/frontend-backend-contract.md                 Proposed v1 HTTP, streaming and screen data contracts.
 ```
 

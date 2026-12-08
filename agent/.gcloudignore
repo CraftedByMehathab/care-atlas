@@ -4,4 +4,8 @@ __pycache__/
 *.pyo
 *.db
 .env
+**/.env
+**/.env.*
 .DS_Store
+# Keep the Agent Runtime app out of the Cloud Run source upload.
+care_atlas/
