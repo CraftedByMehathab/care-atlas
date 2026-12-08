@@ -16,6 +16,7 @@ credentials.json
 .env
 .env.*
 !.env.example
+.careatlas/
 
 # OS
 .DS_Store

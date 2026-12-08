@@ -1,12 +1,12 @@
 # CareAtlas frontend
 
-This directory is reserved for the team's Next.js app. The frontend owner builds the planning workspace and contextual chat here. The Python backend lives in `../agent/`.
+This Next.js pilot has the landing page, site navigation, Google sign-in and a protected dashboard placeholder. The planning workspace will connect to the Python backend in `../agent/` through the proposed browser adapter.
 
 Use the same selected scenario, run and tract in the workspace and in messages to Atlas. Both the budget control and chat retrieve the saved allocation by run ID. This keeps the Proposal, Adjust and Evaluate steps consistent when a planner changes the budget.
 
 - [Frontend–backend contract v1](../docs/frontend-backend-contract.md) covers the proposed HTTP operations, streaming events, payloads, retries and demo acceptance cases.
-- [Design brief](../docs/careatlas-design-prompt.md) covers the screens and walkthrough.
-- [Team playbook](../docs/careatlas-team-playbook.html) covers the Mississippi data, scoring rules and team handoffs.
+- [Workspace and demo walkthrough](../docs/careatlas-team-playbook.html#workspace) covers the screens and interaction design.
+- [Backend scenario scripts](../scripts/README.md) exercise the hosted agent and download real example payloads while the browser adapter is in development.
 
 ## Docs
 
@@ -24,4 +24,4 @@ npm run db:migrate
 npm run dev                  # http://localhost:3000
 ```
 
-Checks: `npm run lint`, `npm run typecheck`, `npm test` and `npm run test:e2e`. The end-to-end tests use the `careatlas_test` database and sign in without Google.
+The end-to-end tests use the `careatlas_test` database and sign in without Google. Run `npm run lint`, `npm run typecheck`, `npm test` and `npm run test:e2e`.
