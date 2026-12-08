@@ -1,6 +1,6 @@
 # CareAtlas frontend–backend contract
 
-**Status — hosted backend available, browser planning adapter proposed.** The Next.js pilot implements `GET /api/v1/me` for authenticated users. Atlas on Agent Runtime supports managed sessions, ADK event streaming, live discovery and allocation, and private board memo exports. Use the [scenario runner](../scripts/README.md) to exercise the hosted agent and download example artifacts. The remaining routes, resource IDs and events describe the proposed browser adapter.
+**Status — hosted backend available, browser planning adapter proposed.** The Next.js pilot implements `GET /api/v1/me` for authenticated users. Atlas on Agent Runtime supports managed sessions, ADK event streaming, live discovery and allocation, and private board memo exports. The remaining routes, resource IDs and events describe the proposed browser adapter. [Run the hosted backend and download example artifacts](run-guide.md)
 
 The Next.js app in `frontend/` owns presentation, local selection and explicit approval actions. The backend in `agent/` owns authorization, session mapping, evidence, budget calculations and persisted runs. Atlas is the only conversational contact. Atlas delegates to Discovery, Allocation, Proposal and Evaluation. Allocation produces the equity audit for the saved run. Cloud credentials and raw agent and tool events stay server-side. [CareAtlas architecture](architecture.md)
 

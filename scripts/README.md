@@ -2,6 +2,8 @@
 
 Run the named scenarios against the deployed Atlas backend on Google Agent Runtime. Each run opens one managed session, shows specialist calls and Atlas answers, and downloads verified artifact files.
 
+Start with the [backend run guide](../docs/run-guide.md) for a walkthrough of setup, expected outputs and troubleshooting.
+
 ## Configure access
 
 Install the agent's development dependencies from the repository root.
