@@ -35,3 +35,13 @@ Open the repository as a trusted Codex project with `uvx` on `PATH` to load `adk
 The per-feature attributions that come back from `ML.EXPLAIN_PREDICT` are what turn a tract ranking into an intervention a state broadband or rural-health board can defend. Two neighborhoods with the exact same predicted checkup shortfall can need completely different interventions: one has cellular coverage and zero tablets, while the other lost its hospital and has neither wireline broadband nor vehicles ("double-jeopardy offline deserts"). Do not treat explanation as a reporting step at the end. It is the product.
 
 See Section 13 of [`notebooks/c_telehealth_01_load_explore.ipynb`](../notebooks/c_telehealth_01_load_explore.ipynb) for the leakage-free feature view, model DDL, and syntax rules.
+
+
+---
+
+## Live Cloud Run Service (`care-atlas-ms-track2`)
+
+- **Live Revision:** `care-atlas-ms-track2-00009-qcx` (`us-east1`, project `qwiklabs-gcp-00-1216275f54af`)
+- **ADK Web UI:** `https://care-atlas-ms-track2-gkqil37uvq-ue.a.run.app/dev-ui/`
+- **Agent Package:** `agent/ms_grant_planner/` (`root_agent`, `gemini-2.5-flash` on Vertex AI + Google-managed BigQuery MCP `https://bigquery.googleapis.com/mcp` + 4 Mississippi Track 2 BigQuery ML tools)
+- **BigQuery ML DDL:** [`sql/ms_track2_bqml_pipeline.sql`](../sql/ms_track2_bqml_pipeline.sql)
