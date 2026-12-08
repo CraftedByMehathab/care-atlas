@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { INTERVENTION_LABELS, checkupRate, isBelow, num, usd, usdShort, vsState } from "@/lib/format";
+import { INTERVENTION_LABELS, isBelow, num, usd, usdShort, vsState } from "@/lib/format";
 import { pts } from "@/lib/format";
 import type { AllocationRow, AllocationRun, EvidenceRow, Override, RankingMode, RowStatus } from "@/lib/types";
 import { Empty, StatusPill, Tag } from "./ui";
@@ -417,7 +417,7 @@ export default function Allocate(p: Props) {
                         <th scope="col" className="num" title="Expected additional adults with a yearly checkup, per year. A placeholder assumption with its range, not a finding.">Added checkups / yr (est.)</th>
                       </>
                     )}
-                    <th scope="col" className="num" title="Predicted share of adults with a routine checkup, and how far that is from the state rate.">Predicted checkup rate</th>
+                    <th scope="col" title="How far the predicted routine checkup rate sits from the state rate, in percentage points.">Predicted checkup gap</th>
                     <th scope="col">Your call</th>
                   </tr>
                 </thead>
@@ -461,7 +461,7 @@ export default function Allocate(p: Props) {
                             </td>
                           </>
                         )}
-                        <td className="num">{e ? (<>{checkupRate(e.inputs.state_checkup_benchmark_pct, e.predicted_gap_pp)} <span className={`vs ${isBelow(e.predicted_gap_pp) ? "up" : ""}`}>{vsState(e.predicted_gap_pp)}</span></>) : "—"}</td>
+                        <td className={e && isBelow(e.predicted_gap_pp) ? "up" : "muted"}>{e ? vsState(e.predicted_gap_pp) : "—"}</td>
                         <td onClick={(ev) => ev.stopPropagation()}>
                           {p.locked ? (
                             <span className="muted">Frozen</span>
