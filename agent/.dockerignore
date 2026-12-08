@@ -4,4 +4,8 @@ __pycache__/
 *.pyo
 *.db
 .env
+**/.env
+**/.env.*
 .DS_Store
+# The Cloud Run image serves ms_grant_planner. Agent Runtime packages Atlas separately.
+care_atlas/

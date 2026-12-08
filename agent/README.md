@@ -118,6 +118,8 @@ See Section 13 of [`notebooks/c_telehealth_01_load_explore.ipynb`](../notebooks/
 
 ## Live Cloud Run Service (`care-atlas-ms-track2`)
 
+This deployment uses `agent/main.py` and `agent/requirements.txt`. The named scenario scripts use the Agent Runtime deployment above and its separate dependency file.
+
 - **Live Revision:** `care-atlas-ms-track2-00009-qcx` (`us-east1`, project `qwiklabs-gcp-00-1216275f54af`)
 - **ADK Web UI:** `https://care-atlas-ms-track2-gkqil37uvq-ue.a.run.app/dev-ui/`
 - **Agent Package:** `agent/ms_grant_planner/` (`root_agent`, `gemini-2.5-flash` on Vertex AI + Google-managed BigQuery MCP `https://bigquery.googleapis.com/mcp` + 4 Mississippi Track 2 BigQuery ML tools)
