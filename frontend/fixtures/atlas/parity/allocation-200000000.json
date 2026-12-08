@@ -1,0 +1,2026 @@
+{
+ "rule_version": "track2-v1",
+ "cost_assumption_version": "demo-unit-costs-v1",
+ "budget_cents": 200000000,
+ "proposed_cents": 200000000,
+ "remaining_cents": 0,
+ "rows": [
+  {
+   "geoid": "28011950100",
+   "county_name": "Bolivar",
+   "intervention": "tablet_kit",
+   "candidate_units": 103,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28011950200",
+   "county_name": "Bolivar",
+   "intervention": "tablet_kit",
+   "candidate_units": 229,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28011950300",
+   "county_name": "Bolivar",
+   "intervention": "tablet_kit",
+   "candidate_units": 141,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28011950400",
+   "county_name": "Bolivar",
+   "intervention": "tablet_kit",
+   "candidate_units": 136,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28011950500",
+   "county_name": "Bolivar",
+   "intervention": "tablet_kit",
+   "candidate_units": 167,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28011950701",
+   "county_name": "Bolivar",
+   "intervention": "tablet_kit",
+   "candidate_units": 70,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28011950702",
+   "county_name": "Bolivar",
+   "intervention": "tablet_kit",
+   "candidate_units": 150,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28027950100",
+   "county_name": "Coahoma",
+   "intervention": "tablet_kit",
+   "candidate_units": 211,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28027950200",
+   "county_name": "Coahoma",
+   "intervention": "tablet_kit",
+   "candidate_units": 110,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28027950300",
+   "county_name": "Coahoma",
+   "intervention": "tablet_kit",
+   "candidate_units": 183,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28027950400",
+   "county_name": "Coahoma",
+   "intervention": "tablet_kit",
+   "candidate_units": 172,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28027950500",
+   "county_name": "Coahoma",
+   "intervention": "tablet_kit",
+   "candidate_units": 105,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28027950600",
+   "county_name": "Coahoma",
+   "intervention": "tablet_kit",
+   "candidate_units": 48,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28027950700",
+   "county_name": "Coahoma",
+   "intervention": "tablet_kit",
+   "candidate_units": 254,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28049000200",
+   "county_name": "Hinds",
+   "intervention": "tablet_kit",
+   "candidate_units": 41,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28049000301",
+   "county_name": "Hinds",
+   "intervention": "tablet_kit",
+   "candidate_units": 0,
+   "funded_units": 0,
+   "status": "ineligible",
+   "reason_codes": [
+    "missing_connectivity_or_device_signal"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28049000302",
+   "county_name": "Hinds",
+   "intervention": "tablet_kit",
+   "candidate_units": 89,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28049000500",
+   "county_name": "Hinds",
+   "intervention": "tablet_kit",
+   "candidate_units": 99,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28049000700",
+   "county_name": "Hinds",
+   "intervention": "tablet_kit",
+   "candidate_units": 71,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28049000800",
+   "county_name": "Hinds",
+   "intervention": "tablet_kit",
+   "candidate_units": 166,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28049001300",
+   "county_name": "Hinds",
+   "intervention": "tablet_kit",
+   "candidate_units": 16,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28049001500",
+   "county_name": "Hinds",
+   "intervention": "tablet_kit",
+   "candidate_units": 10,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28049001600",
+   "county_name": "Hinds",
+   "intervention": "tablet_kit",
+   "candidate_units": 316,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28049002100",
+   "county_name": "Hinds",
+   "intervention": "tablet_kit",
+   "candidate_units": 182,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28049002400",
+   "county_name": "Hinds",
+   "intervention": "tablet_kit",
+   "candidate_units": 152,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28049002700",
+   "county_name": "Hinds",
+   "intervention": "tablet_kit",
+   "candidate_units": 4,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28049003300",
+   "county_name": "Hinds",
+   "intervention": "tablet_kit",
+   "candidate_units": 119,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28049003500",
+   "county_name": "Hinds",
+   "intervention": "tablet_kit",
+   "candidate_units": 36,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28049010102",
+   "county_name": "Hinds",
+   "intervention": "tablet_kit",
+   "candidate_units": 64,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28049010201",
+   "county_name": "Hinds",
+   "intervention": "tablet_kit",
+   "candidate_units": 207,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28049011001",
+   "county_name": "Hinds",
+   "intervention": "tablet_kit",
+   "candidate_units": 22,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28049011002",
+   "county_name": "Hinds",
+   "intervention": "tablet_kit",
+   "candidate_units": 71,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28083950100",
+   "county_name": "Leflore",
+   "intervention": "tablet_kit",
+   "candidate_units": 9,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28083950200",
+   "county_name": "Leflore",
+   "intervention": "tablet_kit",
+   "candidate_units": 162,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28083950300",
+   "county_name": "Leflore",
+   "intervention": "tablet_kit",
+   "candidate_units": 247,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28083950400",
+   "county_name": "Leflore",
+   "intervention": "tablet_kit",
+   "candidate_units": 186,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28083950600",
+   "county_name": "Leflore",
+   "intervention": "tablet_kit",
+   "candidate_units": 174,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28083950700",
+   "county_name": "Leflore",
+   "intervention": "tablet_kit",
+   "candidate_units": 61,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28083950800",
+   "county_name": "Leflore",
+   "intervention": "tablet_kit",
+   "candidate_units": 325,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28083950900",
+   "county_name": "Leflore",
+   "intervention": "tablet_kit",
+   "candidate_units": 315,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28133950100",
+   "county_name": "Sunflower",
+   "intervention": "tablet_kit",
+   "candidate_units": 155,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28133950200",
+   "county_name": "Sunflower",
+   "intervention": "tablet_kit",
+   "candidate_units": 123,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28133950300",
+   "county_name": "Sunflower",
+   "intervention": "tablet_kit",
+   "candidate_units": 105,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28133950401",
+   "county_name": "Sunflower",
+   "intervention": "tablet_kit",
+   "candidate_units": 15,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28133950402",
+   "county_name": "Sunflower",
+   "intervention": "tablet_kit",
+   "candidate_units": 175,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28133950500",
+   "county_name": "Sunflower",
+   "intervention": "tablet_kit",
+   "candidate_units": 62,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28133950600",
+   "county_name": "Sunflower",
+   "intervention": "tablet_kit",
+   "candidate_units": 47,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28151000200",
+   "county_name": "Washington",
+   "intervention": "tablet_kit",
+   "candidate_units": 108,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28151000300",
+   "county_name": "Washington",
+   "intervention": "tablet_kit",
+   "candidate_units": 96,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28151000400",
+   "county_name": "Washington",
+   "intervention": "tablet_kit",
+   "candidate_units": 206,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28151000600",
+   "county_name": "Washington",
+   "intervention": "tablet_kit",
+   "candidate_units": 285,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28151000701",
+   "county_name": "Washington",
+   "intervention": "tablet_kit",
+   "candidate_units": 276,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28151000702",
+   "county_name": "Washington",
+   "intervention": "tablet_kit",
+   "candidate_units": 129,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28151000800",
+   "county_name": "Washington",
+   "intervention": "tablet_kit",
+   "candidate_units": 82,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28151000900",
+   "county_name": "Washington",
+   "intervention": "tablet_kit",
+   "candidate_units": 62,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28151001000",
+   "county_name": "Washington",
+   "intervention": "tablet_kit",
+   "candidate_units": 75,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28151001100",
+   "county_name": "Washington",
+   "intervention": "tablet_kit",
+   "candidate_units": 67,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28151001200",
+   "county_name": "Washington",
+   "intervention": "tablet_kit",
+   "candidate_units": 126,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28151001300",
+   "county_name": "Washington",
+   "intervention": "tablet_kit",
+   "candidate_units": 192,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28151001400",
+   "county_name": "Washington",
+   "intervention": "tablet_kit",
+   "candidate_units": 84,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28151001500",
+   "county_name": "Washington",
+   "intervention": "tablet_kit",
+   "candidate_units": 96,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28151001600",
+   "county_name": "Washington",
+   "intervention": "tablet_kit",
+   "candidate_units": 63,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28151001700",
+   "county_name": "Washington",
+   "intervention": "tablet_kit",
+   "candidate_units": 180,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28151002000",
+   "county_name": "Washington",
+   "intervention": "tablet_kit",
+   "candidate_units": 47,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28151002100",
+   "county_name": "Washington",
+   "intervention": "tablet_kit",
+   "candidate_units": 93,
+   "funded_units": 0,
+   "status": "conditional",
+   "reason_codes": [
+    "coverage_and_household_eligibility_unverified"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 50000,
+   "unit": "tablet_kit",
+   "potential_households": null
+  },
+  {
+   "geoid": "28083950100",
+   "county_name": "Leflore",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 78,
+   "funded_units": 78,
+   "status": "funded",
+   "reason_codes": [
+    "modeled_unserved_bsl_priority"
+   ],
+   "cost_cents": 19500000,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.140846
+  },
+  {
+   "geoid": "28027950200",
+   "county_name": "Coahoma",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 303,
+   "funded_units": 303,
+   "status": "funded",
+   "reason_codes": [
+    "modeled_unserved_bsl_priority"
+   ],
+   "cost_cents": 75750000,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.130066
+  },
+  {
+   "geoid": "28151000600",
+   "county_name": "Washington",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 433,
+   "funded_units": 419,
+   "status": "funded",
+   "reason_codes": [
+    "modeled_unserved_bsl_priority",
+    "partial_budget_funding"
+   ],
+   "cost_cents": 104750000,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.11863
+  },
+  {
+   "geoid": "28083950900",
+   "county_name": "Leflore",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 637,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.114844
+  },
+  {
+   "geoid": "28011950200",
+   "county_name": "Bolivar",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 434,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.110809
+  },
+  {
+   "geoid": "28083950200",
+   "county_name": "Leflore",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 451,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.108413
+  },
+  {
+   "geoid": "28083950700",
+   "county_name": "Leflore",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 261,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.106676
+  },
+  {
+   "geoid": "28133950300",
+   "county_name": "Sunflower",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 323,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.104194
+  },
+  {
+   "geoid": "28011950100",
+   "county_name": "Bolivar",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 471,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.101145
+  },
+  {
+   "geoid": "28151000400",
+   "county_name": "Washington",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 336,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.1
+  },
+  {
+   "geoid": "28133950600",
+   "county_name": "Sunflower",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 296,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.0996
+  },
+  {
+   "geoid": "28151000702",
+   "county_name": "Washington",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 435,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.098797
+  },
+  {
+   "geoid": "28049000200",
+   "county_name": "Hinds",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 211,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.097424
+  },
+  {
+   "geoid": "28083950800",
+   "county_name": "Leflore",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 612,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.096784
+  },
+  {
+   "geoid": "28011950702",
+   "county_name": "Bolivar",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 434,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.09616
+  },
+  {
+   "geoid": "28151001000",
+   "county_name": "Washington",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 138,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.096113
+  },
+  {
+   "geoid": "28151001200",
+   "county_name": "Washington",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 235,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.096049
+  },
+  {
+   "geoid": "28027950100",
+   "county_name": "Coahoma",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 469,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.095455
+  },
+  {
+   "geoid": "28011950500",
+   "county_name": "Bolivar",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 707,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.093351
+  },
+  {
+   "geoid": "28083950300",
+   "county_name": "Leflore",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 544,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.092465
+  },
+  {
+   "geoid": "28151001500",
+   "county_name": "Washington",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 465,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.090148
+  },
+  {
+   "geoid": "28151000701",
+   "county_name": "Washington",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 403,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.089877
+  },
+  {
+   "geoid": "28027950700",
+   "county_name": "Coahoma",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 464,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.08906
+  },
+  {
+   "geoid": "28049000302",
+   "county_name": "Hinds",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 301,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.088792
+  },
+  {
+   "geoid": "28133950200",
+   "county_name": "Sunflower",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 361,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.088284
+  },
+  {
+   "geoid": "28151000200",
+   "county_name": "Washington",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 189,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.086301
+  },
+  {
+   "geoid": "28027950300",
+   "county_name": "Coahoma",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 388,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.086164
+  },
+  {
+   "geoid": "28049001600",
+   "county_name": "Hinds",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 296,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.084861
+  },
+  {
+   "geoid": "28151001300",
+   "county_name": "Washington",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 233,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.084727
+  },
+  {
+   "geoid": "28133950500",
+   "county_name": "Sunflower",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 207,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.083806
+  },
+  {
+   "geoid": "28083950400",
+   "county_name": "Leflore",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 470,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.083464
+  },
+  {
+   "geoid": "28133950100",
+   "county_name": "Sunflower",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 417,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.082793
+  },
+  {
+   "geoid": "28027950500",
+   "county_name": "Coahoma",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 550,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.079365
+  },
+  {
+   "geoid": "28133950402",
+   "county_name": "Sunflower",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 531,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.079175
+  },
+  {
+   "geoid": "28011950300",
+   "county_name": "Bolivar",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 313,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.078709
+  },
+  {
+   "geoid": "28151001600",
+   "county_name": "Washington",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 211,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.078342
+  },
+  {
+   "geoid": "28151002100",
+   "county_name": "Washington",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 144,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.07646
+  },
+  {
+   "geoid": "28151000300",
+   "county_name": "Washington",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 268,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.076064
+  },
+  {
+   "geoid": "28151001100",
+   "county_name": "Washington",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 130,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.075728
+  },
+  {
+   "geoid": "28027950400",
+   "county_name": "Coahoma",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 342,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.074945
+  },
+  {
+   "geoid": "28027950600",
+   "county_name": "Coahoma",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 113,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.074342
+  },
+  {
+   "geoid": "28011950400",
+   "county_name": "Bolivar",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 349,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.073371
+  },
+  {
+   "geoid": "28151001700",
+   "county_name": "Washington",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 267,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.071263
+  },
+  {
+   "geoid": "28049010102",
+   "county_name": "Hinds",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 170,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.071115
+  },
+  {
+   "geoid": "28151002000",
+   "county_name": "Washington",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 96,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.070936
+  },
+  {
+   "geoid": "28083950600",
+   "county_name": "Leflore",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 470,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.070456
+  },
+  {
+   "geoid": "28151000800",
+   "county_name": "Washington",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 391,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.069988
+  },
+  {
+   "geoid": "28133950401",
+   "county_name": "Sunflower",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 250,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.069695
+  },
+  {
+   "geoid": "28011950701",
+   "county_name": "Bolivar",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 306,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.069598
+  },
+  {
+   "geoid": "28151000900",
+   "county_name": "Washington",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 252,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.0675
+  },
+  {
+   "geoid": "28049011001",
+   "county_name": "Hinds",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 122,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.065341
+  },
+  {
+   "geoid": "28151001400",
+   "county_name": "Washington",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 297,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.062879
+  },
+  {
+   "geoid": "28049011002",
+   "county_name": "Hinds",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 74,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.061149
+  },
+  {
+   "geoid": "28049001500",
+   "county_name": "Hinds",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 66,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.059143
+  },
+  {
+   "geoid": "28049001300",
+   "county_name": "Hinds",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 112,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.058178
+  },
+  {
+   "geoid": "28049010201",
+   "county_name": "Hinds",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 133,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.053252
+  },
+  {
+   "geoid": "28049000500",
+   "county_name": "Hinds",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 172,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.050642
+  },
+  {
+   "geoid": "28049000700",
+   "county_name": "Hinds",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 198,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.048223
+  },
+  {
+   "geoid": "28049003300",
+   "county_name": "Hinds",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 186,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.046966
+  },
+  {
+   "geoid": "28049003500",
+   "county_name": "Hinds",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 162,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.046487
+  },
+  {
+   "geoid": "28049002400",
+   "county_name": "Hinds",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 207,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.041244
+  },
+  {
+   "geoid": "28049000301",
+   "county_name": "Hinds",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 83,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.040857
+  },
+  {
+   "geoid": "28049002700",
+   "county_name": "Hinds",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 62,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.039805
+  },
+  {
+   "geoid": "28049000800",
+   "county_name": "Hinds",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 181,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.029495
+  },
+  {
+   "geoid": "28049002100",
+   "county_name": "Hinds",
+   "intervention": "wireline_subsidy",
+   "candidate_units": 128,
+   "funded_units": 0,
+   "status": "deferred",
+   "reason_codes": [
+    "budget_below_unit_cost_or_exhausted"
+   ],
+   "cost_cents": 0,
+   "unit_cost_cents": 250000,
+   "unit": "broadband_serviceable_location",
+   "potential_households": null,
+   "priority_score": 0.029135
+  }
+ ],
+ "constraint_status": "within_budget"
+}

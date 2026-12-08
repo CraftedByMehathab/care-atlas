@@ -1,6 +1,6 @@
 # Status
 
-**Current phase:** Phase 3 is done, and with it the pilot. The site is live at https://careatlas-web-566273655859.us-central1.run.app. Phase 4 (planning workspace) is planned. 4a starts now on a fixture backend. The agreements in [PLAN.md 4.0](PLAN.md#40-agreements-with-the-agent-owner-blocks-4f-only) are needed before 4f connects the live backends.
+**Current phase:** Phase 4, planning workspace. 4a to 4e are built and tested on the fixture backend, on branch `feat/planning-workspace`, not deployed. 4f (live backends) waits on the agreements in [PLAN.md 4.0](PLAN.md#40-agreements-with-the-agent-owner-blocks-4f-only), and 4g (release) on 4f and approval to deploy. The pilot stays live at https://careatlas-web-566273655859.us-central1.run.app.
 
 ## Deployment
 
@@ -13,6 +13,17 @@
 | Database | Cloud SQL `careatlas-db`, PostgreSQL 17, Enterprise, `db-f1-micro`, database `careatlas` |
 | Runtime identity | `careatlas-web@qwiklabs-gcp-00-1216275f54af.iam.gserviceaccount.com` |
 | Runbook | [DEPLOY.md](DEPLOY.md) |
+
+## Phase 4a to 4e checks (2026-12-08, fixture backend)
+
+| Check | Result |
+|---|---|
+| `npm run lint`, `format:check`, `typecheck`, `build` | Pass |
+| `npm test` (adds allocation and memo CSV parity with the agent's Python, event translation, money, SSE frames, the fixture Atlas's budget reading, reports, audit and evidence) | 58 passed |
+| `npm run test:e2e` (adds workspace shell, Discover, Adjust, Evaluate and planning API specs; flows run at desktop width, layout at all three) | 96 passed, 57 skipped by width |
+| SPEC criteria 11 to 18 in e2e against fixtures | Pass. The live half of each waits on 4f. |
+| Contract first integration check, steps 1 to 5, by `curl` against a production build | Pass: $2M then $1.4M through chat and the control give identical rows and totals; resume after event 2 adds no run; $0 gives an unavailable audit; PDF and CSV download; approval freezes the run |
+| Visual review of all four steps at 1280 px | Done |
 
 ## Phase 3b checks (2026-12-08)
 
@@ -104,6 +115,15 @@
 | 2026-12-08 | Phase 4 builds the workspace on a fixture backend made of recorded Atlas artifacts, then switches to the live backends in 4f. Only 4f waits on the agent owner. |
 | 2026-12-08 | The workspace calls Discovery, allocation, memo drafting and approval directly as deterministic operations that share code with Atlas's tools. Atlas is used only for chat, because a chat turn takes 111 to 194 s. |
 | 2026-12-08 | Estimated reach shows as unavailable with its reason. `allocate()` leaves `potential_households` null by design, because modeled locations aren't household counts. |
+| 2026-12-08 | The fixtures are built from the prototype's tract facts with the agent's own `allocate()` and `render_proposal()`, not recorded from the live Atlas, which needs the lab project. Parity tests keep the TypeScript fixture identical to the Python. |
+| 2026-12-08 | The adapter is the Next.js route handlers. `lib/planning/` holds the services and `lib/backend/` the boundary to Atlas, so a FastAPI adapter could replace the route handlers. |
+| 2026-12-08 | The budget control's edit must name the current run as its base (`409` otherwise). A chat message is checked the same way before streaming, and Atlas's saved run then goes on top of the latest run. |
+| 2026-12-08 | Chat events are saved in PostgreSQL as they arrive, and every response, first or resumed, reads them. Resume works on any instance and never starts a second turn. |
+| 2026-12-08 | An approved memo freezes its run: drafting another memo for that run returns `409`. One approval per memo version. |
+| 2026-12-08 | Another planner's scenario page shows the not-found page with status 200, because it renders inside a streamed Suspense boundary. The API returns `404`. |
+| 2026-12-08 | The map is an SVG of the prototype's projected shapes and is pointer-only; the ranked table is the keyboard route to every tract. |
+| 2026-12-08 | Allocation tables open on funded rows, with a one-line summary of the conditional tablet kits and their reason; a filter shows the rest. |
+| 2026-12-08 | Base UI keeps `tabindex="0"` on disabled buttons. The keyboard test skips disabled controls, which Tab correctly passes over. |
 
 ## Open questions
 
@@ -113,3 +133,6 @@
 - Project domain for deployment
 - "Proposal" names both step 2 (Atlas's funding proposal) and the specialist that writes the board memo. Consider renaming the specialist, for example to Memo, with the backend owner.
 - The Phase 4 agreements with the agent owner: [PLAN.md 4.0](PLAN.md#40-agreements-with-the-agent-owner-blocks-4f-only), items 1 to 7.
+- The contract additions in this phase need the backend owner's review (PROCESS.md): `GET /scenarios`, `GET /map`, run history in the scenario, run `sequence`, `source` and `created_at`, unit and county fields on rows, tract facts on evidence rows, and `approved_at` on memos.
+- The live GIS map route's shape format, and its projection into the workspace's `MapData`, are settled in 4f.
+- The Hinds tracts are small on the map at its current extent. An inset would help.

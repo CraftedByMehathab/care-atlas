@@ -13,7 +13,7 @@ The pilot is a public product page that explains CareAtlas and leads to the plan
 |---|---|
 | `/` | Landing page |
 | `/signin` | Sign in with Google. Returns to the page that asked for sign-in. |
-| `/dashboard` | Protected placeholder: "The planning workspace is coming next", the signed-in user's name, and **Sign out** |
+| `/dashboard` | Protected. In the pilot, a placeholder; Phase 4 replaced it with the scenario list (see the workspace spec). It shows the signed-in user's name and **Sign out**. |
 | `/api/v1/*` | Protected. Only `GET /api/v1/me` exists in the pilot. |
 
 ## Landing page sections
@@ -44,7 +44,7 @@ Workspace views, Atlas chat, `/api/v1` operations beyond `/me`, roles and permis
 ## Acceptance criteria
 
 1. `/` renders all seven sections in order, and **Start planning** navigates to `/dashboard`.
-2. `/dashboard` renders the placeholder for a signed-in user and links back to `/`.
+2. `/dashboard` renders for a signed-in user, shows their name and links back to `/`.
 3. The layout works at 375 px, 768 px and 1280 px widths with no horizontal scroll.
 4. Light and dark mode follow `prefers-color-scheme` using brand tokens only.
 5. Keyboard navigation reaches every link and button, with visible focus. Lighthouse accessibility score is at least 95.
@@ -65,6 +65,8 @@ The pilot above is live. The workspace replaces the `/dashboard` placeholder. A 
 | Conversation, evidence, saved allocation runs, equity audit, board memo and exports | Atlas on Google Agent Runtime (`agent/care_atlas`, deployment `careatlas-dev`) | Managed sessions and streamed events. Saved results are immutable artifacts (`careatlas://artifact/…`) in Cloud Storage with Firestore manifests. |
 | Tract shapes, facilities and closures for the map | Cloud Run GIS server (`care-atlas-ms-track2`, `GET /api/gis/map-data`) | Read-only. The workspace ignores its grant buckets, allocations and chat, so every figure about funding comes from Atlas. |
 
+Until the live connection (PLAN.md 4f), a fixture backend stands in for both: the agent's allocation and memo rules on recorded tract data, with stand-in predictions from model `fixture-ols-ms65-v1`. The workspace says **Fixture data** on every run and names that model with the evidence.
+
 The browser calls only `/api/v1`. Next.js route handlers sign in the user, call both backends with the frontend's service account, and follow the [frontend–backend contract](../../docs/frontend-backend-contract.md). Agent sessions use the signed-in user's ID, so no planner sees another planner's conversation or runs.
 
 ## Routes
@@ -73,7 +75,7 @@ The browser calls only `/api/v1`. Next.js route handlers sign in the user, call 
 |---|---|
 | `/dashboard` | Lists the planner's scenarios and opens or creates one |
 | `/dashboard/[scenarioId]` | The workspace. `?step=` selects Discover, Proposal, Adjust or Evaluate, and `?run=` and `?tract=` keep the selection in the URL. |
-| `/api/v1/*` | The contract operations, behind sign-in |
+| `/api/v1/*` | The contract operations, behind sign-in, plus `GET /api/v1/scenarios` (the planner's scenarios with their run history) and `GET /api/v1/map` (tract shapes, facilities and closures) |
 
 ## Steps
 
