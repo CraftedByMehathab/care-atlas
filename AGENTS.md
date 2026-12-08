@@ -1,6 +1,6 @@
 # CareAtlas agent development guide
 
-Start each feature with the [project blueprint](doc/ARTIFACT/README.md). CareAtlas helps a Mississippi broadband grants manager choose between wireline subsidies and cellular tablet kits across the 65 covered tracts. The planner must be able to change a budget mid-conversation and explain which tracts gained or lost funding, using evidence from the selected run.
+Start each feature with the [team implementation playbook](docs/careatlas-team-playbook.html). It is the project blueprint for CareAtlas scope, team handoffs, data rules and release criteria. CareAtlas helps a Mississippi broadband grants manager choose between wireline subsidies and cellular tablet kits across the 65 covered tracts.
 
 ## Responsibilities
 
@@ -20,7 +20,7 @@ Use Google Cloud for hosted services and resources. The proposed stack uses mana
 
 Document responsibilities at the definition site. For each agent, describe when Atlas delegates to it, which tools it can call and the result it returns. For each tool, document input units, evidence provenance, side effects, retry behavior and missing-data handling. For each setting, give its purpose, default or required status, valid values and a safe example. Explain domain decisions such as why incomplete coverage keeps a tablet kit conditional.
 
-Verify the $2M to $1.4M replay through chat and the budget control, including a disconnected stream, an empty funded cohort and an upstream failure. Check that the two inputs produce the same allocation, earlier runs remain readable, and the memo, audit and trace refer to the selected run. See the [project handoff](project/README.md) for team ownership and the [blueprint](doc/ARTIFACT/README.md) for the demo criteria.
+Verify the $2M to $1.4M replay through chat and the budget control, including a disconnected stream, an empty funded cohort and an upstream failure. Check that the two inputs produce the same allocation, earlier runs remain readable, and the memo, audit and trace refer to the selected run. See the [project handoff](project/README.md) for team ownership and the [team implementation playbook](docs/careatlas-team-playbook.html) for the demo criteria.
 
 ## Technical documentation
 

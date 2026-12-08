@@ -1,6 +1,6 @@
 # CareAtlas project handoff
 
-Use the [blueprint index](../doc/ARTIFACT/README.md) when planning a change. This directory is the team handoff point. Build in the existing component directories.
+Use the [team implementation playbook](../docs/careatlas-team-playbook.html) as the project blueprint when planning a change. This directory is the team handoff point. Build in the existing component directories.
 
 | Owner | Workspace | Handoff |
 |---|---|---|
