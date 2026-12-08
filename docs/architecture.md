@@ -73,6 +73,8 @@ sequenceDiagram
 - Follow a proposal or allocation from its artifact URI to the Discovery snapshot, query, tract row and source table. For a tablet estimate, check the ACS device and connectivity evidence and the allocation's reason codes. Cellular-only household counts cannot establish usable coverage at a proposed delivery location, so tablet candidates stay conditional until coverage is verified. The allocation includes integer-cent totals and reconciles spending plus the remaining balance with the budget.
 - The equity audit compares funded tracts with the covered Mississippi sample after allocation. It records both denominators, the percentage-point differences and a reason if the funded cohort is empty. Audit demographics stay outside the ranking and model inputs.
 
+The demo pairs the live BigQuery ML explanation in the Track 2 planner with the saved evidence, deterministic allocation and cited export for the same tract in Atlas. [Worked demo](run-guide.md#demo-the-checkup-gap-to-grant-calculation)
+
 ## Sessions, artifacts and identity
 
 | Store | What it owns today |
@@ -88,7 +90,7 @@ The hosted Atlas identity uses Application Default Credentials and scoped IAM fo
 
 ## Model, guardrails and observability
 
-- All five Atlas agents share one Gemini configuration. Both agent packages default to Gemini 4 Neon on the `global` model endpoint. `CAREATLAS_GEMINI_MODEL` selects an operator override. Neon uses `LOW` thinking and a 4,096-token generation cap for the bounded tools and summaries. The SDK backs off up to three times on transient inference errors, so a model retry does not restart an allocation or export. [Gemini 4 Neon generation settings](https://docs.cloud.google.com/gemini/platform/models/guides/gemini-4-neon) · [Google Cloud throughput and throttling](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/standard-paygo)
+- All five Atlas agents share one Gemini configuration. Both agent packages default to Gemini 4 Hydrogen on the `global` model endpoint. `CAREATLAS_GEMINI_MODEL` selects an operator override. Hydrogen uses `LOW` thinking and a 4,096-token generation cap for the bounded tools and summaries. The SDK backs off up to three times on transient inference errors, so a model retry does not restart an allocation or export. [Gemini 4 Hydrogen generation settings](https://docs.cloud.google.com/gemini/platform/models/guides/gemini-4-hydrogen) · [Google Cloud throughput and throttling](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/standard-paygo)
 - Atlas routes tasks within the 65 covered Mississippi tracts. Specialists receive bounded inputs and have explicit tool lists. Discovery uses fixed MCP reads and parameterized BigQuery queries with a 128 MiB maximum billed-bytes limit for direct jobs. Treat evidence, artifacts and tool output as data. The operator approval is separate from asking Atlas to draft a proposal.
 - Atlas enables managed metadata telemetry for OpenTelemetry and Cloud Trace. Application logs record turn request IDs, artifact IDs and upstream error types. BigQuery jobs and the evidence artifacts carry provenance for follow-up. Use the scenario `run.json` and transcript to locate the session, request window and saved IDs. Monitor model throttling, latency and query or export failures in Google Cloud. [Agent Runtime tracing](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/tracing)
 
