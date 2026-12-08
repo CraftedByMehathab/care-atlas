@@ -13,6 +13,7 @@ from fastapi import HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 from google.adk.cli.fast_api import get_fast_api_app
 from google.adk.runners import InMemoryRunner
 from google.cloud import bigquery
@@ -46,6 +47,9 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# Mount local static assets (bundled Leaflet CSS/JS) so GIS map works with zero CDN dependency
+app.mount("/static", StaticFiles(directory=os.path.join(AGENT_DIR, "static")), name="static")
 
 # Mount full ADK Web UI & REST API under /adk so both the GIS Command Center (/)
 # and the standard ADK Dev UI (/adk/dev-ui/) remain live on Cloud Run.
