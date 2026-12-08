@@ -419,3 +419,6 @@ details summary { cursor: pointer; color: var(--teal-dark); }
 .data td .why { display: block; max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11.5px; color: var(--ink-3); }
 
 .scenario .more { margin-top: 18px; }
+
+.context-line { color: var(--ink-2); margin-bottom: 10px; }
+.context-line b { color: var(--ink); }

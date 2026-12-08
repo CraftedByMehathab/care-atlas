@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ApiFailure, api, newKey, streamAtlas } from "@/lib/api";
 import { contrastingPair } from "@/lib/contrast";
-import { checkupRate, usd, usdShort, vsState } from "@/lib/format";
+import { usd, usdShort } from "@/lib/format";
 import type { LayerId } from "@/lib/layers";
 import type { AllocationRun, EquityAudit, Evaluation, EvidenceRow, Override, Proposal, RankingMode, Scenario, UiHint } from "@/lib/types";
 import Allocate, { type RunError } from "./Allocate";
@@ -13,7 +13,7 @@ import Equity from "./Equity";
 import Evaluate, { type EvalView } from "./Evaluate";
 import MethodDrawer from "./MethodDrawer";
 import ProposalView from "./ProposalView";
-import { Metric, SourceKey } from "./ui";
+import { SourceKey } from "./ui";
 
 type Phase = "plan" | "evaluate";
 type PlanView = "discover" | "allocate" | "equity" | "proposal";
@@ -286,18 +286,13 @@ export default function Workspace() {
     document.querySelector(".main")?.scrollTo({ top: 0 });
   };
   const posGap = evidence?.filter((e) => e.predicted_gap_pp > 0).length;
-  const top = evidence?.[0];
 
   const metrics =
-    phase === "evaluate" ? null : planView === "discover" ? (
-      <>
-        <Metric label="Covered tracts" value="65" sub="6 of 82 Mississippi counties" />
-        <Metric label="Below state rate" tag="predicted" value={posGap ?? "…"} sub="tracts predicted under the state checkup rate" />
-        <Metric label="Lowest checkup rate" tag="predicted" value={top ? checkupRate(top.inputs.state_checkup_benchmark_pct, top.predicted_gap_pp) : "…"} sub={top ? `${top.inputs.tract_label}, ${top.inputs.county_name} · ${vsState(top.predicted_gap_pp)}` : ""} />
-        <Metric label="Missing broadband" tag="modeled" value={evidence?.filter((e) => e.recommendation === "wireline_subsidy").length ?? "…"} sub="wireline subsidy candidates" />
-        <Metric label="Missing devices" tag="observed" value={evidence?.filter((e) => e.recommendation === "tablet_kit").length ?? "…"} sub="tablet kit candidates, pending a coverage check" />
-        <Metric label="Near closure" tag="observed" value={evidence?.filter((e) => e.near_closure).length ?? "…"} sub="tracts within 25 km" />
-      </>
+    phase === "plan" && planView === "discover" && evidence ? (
+      <p className="context-line">
+        65 tracts in 6 counties. <b>{posGap}</b> are predicted below the state checkup rate; <b>{evidence.filter((e) => e.recommendation === "wireline_subsidy").length}</b> of those have a broadband barrier and{" "}
+        <b>{evidence.filter((e) => e.recommendation === "tablet_kit").length}</b> tracts have a device barrier.
+      </p>
     ) : null;
 
   return (
@@ -385,7 +380,7 @@ export default function Workspace() {
                 </button>
               )}
             </div>
-            {metrics && <div className="metrics">{metrics}</div>}
+            {metrics}
             {phase === "plan" && planView === "discover" && (
               <Discover
                 rows={evidence}
