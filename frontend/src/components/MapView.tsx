@@ -49,6 +49,8 @@ const pad = (b: number[], p: number): View => {
   const m = Math.max(w, h) * p;
   return { x: b[0] - m, y: b[1] - m, w: w + 2 * m, h: h + 2 * m };
 };
+/** The two layers a planner needs most; the rest sit under "More layers". */
+const MAIN_LAYERS: LayerId[] = ["predicted_gap", "interventions"];
 const STATE_VIEW = pad(geo.state.bbox, 0.03);
 /** Opening extent: the six covered counties with their uncovered neighbours in view. */
 const covered = geo.counties.filter((c) => c.covered);
@@ -122,12 +124,20 @@ export default function MapView(p: Props) {
     <section className={`map ${p.expanded ? "map-expanded" : ""}`} aria-label="Map of covered census tracts">
       <div className="map-bar">
         <div className="seg" role="tablist" aria-label="Map layer">
-          {LAYERS.map((l) => (
+          {LAYERS.filter((l) => MAIN_LAYERS.includes(l.id)).map((l) => (
             <button key={l.id} role="tab" aria-selected={l.id === p.layer} className={l.id === p.layer ? "on" : ""} onClick={() => p.onLayer(l.id)}>
               {l.short}
             </button>
           ))}
         </div>
+        <select className={`more-layers ${MAIN_LAYERS.includes(p.layer) ? "" : "on"}`} aria-label="More map layers" value={MAIN_LAYERS.includes(p.layer) ? "" : p.layer} onChange={(e) => e.target.value && p.onLayer(e.target.value as LayerId)}>
+          <option value="">More layers</option>
+          {LAYERS.filter((l) => !MAIN_LAYERS.includes(l.id)).map((l) => (
+            <option key={l.id} value={l.id}>
+              {l.short}
+            </option>
+          ))}
+        </select>
         <nav className="crumbs" aria-label="Geographic level">
           <button onClick={() => p.onCounty("all")} disabled={p.county === "all"}>
             Mississippi
