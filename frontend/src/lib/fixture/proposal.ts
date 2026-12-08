@@ -40,7 +40,7 @@ export function buildProposal(id: string, version: number, run: AllocationRun, e
       heading: "Recommendation",
       paragraphs: [
         `From a hypothetical grant budget of ${usd(run.budget_cents)}, fund ${funded.length} wireline subsidy project${funded.length === 1 ? "" : "s"} totalling ${usd(run.proposed_cents)} to reach ${locations.toLocaleString("en-US")} locations modeled as lacking adequate broadband [3]. ${usd(run.remaining_cents)} stays unallocated.`,
-        `On placeholder assumptions, this could mean about ${run.expected_impact.checkups_mid} more adults with a yearly checkup (range ${run.expected_impact.checkups_low} to ${run.expected_impact.checkups_high}). Treat that as a planning assumption, not a forecast.`,
+        ...(impactMode ? [`On placeholder assumptions, this could mean about ${run.expected_impact.checkups_mid} more adults with a yearly checkup (range ${run.expected_impact.checkups_low} to ${run.expected_impact.checkups_high}). Treat that as a planning assumption, not a forecast.`] : []),
         conditional.length
           ? `Hold ${conditional.length} cellular tablet kit candidate${conditional.length === 1 ? "" : "s"} (${kits.toLocaleString("en-US")} kits, ${usd(run.conditional_cents)} if all proceed) as conditional. No funds are committed to them until cellular coverage is verified [4][5].`
           : `No tablet kit candidates are held as conditional in this run.`,
