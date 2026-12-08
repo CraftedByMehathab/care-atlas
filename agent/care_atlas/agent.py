@@ -41,7 +41,7 @@ def build_atlas(settings: Settings) -> Agent:
                 retry_options=types.HttpRetryOptions(attempts=4, initial_delay=5, max_delay=20, jitter=3),
             ),
         )
-        if settings.gemini_model == "gemini-4-neon" else None
+        if settings.gemini_model in {"gemini-4-hydrogen", "gemini-4-neon"} else None
     )
     store = ArtifactStore(settings)
     specialists = build_specialists(model, EvidenceQueries(settings), store, generation_config)

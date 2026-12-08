@@ -55,6 +55,16 @@ bash scripts/run-scenario.sh evaluation --approve-demo
 
 Run several scenarios in sequence with `bash scripts/run-scenarios.sh discovery budget-revision proposal`. The batch runner opens a fresh session per scenario and stops on the first error. Use `--env-file PATH` with the single-scenario runner for an alternate configuration. To add or edit prompts, use the [scenario format and runner reference](../scripts/README.md#write-a-scenario).
 
+## Demo the checkup-gap-to-grant calculation
+
+Tell the judges that CareAtlas explains a tract's routine-checkup gap and runs a reproducible calculation to decide what the grant can fund. BigQuery ML supplies signed contributions to the prediction. The allocator applies the budget and eligibility rules in Python. The proposal records the evidence and the decision together.
+
+1. In the [Track 2 planner](../agent/README.md#live-cloud-run-service-care-atlas-ms-track2), ask “For Bolivar County tract `28011950100`, run the live BigQuery ML explanation. Show the model, the three signed drivers, and the distance to the nearest safety-net facility.”
+2. Run `bash scripts/run-scenario.sh proposal` to show that tract's saved evidence, allocation and exports in Atlas. The current Atlas deployment reads the team's materialized predictions. The Track 2 planner runs the live explanation.
+3. Walk through the worked result. For a **$1.4M** demo budget, **471** modeled broadband-serviceable locations at **$2,500** each cost **$1,177,500**, leaving **$222,500**. The **103** tablet kits are a conditional upper bound from the smaller of the ACS cellular-only and device-gap counts. Joint household eligibility and usable coverage still need verification.
+
+Describe the CDC PLACES checkup figure as a tract-level estimate. The signed drivers explain the model's prediction. Estimating how many extra checkups the grant would cause would require follow-up outcome data and a suitable evaluation design. [CDC PLACES methodology](https://www.cdc.gov/places/methodology/index.html) · [BigQuery ML local explainability](https://cloud.google.com/bigquery/docs/xai-overview)
+
 ## Troubleshooting and local checks
 
 - **Access denied** Check the project, runtime region, bucket and database in `.env`, then verify your Application Default Credentials and access to those resources. A successful agent invocation and an artifact download require separate permissions.

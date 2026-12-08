@@ -50,7 +50,7 @@ class Settings:
         return cls(
             project_id=project_id,
             gemini_location=os.environ.get("GOOGLE_CLOUD_LOCATION", "global"),
-            gemini_model=os.environ.get("CAREATLAS_GEMINI_MODEL", "gemini-4-neon"),
+            gemini_model=os.environ.get("CAREATLAS_GEMINI_MODEL", "gemini-4-hydrogen"),
             dataset_id=dataset_id,
             bigquery_location=os.environ.get("A4I_LOCATION", "US"),
             artifact_bucket=bucket,
