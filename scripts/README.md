@@ -42,7 +42,7 @@ bash scripts/run-scenarios.sh discovery budget-revision proposal
 | [`discovery`](scenarios/discovery.md) | Observed checkup evidence for a covered Mississippi tract, source and Discovery artifact |
 | [`budget-revision`](scenarios/budget-revision.md) | The $2M and $1.4M allocations in the same session, retaining the earlier allocation and using the same evidence |
 | [`proposal`](scenarios/proposal.md) | An allocation, its proposal and the private PDF and CSV exports |
-| [`evaluation`](scenarios/evaluation.md) | An explicit demo approval and the labeled simulated 90-day scorecard |
+| [`evaluation`](scenarios/evaluation.md) | An explicit demo approval and the labeled simulated 90-day scorecard for backend verification |
 
 The runner prints the runtime, managed session ID, each prompt, tool starts and Atlas's answer. It writes `transcript.md`, a `run.json` manifest and downloaded files under `artifacts/` in a fresh output directory. A missing required artifact, failed turn or timeout exits nonzero and preserves completed steps. Retrying a command opens a new session. The batch runner validates all names before opening the first session and stops on failure.
 

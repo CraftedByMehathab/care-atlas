@@ -38,7 +38,7 @@ Run the named Markdown scenarios against the hosted agent to stream progress and
 - Allocate $2 million across the covered tracts. Explain the budget, the funded projects and the equity audit.
 - Reduce the budget to $1.4 million using the same evidence. Draft a board proposal with a PDF budget chart and a CSV.
 - Why is the proposed tablet quantity conditional? Show the ACS device and connectivity inputs for the tract and the coverage verification still needed.
-- Show the simulated 90-day evaluation for this approval URI. Supply the approval created by an authorized operator.
+- In the backend verification scenario, show the simulated 90-day evaluation for this approval URI. Supply the approval created by an authorized operator. The browser's Evaluate step shows projected reports for the selected allocation.
 
 The wider challenge README includes kiosks, mobile care and additional field verification. CareAtlas's Track 2 allocation supports modeled wireline subsidies and conditional tablet kits. It uses $2,500 per wireline serviceable location and $500 per tablet kit as provisional demo unit costs. The first ranking weights the gap signal at 70% and the modeled unserved BSL share at 30%. It spends in ranked order with a GEOID tie-break and preserves the hard budget cap. Broadband serviceable locations do not estimate households.
 

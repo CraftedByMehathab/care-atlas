@@ -4,18 +4,29 @@ Start each feature with the [team implementation playbook](docs/careatlas-team-p
 
 Read the [CareAtlas architecture](docs/architecture.md) when changing agent responsibilities, A2A delegation, artifact tools, deployment or guardrails.
 
+## Product flow
+
+CareAtlas has four steps. Use these names in code, UI and docs.
+
+1. **Discover.** Discovery finds, ranks and explains the tracts that need funding.
+2. **Proposal.** Atlas proposes a funding split for the budget. Allocation saves the first run.
+3. **Adjust.** The planner changes amounts across areas in chat or with the budget control. Both call the same allocation operation, and each accepted edit saves a new run.
+4. **Evaluate.** Each change refreshes the selected run's estimated reach, spending split, equity audit and board memo. Label projections as estimates.
+
+The Proposal step means Atlas's funding proposal. The Proposal specialist writes the board memo shown in Evaluate. The browser workflow ends at planning and approval. Use the separate 90-day simulation for backend verification.
+
 ## Responsibilities
 
-- Atlas is the planner's contact. It reads the selected scenario, run and tract, delegates bounded tasks to Discovery, Allocation, Proposal and Evaluation, and presents one answer. Use Python ADK and Gemini on Google Cloud. Use authenticated A2A for the hosted Agent Runtime design and the in-process ADK adapter for local development.
+- Atlas is the planner's contact. It reads the selected scenario, run and tract, delegates bounded tasks to Discovery, Allocation, Proposal and the demo-only Evaluation specialist, and presents one answer. Use Python ADK and Gemini on Google Cloud. The hosted v1 uses in-process ADK delegation. Authenticated A2A remains the target for independent deployments.
 - Discovery extends the local Evidence implementation. It uses the managed BigQuery MCP for a real evidence lookup and a custom, parameterized BigQuery ML tool for live `ML.EXPLAIN_PREDICT`. Return the model and snapshot IDs, source references and up to three signed drivers per tract. Confirm the model and explanation SQL with the data owner.
 - Allocation calls deterministic code for eligibility, stable ranking, integer-cent arithmetic and hard caps. Chat and direct budget edits call the same operation. Keep unverified coverage conditional and store a fresh run for each accepted edit.
 - Allocation runs the deterministic equity audit after the funded cohort is fixed. It reports shares, percentage-point differences and denominators against the covered Mississippi sample. Keep audit demographics out of predictors and ranking and explain unavailable results.
-- Proposal builds a cited draft and export from one saved allocation and audit. Only an explicit user action freezes the proposal version, run, KPI baselines and targets.
-- Evaluation calls deterministic tools to compare observations with those frozen targets. Mark simulated observations at the point of use. A revised scenario requires a planner action.
+- Proposal builds a cited board memo and exports for Evaluate from one saved allocation and audit. Only an explicit user action freezes the memo version and its run. Label projected figures as estimates.
+- The backend-only Evaluation tool checks the labeled 90-day simulation against a demo approval. Browser Evaluate uses projections for the selected planning run.
 
 ## Application and operations
 
-The Next.js workspace consumes the [proposed v1 contract](docs/frontend-backend-contract.md). Keep authentication, cloud credentials and ADK tool calls server-side. Stream Atlas text and specialist progress through the application API. A saved-run event lets the UI fetch authoritative rows and totals. Use the contract's retry rules to avoid a second allocation after a disconnect.
+The Next.js workspace consumes the [proposed v1 contract](docs/frontend-backend-contract.md). Keep authentication, cloud credentials and ADK tool calls server-side. Stream Atlas text and specialist progress through the application API. A saved-run event lets the UI fetch authoritative rows and totals. Use the contract's retry rules to avoid a second allocation after a disconnect. For frontend work, follow the [frontend agent guide](frontend/AGENTS.md) and its spec, plan and status docs.
 
 Use Google Cloud for hosted services and resources. The proposed stack uses managed sessions for conversation, Firestore for scenario runs and approval records, and shared artifact tools backed by private Cloud Storage. Keep the server adapter replaceable between Next.js and a thin FastAPI service on Cloud Run. Trace requests, delegation, tool calls and BigQuery jobs with OpenTelemetry and Cloud Trace. Correlate structured Cloud Logging entries with run and request IDs. Monitor latency and upstream errors with Cloud Monitoring. Get explicit approval before provisioning, changing IAM or deploying.
 

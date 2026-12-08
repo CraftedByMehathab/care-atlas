@@ -13,28 +13,29 @@
 <header><div class="shell">
 <div class="label">CareAtlas · Agents for Impact 2026</div>
 <h1>Team implementation<br>playbook</h1>
-<p>Help Mississippi’s state broadband grants team turn a budget question into a defensible tract-level funding plan, then show how an approved investment could be evaluated.</p>
+<p>Help Mississippi’s state broadband grants team turn a budget question into a defensible tract-level funding plan and evaluate its projected reach and equity before deciding.</p>
 <div class="chips"><span>Track 2 · Broadband &amp; devices</span><span>65 tracts · 6 counties</span><span>One Python ADK orchestrator</span></div>
 </div></header>
 <main class="shell">
 <nav class="nav" aria-label="Playbook contents"><a href="#lifecycle">Lifecycle</a><a href="#team">Team &amp; sequence</a><a href="#architecture">Agent &amp; tools</a><a href="#data">Data &amp; contracts</a><a href="#evals">Release gates</a><a href="#sources">Sources</a></nav>
 <section id="lifecycle">
-<div class="label muted">Product scope</div><h2>Plan → Evaluate</h2>
-<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))">
-<article class="card"><div class="label">P0 · Live</div><h3>Plan</h3><p><strong>Discover</strong> ranks and explains tracts. <strong>Allocate</strong> matches interventions and reruns constrained scenarios. <strong>Equity</strong> audits distribution. <strong>Proposal</strong> creates a board-ready draft from the selected run.</p></article>
-<article class="card sim"><div class="label">P1/P2 · Future-facing prototype</div><h3>Evaluate</h3><p>Assess delivery, adoption, healthcare outcomes and equity outcomes against the approved baseline and targets. Show evidence gaps and improvement recommendations that can inform a new planning run. Use labeled simulated results for the hackathon.</p></article>
+<div class="label muted">Product flow</div><h2>Discover → Proposal → Adjust → Evaluate</h2>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))">
+<article class="card"><div class="label">Step 1</div><h3>Discover</h3><p>Find the areas that need funding. Rank and explain tracts with broadband, device and checkup evidence and up to three signed model drivers.</p></article>
+<article class="card"><div class="label">Step 2</div><h3>Proposal</h3><p>Atlas proposes a funding split between wireline subsidies and cellular tablet kits for the budget, with a status and reason for each tract. The first allocation run is saved.</p></article>
+<article class="card"><div class="label">Step 3</div><h3>Adjust</h3><p>The planner tries different amounts across areas, in chat or with the budget control. Both call the same allocation service, and every accepted edit saves a new run.</p></article>
+<article class="card"><div class="label">Step 4</div><h3>Evaluate</h3><p>Each change refreshes the projected reports for the selected run: estimated household reach, spending by intervention, the equity audit and the board memo. Projections are labeled as estimates.</p></article>
 </div>
 <div class="note"><strong>Demo scenario.</strong> Start with $2 million in hypothetical flexible funding. Cover Leflore, Coahoma, Bolivar, Washington and Sunflower plus Hinds as the urban comparator. The 65 supplied tracts are the planning area. Support needs-first discovery and budget-first allocation in the same workspace. Add a map and scenario comparison after the live workflow is stable.</div>
-<p>Use persistent lifecycle navigation and a contextual assistant beside the results. Budget edits through chat and UI controls should call the same allocation service. An explicit demo approval freezes the proposal, allocation run, KPI baselines and targets. Open Evaluate from that snapshot and link any follow-up scenario to it. Label all simulated results in the UI and exports.</p>
 <h3 id="workspace">Planning workspace</h3>
-<p>Build a desktop-first workspace with a collapsible Atlas panel. Keep the selected scenario, tract, geography and budget visible. Sync table filters, the evidence drawer and the budget control with Atlas. Use accessible contrast, readable tables, clear units and point-of-use labels for modeled broadband, predicted gaps, estimated reach and simulated results. Provide loading, empty, unavailable-data and failed-recalculation states.</p>
+<p>Build a desktop-first workspace with a collapsible Atlas panel and persistent four-step navigation. Keep the selected scenario, tract, geography and budget visible. Sync table filters, the evidence drawer and the budget control with Atlas. Use accessible contrast, readable tables, clear units and point-of-use labels for modeled broadband, predicted gaps and estimated reach. Provide loading, empty, unavailable-data and failed-recalculation states.</p>
 <ul>
 <li><strong>Discover.</strong> Rank and filter tracts. Open source citations, up to three signed drivers, and the device and broadband evidence from each row. Compare a tract with a wireline barrier and one with a device barrier that still needs cellular coverage verification. Build the table workflow before adding a map.</li>
-<li><strong>Allocate.</strong> Make the $2 million to $1.4 million change the main walkthrough. Show spending, remaining funds, intervention units and reason codes. Keep conditional tablet candidates visibly distinct from funded projects and show estimated household reach when supported.</li>
-<li><strong>Equity.</strong> Name the funded and covered-sample cohorts, show their denominators and express share changes in percentage points. Surface why the comparison is unavailable when evidence or the funded cohort is missing.</li>
-<li><strong>Proposal.</strong> Show the selected run, assumptions, trade-offs and citations. Offer the report PDF with its budget chart and the row-level CSV. Use a separate <strong>Approve demo proposal</strong> action to open Evaluate from the approved version.</li>
-<li><strong>Evaluate.</strong> Keep the approved proposal and reporting window visible alongside performance, healthcare outcomes, equity outcomes and recommendations. At 90 days the simulated fixture reports 30 active households out of 50 enrolled, or 60% against an 80% target. Show the −20 percentage-point variance and mark healthcare outcomes pending until compatible observations arrive. Link a revised planning scenario to its evaluation.</li>
+<li><strong>Proposal.</strong> Show Atlas’s initial funding split for the selected budget. Show the eligibility status and reason for each tract, with separate labels for conditional and funded projects.</li>
+<li><strong>Adjust.</strong> Make the $2 million to $1.4 million change the main walkthrough. Chat and the budget control call the same allocation operation. Save a new run on each accepted edit and explain which investments changed.</li>
+<li><strong>Evaluate.</strong> Refresh the selected run’s estimates, spending split, equity audit and board memo after a saved adjustment. Show funded and baseline cohort denominators and why comparisons are unavailable when evidence is missing. Offer the PDF with its budget chart and the row-level CSV. An explicit approval freezes the board memo version and its run.</li>
 </ul>
+<p>The browser flow ends at planning and memo approval. Keep the labeled 90-day simulation in the backend verification scenarios.</p>
 </section>
 <section id="team">
 <div class="label muted">Delivery plan</div><h2>Three owners, one integration contract</h2>
@@ -45,26 +46,24 @@
 </div>
 <div class="scroll" tabindex="0" role="region" aria-label="Delivery sequence"><table><thead><tr><th>When</th><th>Parallel work</th><th>Handoff gate</th></tr></thead><tbody>
 <tr><td>0:00–0:30</td><td>Agree on state, rules, audit cohort and typed fixtures. Data starts load. Agent builds ADK shell. UI builds against fixture responses.</td><td>Freeze v1 contract, name the cloud resources and select contrasting demo cases.</td></tr>
-<tr><td>0:30–1:45</td><td>Data validates tables, trains baseline and supplies sample explanations. Agent builds rules and budget tests, then deploys a stub early. UI wires Discover and Allocate.</td><td>Real tract evidence parses against the same contract as fixtures.</td></tr>
+<tr><td>0:30–1:45</td><td>Data validates tables, trains baseline and supplies sample explanations. Agent builds rules and budget tests, then deploys a stub early. UI wires Discover and Proposal.</td><td>Real tract evidence parses against the same contract as fixtures.</td></tr>
 <tr><td>1:45–3:00</td><td>Connect live scoring, matching, reallocation, audit and memo. Validate cloud identity and errors, then wire the UI to the deployed endpoint.</td><td>One end-to-end run and one follow-up budget change pass against Atlas on Agent Runtime.</td></tr>
-<tr><td>3:00–4:30</td><td>Run edge cases and rehearse. Once live Plan passes, add the labeled Evaluate prototype. Product owns fixtures and UI, Data reviews definitions and denominators, and Agent checks calculations. Capture metrics and record the live walkthrough.</td><td>Keep the required Plan demo runnable even if optional screens are cut.</td></tr>
+<tr><td>3:00–4:30</td><td>Run edge cases and rehearse. Once Discover, Proposal and Adjust pass live, finish the Evaluate projected reports. Product owns fixtures and UI, Data reviews definitions and denominators, and Agent checks calculations. Capture metrics and record the live walkthrough.</td><td>Keep the four-step demo runnable even if optional screens are cut.</td></tr>
 </tbody></table></div>
 </section>
 <section id="architecture">
 <div class="label muted">Agent design</div><h2>Atlas and its planning specialists</h2>
-<p><strong>Atlas owns the conversation.</strong> The deployed <code>careatlas-dev</code> on Google Agent Runtime uses Gemini and in-process ADK delegation to Discovery, Allocation, Proposal and Evaluation. It uses managed Sessions for chat and private artifact storage for saved results. Allocation audits the funded cohort after selection. The trusted operator records explicit demo approval today. The proposed browser adapter will own that user action, translate status updates and resolve artifact downloads. Authenticated A2A remains an independent deployment milestone. See the <a href="architecture.md">CareAtlas architecture</a>, <a href="frontend-backend-contract.md">frontend–backend contract</a> and <a href="../scripts/README.md">runnable backend scenarios</a>.</p>
+<p><strong>Atlas owns the conversation.</strong> The deployed <code>careatlas-dev</code> on Google Agent Runtime uses Gemini and in-process ADK delegation. Managed Sessions hold chat history and private artifact storage holds saved results. Allocation audits the funded cohort after selection. The Proposal specialist writes the memo shown in Evaluate. The proposed browser adapter owns the explicit memo approval, translates status updates and resolves artifact downloads. Authenticated A2A remains an independent deployment milestone. See the <a href="architecture.md">CareAtlas architecture</a>, <a href="frontend-backend-contract.md">frontend–backend contract</a> and <a href="../scripts/README.md">runnable backend scenarios</a>.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Tool responsibilities"><table><thead><tr><th>Tool or adapter</th><th>Reads → returns</th><th>Testable constraints</th></tr></thead><tbody>
 <tr><td><strong>Discovery &amp; matching</strong><br><code>discover_tracts</code> and <code>explain_tract</code></td><td>Managed BigQuery MCP, team predictions, ACS and FCC features, safety-net and closure context → cited evidence and up to three signed drivers.</td><td>Label stored team predictions. Enable live <code>ML.EXPLAIN_PREDICT</code> for an approved model using the fixed parameterized query. Mark weak or missing evidence.</td></tr>
 <tr><td><strong>Scenario allocation</strong><br><code>allocate_budget</code></td><td>Saved Discovery result, budget and eligibility and cost rules → funded, conditional, deferred or ineligible rows, totals and reasons.</td><td>Compute in integer cents. Recalculate on changes, preserve the prior run and enforce the budget cap. Treat BSLs as modeled locations and keep unverified tablet counts conditional.</td></tr>
 <tr><td><strong>Distribution audit</strong><br><code>audit_equity</code></td><td>Frozen funded tract IDs, covered baseline and aggregate ACS audit fields → representation shares, percentage-point deltas and denominators.</td><td>Only after allocation. Audit results cannot alter ranks automatically. Empty or missing denominator returns unavailable.</td></tr>
-<tr><td><strong>Proposal assembly</strong><br><code>draft_proposal</code></td><td>Saved allocation, audit and discovery references → a draft, a PDF budget chart and row-level CSV.</td><td>Use the same cents, units and evidence in every export. Keep proposal approval separate from draft creation.</td></tr>
-<tr><td><strong>Performance Evaluator</strong><br><code>evaluate_approval</code> · simulated v1</td><td>Explicitly approved demo proposal and the 90-day fixture → KPI scorecard, variance and pending measurements.</td><td>Compute in code. Match periods, units, metric definitions and denominators before adding real observations. Human review precedes any planning revision.</td></tr>
+<tr><td><strong>Board memo</strong><br><code>draft_proposal</code></td><td>Saved allocation, audit and discovery references → a draft, a PDF budget chart and row-level CSV.</td><td>Use the same cents, units and evidence in every export. Include trade-offs, eligibility, assumptions and outstanding verification. Keep approval separate from drafting.</td></tr>
 </tbody></table></div>
 <p>Use BigQuery’s built-in MCP server or Google’s MCP Toolbox for Databases for at least one demonstrated interaction. Scope service identity to required read views and query jobs. Keep writes and broad data access outside the model toolset. Bound query size, result rows and execution time. Version the model, input snapshot, rules and assumption set together.</p>
 <h3>Additional reviewers after the live release gates pass</h3>
 <ul>
 <li><strong>Evidence reviewer.</strong> Read-only access to the proposal fact bundle and sources. Flags unsupported claims or missing caveats. Evaluate by seeding an invented claim and checking that it is flagged.</li>
-<li><strong>Impact reviewer.</strong> Consider a separate read-only reviewer after the sprint if independent review is needed. It reads validated KPI deltas and evidence gaps and flags unsupported claims. During the hackathon the same orchestrator handles outcome interpretation and improvement recommendations.</li>
 </ul>
 <p class="muted">The Proposal specialist drafts its memo from the selected run, the equity audit and their cited evidence.</p>
 </section>
@@ -86,9 +85,8 @@
 <li>Suggested scoring uses 60% health need, 25% potential household reach and 15% cost efficiency, normalized on a stable candidate set. Define scales, missing-value rules and rounding in the assumption set. Check sensitivity to reach appearing in efficiency. For the sprint, use a documented score-ordered selection of indivisible projects with a stable tie-break. If a required bound cannot be met, report no compliant result or use a solver that can establish feasibility. A greedy failure alone cannot prove infeasibility.</li>
 <li>Use editable versioned costs and separate estimated reach from observed adoption. Keep BSLs distinct from households. Return unknown where a reach estimate lacks a supported conversion. Use aggregate public data and keep credentials and personal information out of prompts, logs and submissions. Add external coverage data only after documenting source, vintage, license, join keys and coverage. The starter data suffice to demo conditional candidates.</li>
 </ul>
-<h3>Evaluation evidence</h3>
-<p>Prioritize the five planning tables. The starter snapshot provides historical routine checkup, device and demographic baselines plus modeled broadband availability. Evaluate can later ingest aggregate provider reports for locations connected, devices delivered and spending, usage reports for active subscriptions or devices, and comparable follow-up healthcare utilization for telehealth and routine checkup outcomes. Compare outcomes by geography or eligible cohort only where data are comparable and denominators support reporting.</p>
-<p>Keep the hackathon results fixture separate from source tables. Capture delivery, adoption and outcome indicators separately. A before-and-after difference is descriptive. A causal impact estimate requires a defensible comparison design and compatible longitudinal observations.</p>
+<h3>Projected reports</h3>
+<p>Evaluate shows projections for the selected run: estimated household reach where a supported conversion exists, spending by intervention, the equity audit and the board memo. Label every projection as an estimate, keep estimated reach separate from observed adoption and return unknown where a conversion is unsupported. Projections help compare options. They are not impact estimates.</p>
 <h3>Proposed v1 handoff</h3>
 <p>The sketch below records the data team's proposed fields. Use the <a href="frontend-backend-contract.md">frontend–backend contract</a> for browser-facing payloads. Data and agent owners should agree on mappings to the actual BQML output before integration.</p>
 <pre><code>ScenarioRequest
@@ -112,19 +110,7 @@ EquityAudit
   groups[{metric, selected_share, baseline_share, delta_pp}]
 
 ApprovedProposal
-  proposal_id, run_id, version, approval_event_id, evidence_refs[]
-  targets[{metric_id, definition, unit, direction, geography_id, cohort,
-    baseline_value, baseline_period, target_value, target_period,
-    denominator_definition, baseline_source_ref}]
-
-EvaluationObservation
-  observation_id, approval_event_id, metric_id, geography_id, cohort,
-  period, unit, numerator, denominator, value, source_ref, data_mode
-
-EvaluationResult
-  approval_event_id, metrics[{metric_id, data_mode, observed_value,
-    variance_to_target, change_from_baseline, unit, coverage, status,
-    reason_codes[], evidence_refs[]}], recommendations[]</code></pre>
+  proposal_id, run_id, version, approval_event_id, evidence_refs[]</code></pre>
 <p>Use null plus a reason for unavailable values. Define shares as 0–1 and gaps and deltas in percentage points. Evidence references should identify source, dataset snapshot or vintage and tract or query result. Keep each proposal and audit tied to one run. Reject stale client updates or create a new run. Return typed validation, missing-evidence and upstream error states. Preserve the last successful run with a visible status if a refresh fails.</p>
 <p><strong>Audit recipe.</strong> Compare funded tracts with all loaded Mississippi tracts and label that denominator <em>covered Mississippi sample</em>. Add a statewide comparator only with separately verified statewide data. Weight demographic shares by the applicable population universe when available, or clearly label an unweighted tract mean. Use household denominators for zero-vehicle households. Publish both numerators or cohort counts and coverage where available. Break out the two intervention types where counts support interpretation.</p>
 </section>
@@ -136,10 +122,9 @@ EvaluationResult
 <tr><td>Agent · connectivity and injected instructions</td><td>Known coverage gap blocks tablet funding. Unknown coverage stays conditional or requires assessment. Double jeopardy surfaces physical options for review. Instructions embedded in records cannot authorize arbitrary queries, tool access or decisions.</td></tr>
 <tr><td>Agent · $2M → $1.4M, then hard caps</td><td>New run, no duplicate projects, pinned prior run, deterministic replay, funded cost plus remainder equals budget, no excluded or unverified projects counted as approved awards. Exercise zero and negative budgets, ties, excluded counties and impossible or unresolved minimums.</td></tr>
 <tr><td>Data + Agent · audit fixture and zero funded</td><td>Independently reproduce shares and percentage-point deltas for a hand-checkable fixture. Coverage is visible, zero denominator yields unavailable and audit columns never appear in model, matching or scoring inputs.</td></tr>
-<tr><td>Product + Agent · approval and performance evaluation</td><td>Approval locks the run, baseline and targets. The 30/50 fixture calculates 60% activation and −20 pp vs. the 80% target. Test missing data, zero denominators, mismatched periods, incomparable cohorts and metric direction. Simulated rows retain their labels in exports and summaries. Recommendations cite metrics and can lead to a linked scenario. Before-and-after changes carry no causal claim.</td></tr>
+<tr><td>Product + Agent · Evaluate projections</td><td>Every adjustment refreshes reach, spending split, equity audit and memo for the new run. Projections carry an estimate label, unsupported reach returns unknown and no projection appears as an observed result. Approval freezes the memo version and its run.</td></tr>
 <tr><td>Integration · cloud and failure replay</td><td>Demonstrate Python ADK, Google-managed MCP, a custom tool and live BQML explanations from Agent Runtime. Force timeout or missing data and confirm clear recovery without fabricated evidence or silent fixture substitution.</td></tr>
 </tbody></table></div>
-<div class="note sim"><strong>Illustrative Evaluate fixture.</strong> At 90 days, 30 of 50 enrolled households are active (60%) against an 80% target, a −20 percentage-point variance. Recommend checking coverage and onboarding barriers before changing the next allocation. Leave healthcare outcomes pending until compatible follow-up data arrive.</div>
 <h3>Submission checklist</h3>
 <ul class="checklist">
 <li><label><input type="checkbox">Public team GitHub repository link</label></li>
@@ -147,7 +132,7 @@ EvaluationResult
 <li><label><input type="checkbox">Pitch deck showing model evaluation, provenance, quantitative equity and limitations</label></li>
 <li><label><input type="checkbox">Pitch video of up to three minutes showing a live run</label></li>
 </ul>
-<p>Record the budget edit, contrasting tract explanations, equity result and draft memo first. Show the labeled Evaluate preview if time permits. Aim for a three-minute walkthrough. Use the <a href="#workspace">workspace design</a> and <a href="frontend-backend-contract.md">browser contract</a> for the UI handoff. Map each screen to its saved data or labeled fixture.</p>
+<p>Record two contrasting tracts in Discover, Atlas’s proposal for $2 million, the adjustment to $1.4 million and the projected reports in Evaluate. Aim for a three-minute walkthrough. Use the <a href="#workspace">workspace design</a> and <a href="frontend-backend-contract.md">browser contract</a> for the handoff. Map each screen to its saved data or labeled fixture.</p>
 </section>
 <section id="sources">
 <div class="label muted">Source record · checked December 8, 2026</div><h2>Verified project references</h2>

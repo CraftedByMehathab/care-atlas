@@ -1,0 +1,22 @@
+# Local PostgreSQL for development and tests. Production uses Cloud SQL.
+name: careatlas
+
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: careatlas
+      POSTGRES_PASSWORD: careatlas
+      POSTGRES_DB: careatlas
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./prisma/init-test-db.sql:/docker-entrypoint-initdb.d/init-test-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U careatlas"]
+      interval: 2s
+      retries: 15
+
+volumes:
+  postgres-data:
