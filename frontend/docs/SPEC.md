@@ -30,7 +30,7 @@ The only figures on the page are scope facts (65 tracts, six counties, five sour
 
 ## Out of scope for the pilot
 
-Workspace views, Atlas chat, `/api/v1` operations beyond `/me`, roles and permissions, other sign-in providers, maps and the four workspace steps. They stay in the [PLAN.md backlog](PLAN.md#backlog).
+Workspace views, Atlas chat, `/api/v1` operations beyond `/me`, roles and permissions, other sign-in providers, maps and the four workspace steps. The workspace is specified [below](#spec-planning-workspace-phase-4).
 
 ## Authentication
 
@@ -53,3 +53,44 @@ Workspace views, Atlas chat, `/api/v1` operations beyond `/me`, roles and permis
 8. Signed out, `/dashboard` redirects to `/signin` and `/api/v1/me` returns `401` with the contract error body.
 9. Signed in, `/dashboard` shows the user's name and `/api/v1/me` returns that user. **Sign out** ends the session, and `/dashboard` redirects again.
 10. Every page shows the site header: the CareAtlas wordmark linking to `/`, links to the landing sections (from tablet width up), and **Sign in** when signed out or the user's name linking to `/dashboard` when signed in. Each section link scrolls its section heading into view below the header.
+
+# Spec: planning workspace (Phase 4)
+
+The pilot above is live. The workspace replaces the `/dashboard` placeholder. A signed-in planner moves through **Discover → Proposal → Adjust → Evaluate** for the covered Mississippi sample, with Atlas beside every step.
+
+## Sources of truth
+
+| Data | Source | Access |
+|---|---|---|
+| Conversation, evidence, saved allocation runs, equity audit, board memo and exports | Atlas on Google Agent Runtime (`agent/care_atlas`, deployment `careatlas-dev`) | Managed sessions and streamed events. Saved results are immutable artifacts (`careatlas://artifact/…`) in Cloud Storage with Firestore manifests. |
+| Tract shapes, facilities and closures for the map | Cloud Run GIS server (`care-atlas-ms-track2`, `GET /api/gis/map-data`) | Read-only. The workspace ignores its grant buckets, allocations and chat, so every figure about funding comes from Atlas. |
+
+The browser calls only `/api/v1`. Next.js route handlers sign in the user, call both backends with the frontend's service account, and follow the [frontend–backend contract](../../docs/frontend-backend-contract.md). Agent sessions use the signed-in user's ID, so no planner sees another planner's conversation or runs.
+
+## Routes
+
+| Route | Purpose |
+|---|---|
+| `/dashboard` | Lists the planner's scenarios and opens or creates one |
+| `/dashboard/[scenarioId]` | The workspace. `?step=` selects Discover, Proposal, Adjust or Evaluate, and `?run=` and `?tract=` keep the selection in the URL. |
+| `/api/v1/*` | The contract operations, behind sign-in |
+
+## Steps
+
+1. **Discover.** A map and a ranked table of the 65 covered tracts. Selecting a tract opens its evidence: observed and predicted gap, up to three signed drivers, recommendation, verification status and cited sources. Predicted values say Predicted, modeled broadband says Modeled.
+2. **Proposal.** Atlas's first allocation for the scenario budget ($2 million by default), saved as the first run: rows by tract and intervention with status and reason, proposed and remaining totals.
+3. **Adjust.** The planner changes the budget with the budget control or in chat. Both make one saved run through the same allocation operation. The table shows the selected run, and earlier runs stay readable. A tablet kit in a tract with unverified coverage stays conditional and says why.
+4. **Evaluate.** For the selected run: spending by intervention, estimated household reach (or why it is unavailable), the equity audit with denominators and percentage-point differences, and the board memo with PDF and CSV downloads. Projections carry the Estimated label. **Approve** freezes the memo version and its run. Tracking results after approval is out of scope.
+
+**Atlas panel.** Collapsible on every step. It sends the selected scenario, run and tract with each message, streams Atlas's answer and specialist progress, and follows `run_saved` to the new run.
+
+## Acceptance criteria
+
+11. A signed-in planner can create a scenario, return to it later and see only their own scenarios. Another user's scenario or run ID returns `404`.
+12. Discover shows all 65 tracts on the map and in the table. A tract's evidence matches what Atlas cites for the same GEOID and snapshot.
+13. The first run at $2 million and a change to $1.4 million produce the same rows and totals whether made through the budget control or chat. Funded costs plus remaining equal the budget.
+14. Each accepted edit saves a new run. The previous run stays readable, and the memo, audit and reports always name the run they describe.
+15. A dropped chat stream resumes without a second allocation. A stale edit returns `409` and shows the newer run.
+16. An empty funded cohort shows the audit as unavailable with its reason. An upstream failure keeps the last saved run on screen and offers a retry.
+17. Approve freezes the memo version and run. A later edit leaves the approved memo unchanged.
+18. Every figure from a model or projection carries its label. Criteria 3, 4, 5 and 7 hold on every workspace view.
