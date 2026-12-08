@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ApiFailure, api, newKey, streamAtlas } from "@/lib/api";
 import { contrastingPair } from "@/lib/contrast";
-import { checkupRate, num, usd, usdShort, vsState } from "@/lib/format";
+import { checkupRate, usd, usdShort, vsState } from "@/lib/format";
 import type { LayerId } from "@/lib/layers";
 import type { AllocationRun, EquityAudit, Evaluation, EvidenceRow, Override, Proposal, RankingMode, Scenario, UiHint } from "@/lib/types";
 import Allocate, { type RunError } from "./Allocate";
@@ -287,7 +287,6 @@ export default function Workspace() {
     else setEvalView(view as EvalView);
     document.querySelector(".main")?.scrollTo({ top: 0 });
   };
-  const count = (s: string) => run?.rows.filter((r) => r.status === s).length ?? 0;
   const posGap = evidence?.filter((e) => e.predicted_gap_pp > 0).length;
   const top = evidence?.[0];
 
@@ -301,16 +300,7 @@ export default function Workspace() {
         <Metric label="Missing devices" tag="observed" value={evidence?.filter((e) => e.recommendation === "tablet_kit").length ?? "…"} sub="tablet kit candidates, pending a coverage check" />
         <Metric label="Near closure" tag="observed" value={evidence?.filter((e) => e.near_closure).length ?? "…"} sub="tracts within 25 km" />
       </>
-    ) : !run ? null : (
-      <>
-        <Metric label="Budget" value={run ? usd(run.budget_cents) : "…"} sub={run ? `hypothetical · ${run.run_id}` : ""} />
-        <Metric label="Proposed" tag="fixture" value={run ? usd(run.proposed_cents) : "…"} sub={`${count("funded")} wireline projects proposed`} />
-        <Metric label="Unallocated" value={run ? usd(run.remaining_cents) : "…"} sub={run ? `${((run.remaining_cents / Math.max(run.budget_cents, 1)) * 100).toFixed(1)}% of budget` : ""} />
-        <Metric label="Need coverage check" tag="conditional" value={count("conditional")} sub={run ? `tablet tracts · ${usd(run.conditional_cents)} if verified` : ""} />
-        <Metric label="Deferred" value={count("deferred")} sub="candidates that did not fit this run" />
-        <Metric label="Added checkups" tag="fixture" value={run ? `~${num(run.expected_impact.checkups_mid)}` : "…"} sub={run ? `per year · range ${run.expected_impact.checkups_low}–${run.expected_impact.checkups_high}` : ""} />
-      </>
-    );
+    ) : null;
 
   return (
     <div className={`app ${assistantOpen ? "" : "assistant-closed"}`}>
