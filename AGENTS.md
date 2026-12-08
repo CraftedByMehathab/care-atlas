@@ -25,3 +25,7 @@ Verify the $2M to $1.4M replay through chat and the budget control, including a 
 ## Technical documentation
 
 Use Context7 when a task asks about a library, framework, SDK, API, CLI or cloud service. Resolve the library ID first unless the user supplies an exact ID, then query the best matching source with the full question. Skip the lookup for general programming, routine refactoring, scripts written from scratch, business-logic debugging and code review.
+
+## Design System
+
+Read [DESIGN.md](DESIGN.md) before visual or UI work: it defines the fonts, colors, spacing, and aesthetic direction. Ask the user before departing from it. When reviewing or QA-ing UI, flag code that doesn't match DESIGN.md.
