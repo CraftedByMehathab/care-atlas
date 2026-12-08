@@ -1,6 +1,8 @@
 # CareAtlas architecture
 
-CareAtlas helps a Mississippi grants manager allocate wireline subsidies and conditional cellular tablet kits across 65 census tracts. Run the hosted workflow with the [CareAtlas backend run guide](run-guide.md). The [team playbook](careatlas-team-playbook.html) covers grant rules and team handoffs.
+CareAtlas helps a Mississippi grants manager make **evidence-backed funding decisions** for wireline subsidies and cellular tablet kits across 65 census tracts. For each recommendation, the planner should be able to see which tract data supports it, which rule was applied, how much it would cost, and what still needs verification.
+
+The hosted workflow uses public health and household data from CDC PLACES and the Census ACS, along with facility records, closure records, and broadband coverage modeled from FCC benchmarks. Atlas presents the supporting evidence and the saved calculation together. It labels predictions, modeled coverage, demo cost assumptions, and simulated outcomes so the planner can judge how much weight to give each figure. [Worked example](differentiator.md) · [Backend run guide](run-guide.md) · [Team playbook](careatlas-team-playbook.html)
 
 ## Hosted backend
 
@@ -70,7 +72,7 @@ sequenceDiagram
 
 - Discovery reads the team's `t_ms_track2_grant_plan` and `v_ms_track2_features` with the CDC checkup, ACS household and FCC broadband sources. The feature view supplies facility registry and closure context. Discovery saves the selected evidence scope and returns a bounded preview to Atlas. [BigQuery adapter](../agent/care_atlas/tools/bigquery.py)
 - Atlas uses materialized predictions and drivers in the default development setup. The data owner can enable the parameterized live `ML.EXPLAIN_PREDICT` and `ML.EVALUATE` tools by setting `CAREATLAS_EXPLAIN_MODEL` to an approved model. Separate observed CDC rates, modeled FCC coverage and predicted associations in answers. [Evidence and model configuration](../agent/README.md#mcp-connections)
-- Follow a proposal or allocation from its artifact URI to the Discovery snapshot, query, tract row and source table. For a tablet estimate, check the ACS device and connectivity evidence and the allocation's reason codes. Cellular-only household counts cannot establish usable coverage at a proposed delivery location, so tablet candidates stay conditional until coverage is verified. The allocation includes integer-cent totals and reconciles spending plus the remaining balance with the budget.
+- Follow a proposal or allocation from its artifact URI to the Discovery snapshot, query, tract row and source table. In Bolivar County tract `28011950100`, the modeled count of 471 unserved broadband-serviceable locations and the assumed cost of $2,500 per location yield a $1,177,500 wireline proposal. The ACS counts support an upper bound of 103 tablet kits. The allocation records those kits as conditional pending usable coverage and joint household eligibility checks.
 - The equity audit compares funded tracts with the covered Mississippi sample after allocation. It records both denominators, the percentage-point differences and a reason if the funded cohort is empty. Audit demographics stay outside the ranking and model inputs.
 
 The demo pairs the live BigQuery ML explanation in the Track 2 planner with the saved evidence, deterministic allocation and cited export for the same tract in Atlas. [Project differentiator and worked example](differentiator.md)
@@ -96,7 +98,7 @@ The hosted Atlas identity uses Application Default Credentials and scoped IAM fo
 
 ## Browser contract and next steps
 
-The Next.js workspace follows **Discover → Proposal → Adjust → Evaluate**. Proposal shows the first allocation, Adjust creates a budget revision, and Evaluate shows projected reports and the memo for the selected allocation. The CLI's simulated 90-day evaluation is a separate backend exercise.
+The Next.js workspace follows **Discover → Proposal → Adjust → Evaluate**. Proposal shows the first allocation, Adjust creates a budget revision, and Evaluate shows projected reports and the memo for the selected allocation. The current workspace exercises this flow with fixtures. Run the hosted Atlas scenarios to see decisions from live BigQuery evidence. The CLI's simulated 90-day evaluation is a separate backend exercise. [Frontend–backend contract](frontend-backend-contract.md) · [Backend run guide](run-guide.md)
 
 | Planned integration | Completion check |
 |---|---|
