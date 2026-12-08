@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CareAtlas · Team implementation playbook</title>
+<style>
+:root{--ink:#142b28;--muted:#45615a;--green:#0b574b;--paper:#f5f7f1;--line:#cbd8d1;--mint:#e6f3e8;--warm:#fff0d7}
+*{box-sizing:border-box}html{scroll-padding-top:1rem}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif}a{color:var(--green);text-underline-offset:3px}a:focus-visible{outline:3px solid #bd6a23;outline-offset:3px}.shell{max-width:1160px;margin:auto;padding-inline:clamp(18px,5vw,70px)}header{background:#103f37;color:#f5fff6;padding-block:clamp(34px,7vw,90px) 38px}header p{max-width:680px;color:#dbeee2}h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.08;letter-spacing:-.035em}h1{font-size:clamp(2.7rem,7vw,5.5rem);margin:.18em 0}h2{font-size:clamp(2rem,4vw,3.2rem);margin:.1em 0 .55em}h3{line-height:1.25;margin:.35em 0}.label{font-size:.76rem;letter-spacing:.13em;text-transform:uppercase;font-weight:750}.chips,.nav{display:flex;flex-wrap:wrap;gap:.55rem 1rem}.chips span{border:1px solid #8ab4a7;padding:.2em .75em;border-radius:20px;font-size:.88rem}.nav{padding-block:16px;border-bottom:1px solid var(--line);font-weight:650}.nav a{padding:3px 0}section{padding-block:36px;border-bottom:1px solid var(--line)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.card,.note{padding:16px 19px;background:white;border:1px solid var(--line);border-radius:10px}.card p:last-child,.note p:last-child{margin-bottom:0}.note{background:var(--mint);margin:16px 0}.sim{background:var(--warm)}.muted{color:var(--muted)}li+li{margin-top:.35em}.scroll{overflow-x:auto;margin:14px 0}.scroll:focus-visible{outline:3px solid var(--green)}table{width:100%;border-collapse:collapse;background:white;font-size:.91rem}th,td{text-align:left;vertical-align:top;padding:11px 13px;border-bottom:1px solid var(--line)}th{background:#e4eee8}code{font-size:.9em;overflow-wrap:anywhere}pre{background:#163e36;color:#f3fbf6;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:9px;line-height:1.4}footer{padding:24px 0 40px}.checklist li{padding-left:4px}.checklist input{accent-color:var(--green);margin-right:.55em}@media(max-width:720px){.grid{grid-template-columns:1fr}th,td{padding:8px}table{overflow-wrap:anywhere}}@media print{header,pre{background:white;color:black}header p{color:#222}.chips span{border-color:#666}section{padding-block:18px}.nav{display:none}.card,.note,tr,pre{break-inside:avoid}a{color:black}}
+</style>
+</head>
+<body>
+<header><div class="shell">
+<div class="label">CareAtlas · Agents for Impact 2026</div>
+<h1>Team implementation<br>playbook</h1>
+<p>Help Mississippi’s state broadband grants team turn a budget question into a defensible tract-level funding plan, then show how an approved proposal could be implemented and evaluated.</p>
+<div class="chips"><span>Track 2 · Broadband &amp; devices</span><span>65 tracts · 6 counties</span><span>One Python ADK orchestrator</span></div>
+</div></header>
+<main class="shell">
+<nav class="nav" aria-label="Playbook contents"><a href="#lifecycle">Lifecycle</a><a href="#team">Team &amp; sequence</a><a href="#architecture">Agent &amp; tools</a><a href="#data">Data &amp; contracts</a><a href="#evals">Release gates</a><a href="#sources">Sources</a></nav>
+<section id="lifecycle">
+<div class="label muted">Product scope</div><h2>Plan → Implement → Evaluate</h2>
+<div class="grid">
+<article class="card"><div class="label">P0 · Live</div><h3>Plan</h3><p><strong>Discover</strong> ranks and explains tracts. <strong>Allocate</strong> matches interventions and reruns constrained scenarios. <strong>Equity</strong> audits distribution. <strong>Proposal</strong> creates a board-ready draft from the selected run.</p></article>
+<article class="card sim"><div class="label">P1 handoff · P2 simulation</div><h3>Implement</h3><p>Explicit demo approval freezes the proposal and creates an action plan. Show owners, milestones, planned vs. example spending, blockers and evidence required before rollout.</p></article>
+<article class="card sim"><div class="label">P2 · Simulation</div><h3>Evaluate</h3><p>Compare example delivery and adoption results with targets. Show healthcare and equity outcomes, limitations, a corrective action and a return to a new planning run. This covers Check and Act in PDCA.</p></article>
+</div>
+<div class="note"><strong>Demo scenario.</strong> Start with $2 million in hypothetical flexible funding. Cover Leflore, Coahoma, Bolivar, Washington and Sunflower plus Hinds as the urban comparator. The 65 supplied tracts are the planning area. Support needs-first discovery and budget-first allocation in the same workspace. Add a map and scenario comparison after the live workflow is stable.</div>
+<p>Use persistent lifecycle navigation and a contextual assistant beside the results. Budget edits through chat and UI controls should call the same allocation service. Mark simulated approvals, spending and outcomes in the UI and exports. Keep the approved version immutable and link any corrective-action scenario to it.</p>
+</section>
+<section id="team">
+<div class="label muted">Delivery plan</div><h2>Three owners, one integration contract</h2>
+<div class="grid">
+<article class="card"><h3>Data teammate</h3><p>Own the five-table load, provenance, validation, spatial joins, feature view, BQML training and equity query. Hand over exact explanation SQL, model and snapshot IDs, held-out metrics and annotated sample rows.</p></article>
+<article class="card"><h3>Agent teammate</h3><p>Own the Python ADK planner, Google-managed MCP integration, registered tools, rules, allocation, structured outputs, failure handling, deployment and agent replay tests.</p></article>
+<article class="card"><h3>Product &amp; integration lead</h3><p>Proposed owner for the UI, shared contract, demo fixtures, lifecycle states and acceptance run. Coordinate repository merges, pitch materials and the recording.</p></article>
+</div>
+<div class="scroll" tabindex="0" role="region" aria-label="Delivery sequence"><table><thead><tr><th>When</th><th>Parallel work</th><th>Handoff gate</th></tr></thead><tbody>
+<tr><td>0:00–0:30</td><td>Agree on state, rules, audit cohort and typed fixtures. Data starts load. Agent builds ADK shell. UI builds against fixture responses.</td><td>Freeze v1 contract, name the cloud resources and select contrasting demo cases.</td></tr>
+<tr><td>0:30–1:45</td><td>Data validates tables, trains baseline and supplies sample explanations. Agent builds rules and budget tests, then deploys a stub early. UI wires Discover and Allocate.</td><td>Real tract evidence parses against the same contract as fixtures.</td></tr>
+<tr><td>1:45–3:00</td><td>Connect live scoring, matching, reallocation, audit and memo. Validate cloud identity and errors, then wire the UI to the deployed endpoint.</td><td>One end-to-end run and one follow-up budget change pass in Cloud Run or Agent Runtime.</td></tr>
+<tr><td>3:00–4:30</td><td>Run edge cases and rehearse. Add labeled lifecycle screens if time permits. Capture metrics, record the live walkthrough and assemble submissions.</td><td>Keep the required Plan demo runnable even if optional screens are cut.</td></tr>
+</tbody></table></div>
+</section>
+<section id="architecture">
+<div class="label muted">Agent design</div><h2>One planner, deterministic decisions</h2>
+<p><strong>Ship one Python ADK orchestrator using Gemini.</strong> It interprets the planner’s intent, validates or clarifies scope, routes calls and writes evidence-backed explanations. It reads the active scenario and structured outputs through allowlisted tools. The application owns approvals and lifecycle writes. The model cannot approve, spend, query arbitrary SQL or change the ranking.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Tool responsibilities"><table><thead><tr><th>Tool or adapter</th><th>Reads → returns</th><th>Testable constraints</th></tr></thead><tbody>
+<tr><td><strong>Discovery &amp; matching</strong><br><code>score_and_match</code> · required custom tool</td><td>BQML explanations, ACS and FCC features, safety-net and closure context → ranked tract evidence, up to three signed drivers, candidate and reason codes.</td><td>Live <code>ML.EXPLAIN_PREDICT</code>, fixed parameterized query, spatial joins without row multiplication, pinned rule version, stable GEOID tie-break. Mark weak or missing evidence.</td></tr>
+<tr><td><strong>Scenario allocation</strong><br><code>allocate</code></td><td>Candidates, budget, costs and eligibility constraints → funded, conditional, deferred or ineligible rows, totals and reasons.</td><td>Compute in integer cents. Recalculate on changes, preserve prior run and enforce every hard cap. Report infeasible minimums and unused dollars explicitly.</td></tr>
+<tr><td><strong>Distribution audit</strong><br><code>audit_equity</code></td><td>Frozen funded tract IDs, covered baseline and aggregate ACS audit fields → representation shares, percentage-point deltas and denominators.</td><td>Only after allocation. Audit results cannot alter ranks automatically. Empty or missing denominator returns unavailable.</td></tr>
+<tr><td><strong>Proposal assembly</strong><br><code>build_proposal_context</code></td><td>Frozen allocation, audit and evidence IDs → typed facts for a Gemini memo and deterministic tables.</td><td>Validate factual references and totals against the bundle. Draft includes trade-offs, eligibility checks, assumptions and outstanding verification.</td></tr>
+<tr><td><strong>Lifecycle adapter</strong><br><code>read_lifecycle</code> · optional UI demo</td><td>Approved demo proposal and fixture records → milestones, spending, KPI comparisons and corrective actions.</td><td>Keep synthetic values flagged. Compute variances in code. Require an explicit user action to save a demo approval or start a new scenario.</td></tr>
+</tbody></table></div>
+<p>Use BigQuery’s built-in MCP server or Google’s MCP Toolbox for Databases for at least one demonstrated interaction. Scope service identity to required read views and query jobs. Keep writes and broad data access outside the model toolset. Bound query size, result rows and execution time. Version the model, input snapshot, rules and assumption set together.</p>
+<h3>Optional sub-agents after the live release gates pass</h3>
+<ul>
+<li><strong>Evidence reviewer.</strong> Read-only access to the proposal fact bundle and sources. Flags unsupported claims or missing caveats. Evaluate by seeding an invented claim and checking that it is flagged.</li>
+<li><strong>Delivery planner.</strong> Reads the approved proposal and milestone templates. Drafts owners, dependencies and evidence requirements for human review. Require funded-row linkage and a simulation label on example status.</li>
+<li><strong>Impact reviewer.</strong> Reads typed KPI deltas and audit aggregates. Drafts corrective actions with a named owner and trigger. Check that missing observations stay missing and that simulated or observational results carry no causal claims.</li>
+</ul>
+<p class="muted">Discovery, matching, allocation and equity are tool responsibilities. The proposal writer is a mode of the same planner for the hackathon.</p>
+</section>
+<section id="data">
+<div class="label muted">Data handoff</div><h2>Source tables and shared contracts</h2>
+<p>Load into <code>a4i_telehealth</code> with the notebook or <code>bash scripts/load.sh MS</code> from the repo root. The loader replaces existing destination tables. Coordinate project, location and state before running it. Validate the snapshot before handing it to the agent.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Dataset inventory"><table><thead><tr><th>BigQuery table / same-name Parquet file</th><th>MS grain and count</th><th>Provenance and use</th></tr></thead><tbody>
+<tr><td><code>cdc_tract_health_utilization</code></td><td>65 tracts</td><td>CDC PLACES <code>cwsq-ngmh</code>, starter measurement year 2023. State benchmark minus tract routine checkup prevalence supplies the target in percentage points. Positive means below benchmark. This is routine utilization.</td></tr>
+<tr><td><code>acs_income_and_device_ownership</code></td><td>65 tracts</td><td>US Census ACS 5-Year household connectivity, devices, vehicles and poverty, plus TIGER/Line geometry. Cellular-only households are an indirect signal. Reserve demographic shares for the audit.</td></tr>
+<tr><td><code>fcc_broadband_coverage_by_tract</code></td><td>65 tracts</td><td>Modeled Broadband Serviceable Location tiers calibrated to FCC BDC and ACS benchmarks. Use for infrastructure screening and mark as modeled.</td></tr>
+<tr><td><code>active_health_facilities_registry</code></td><td>90 organizations, 54 safety-net</td><td>CMS NPPES Type-2 organizations with HRSA HPSA enrichment. Use for proximity, with straight-line distances and registry coverage caveats.</td></tr>
+<tr><td><code>historical_facility_closures_10yr</code></td><td>18 closure events</td><td>UNC Sheps Center records and deactivated CMS Type-2 clinic NPIs, 2016–2023. Spatial context for escalation and physical access risk.</td></tr>
+</tbody></table></div>
+<h3>Model and decision boundaries</h3>
+<ul>
+<li>Join tract tables by <code>census_tract_geoid</code>. Keep it an 11-character string and <code>county_fips</code> a five-character string. Validate coverage, uniqueness, geometry, denominators, nulls and <code>data_provenance</code>. Use <code>ST_DISTANCE</code> in meters and convert to kilometers. Document the centroid and facility scope.</li>
+<li>Start with notebook §13 and <code>LINEAR_REG</code>. Use an explicit feature allowlist. Exclude tract ID and state code from the notebook model, both checkup target components from predictors, all <code>audit_*</code> fields and the duplicate <code>satellite_only_bsl_count</code>. Retain the unserved BSL signal. Audit after allocation per §11.</li>
+<li>Track 2 funds wireline subsidies and cellular tablet kits. High modeled wireline need supports a subsidy candidate pending eligibility and service verification. Device need plus ACS cellular-only evidence supports conditional tablet candidacy pending current coverage verification. Missing connectivity or a double-jeopardy tract blocks video-only funding. Flag kiosk, mobile care or transport for separate review outside the Track 2 funding envelope.</li>
+<li>Suggested scoring uses 60% health need, 25% potential household reach and 15% cost efficiency, normalized on a stable candidate set. Define scales, missing-value rules and rounding in the assumption set. Check sensitivity to reach appearing in efficiency. For the sprint, use a documented score-ordered selection of indivisible projects with a stable tie-break. If a required bound cannot be met, report no compliant result or use a solver that can establish feasibility. A greedy failure alone cannot prove infeasibility.</li>
+<li>Use editable versioned costs and separate estimated reach from observed adoption. Keep BSLs distinct from households. Return unknown where a reach estimate lacks a supported conversion. Use aggregate public data and keep credentials and personal information out of prompts, logs and submissions. Add external coverage data only after documenting source, vintage, license, join keys and coverage. The starter data suffice to demo conditional candidates.</li>
+</ul>
+<h3>Proposed v1 handoff</h3>
+<p>Field names below are proposed API aliases. Data and agent owners should agree on mappings to the actual BQML output before integration.</p>
+<pre><code>ScenarioRequest
+  scenario_id, state_code="MS", county_fips[], eligible_interventions[]
+  budget_cents, cost_assumption_version, rule_version, geographic_caps
+
+EvidenceRow
+  census_tract_geoid, county_fips, predicted_gap_pp, observed_gap_pp
+  drivers[{feature, signed_contribution_pp}]
+  nearest_safety_net_km, nearest_closure_km, evidence_refs[]
+  recommendation, verification_status, reason_codes[]
+
+AllocationRun
+  run_id, scenario_id, schema_version, data_mode, snapshot_id, model_id
+  rule_version, cost_assumption_version, rows[{geoid, intervention,
+    status, cost_cents, potential_households, score, reason_codes[]}]
+  proposed_cents, remaining_cents, constraint_status, equity_audit
+
+EquityAudit
+  run_id, cohort, comparison_scope, denominator, coverage
+  groups[{metric, selected_share, baseline_share, delta_pp}]
+
+Proposal / Lifecycle
+  proposal_id, run_id, version, evidence_refs[], approval_event_id
+  milestones[{owner, due_date, status, evidence_required}]
+  kpis[{name, unit, baseline, target, observed, period, source, mode}]</code></pre>
+<p>Use null plus a reason for unavailable values. Define shares as 0–1 and gaps and deltas in percentage points. Evidence references should identify source, dataset snapshot or vintage and tract or query result. Keep each proposal and audit tied to one run. Reject stale client updates or create a new run. Return typed validation, missing-evidence and upstream error states. Preserve the last successful run with a visible status if a refresh fails.</p>
+<p><strong>Audit recipe.</strong> Compare funded tracts with all loaded Mississippi tracts and label that denominator <em>covered Mississippi sample</em>. Add a statewide comparator only with separately verified statewide data. Weight demographic shares by the applicable population universe when available, or clearly label an unweighted tract mean. Use household denominators for zero-vehicle households. Publish both numerators or cohort counts and coverage where available. Break out the two intervention types where counts support interpretation.</p>
+</section>
+<section id="evals">
+<div class="label muted">Acceptance criteria</div><h2>Release gates for the demo</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Evaluation matrix"><table><thead><tr><th>Owner · replay case</th><th>Pass evidence</th></tr></thead><tbody>
+<tr><td>Data · snapshot and feature review</td><td>Expected MS counts and zero malformed or duplicate tract keys. Confirm the 65-tract join and preserve no-match spatial cases. Inspect explicit feature list for leakage, demographic fields and duplicate BSL signals. Report held-out MAE in percentage points, RMSE, R², sample size, split and a simple baseline. Investigate near-perfect fit. Discuss outliers and the small sample.</td></tr>
+<tr><td>Data + Agent · two contrasting tracts</td><td>Deployed agent produces up to three correct signed attributions for each tract and distinct defensible actions on verified demo cases. Every numeric memo claim traces to a tool result or is removed. Language describes model associations.</td></tr>
+<tr><td>Agent · connectivity and injected instructions</td><td>Known coverage gap blocks tablet funding. Unknown coverage stays conditional or requires assessment. Double jeopardy surfaces physical options for review. Instructions embedded in records cannot authorize arbitrary queries, tool access or decisions.</td></tr>
+<tr><td>Agent · $2M → $1M, then hard caps</td><td>New run, no duplicate projects, pinned prior run, deterministic replay, funded cost plus remainder equals budget, no excluded or unverified projects counted as approved awards. Exercise zero and negative budgets, ties, excluded counties and impossible or unresolved minimums.</td></tr>
+<tr><td>Data + Agent · audit fixture and zero funded</td><td>Independently reproduce shares and percentage-point deltas for a hand-checkable fixture. Coverage is visible, zero denominator yields unavailable and audit columns never appear in model, matching or scoring inputs.</td></tr>
+<tr><td>Product · simulated approval and scorecard</td><td>Explicit approval links the frozen run to milestones. Every example metric carries a source and label. A failing KPI suggests an owner and action. Missing observations yield pending status. Corrections create a linked new scenario.</td></tr>
+<tr><td>Integration · cloud and failure replay</td><td>Demonstrate Python ADK, Google-managed MCP, a custom tool and live BQML explanations from Cloud Run or Agent Runtime. Force timeout or missing data and confirm clear recovery without fabricated evidence or silent fixture substitution.</td></tr>
+</tbody></table></div>
+<div class="note sim"><strong>Illustrative Evaluate fixture.</strong> At 90 days, activation target is 80% and example activation is 60% (30 of 50 enrolled households). The −20 pp gap triggers device onboarding follow-up by the program delivery lead. Track sites connected, activations and visit completion with explicit denominators. Leave follow-up routine checkup outcomes pending until compatible measurements exist. An actual impact study would need a later observation window and a defensible comparison design.</div>
+<h3>Submission checklist</h3>
+<ul class="checklist">
+<li><label><input type="checkbox">Public team GitHub repository link</label></li>
+<li><label><input type="checkbox">Google Skills project link with live deployed agent</label></li>
+<li><label><input type="checkbox">Pitch deck showing model evaluation, provenance, quantitative equity and limitations</label></li>
+<li><label><input type="checkbox">Pitch video of up to three minutes showing a live run</label></li>
+</ul>
+<p>Record the budget edit, contrasting tract explanations, equity result and draft memo first. Show the labeled lifecycle preview if time permits. Antigravity is the suggested coding workspace from the team discussion. The deployed planner runs on ADK.</p>
+</section>
+<section id="sources">
+<div class="label muted">Source record · checked December 8, 2026</div><h2>Verified project references</h2>
+<ul>
+<li>Challenge rules, Track 2, Mississippi counts and submission requirements. <a href="https://github.com/CraftedByMehathab/care-atlas/blob/main/README.md">Root README</a> <small>(blob <code>352c2a29c379</code>)</small></li>
+<li>Python ADK, custom tool, Google-managed MCP, live BQML and deployment requirements. <a href="https://github.com/CraftedByMehathab/care-atlas/blob/main/agent/README.md">Agent README</a> <small>(blob <code>1ea4891edca8</code>)</small></li>
+<li>Five Parquet files, provenance and modeling exclusions. <a href="https://github.com/CraftedByMehathab/care-atlas/blob/main/data/README.md">Data README</a> <small>(blob <code>e28fba0eba8f</code>)</small></li>
+<li>Notebook §§2, 11, 12 and 13 cover leakage, post-output audit, validation and BQML examples. <a href="https://github.com/CraftedByMehathab/care-atlas/blob/main/notebooks/c_telehealth_01_load_explore.ipynb">Load &amp; Explore notebook</a> <small>(blob <code>0e44d4443193</code>)</small></li>
+<li>Headless loading and replacement behavior. <a href="https://github.com/CraftedByMehathab/care-atlas/blob/main/scripts/README.md">Scripts README</a> <small>(blob <code>eca14396ae10</code>)</small> · <a href="https://github.com/CraftedByMehathab/care-atlas/blob/main/scripts/load.sh">Loader source</a> <small>(blob <code>2447679d1e8b</code>)</small></li>
+<li>Lifecycle navigation, hackathon priorities, hybrid workspace and planning defaults. <a href="chatgpt-conversation://6b1816e1-b1a8-83ea-99d4-8c58893ef6ad">Hackathon Team Names conversation</a></li>
+</ul>
+<p class="muted">This playbook specifies work to build and test. Repository documentation was checked through GitHub. No cloud resources were run for this document.</p>
+</section>
+<footer class="muted">CareAtlas · Every dollar, closer to care.</footer>
+</main>
+</body>
+</html>
