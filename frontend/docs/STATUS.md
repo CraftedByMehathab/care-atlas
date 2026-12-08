@@ -1,6 +1,6 @@
 # Status
 
-**Current phase:** Phase 3 is done, and with it the pilot. The site is live at https://careatlas-web-566273655859.us-central1.run.app. The next phase builds the planning workspace on the agent server.
+**Current phase:** Phase 3 is done, and with it the pilot. The site is live at https://careatlas-web-566273655859.us-central1.run.app. Phase 4 (planning workspace) is planned. 4a starts now on a fixture backend. The agreements in [PLAN.md 4.0](PLAN.md#40-agreements-with-the-agent-owner-blocks-4f-only) are needed before 4f connects the live backends.
 
 ## Deployment
 
@@ -98,7 +98,12 @@
 | 2026-12-08 | Anyone with a Google account can sign in. The OAuth consent screen is published so sign-in isn't limited to test users. |
 | 2026-12-08 | The Cloud SQL `DATABASE_URL` uses `localhost` as the host with the socket in `?host=`. Prisma's migration engine rejects an empty host; `pg` accepts both. |
 | 2026-12-08 | Database checks in the cloud run as one-off executions of the migrate job with `--args`, so Cloud SQL stays closed to the internet. |
-| 2026-12-08 | The agent server (`care-atlas-ms-track2`) is the source of truth for the planning workspace. Its `/api/gis/*` routes replace the contract fixtures. |
+| 2026-12-08 | The workspace uses two backends: Atlas on Agent Runtime (`careatlas-dev`) for chat, saved runs, the equity audit and the board memo, and the Cloud Run GIS server (`care-atlas-ms-track2`) for map geometry, facilities and closures only. Funding figures come only from Atlas, because the two allocate differently. |
+| 2026-12-08 | The `frontend/planning-workspace` prototype is ported view by view, not merged. |
+| 2026-12-08 | Scenarios and the run index live in the frontend's PostgreSQL; run contents stay in the agent's artifacts. Confirm with the backend owner (root guide names Firestore). |
+| 2026-12-08 | Phase 4 builds the workspace on a fixture backend made of recorded Atlas artifacts, then switches to the live backends in 4f. Only 4f waits on the agent owner. |
+| 2026-12-08 | The workspace calls Discovery, allocation, memo drafting and approval directly as deterministic operations that share code with Atlas's tools. Atlas is used only for chat, because a chat turn takes 111 to 194 s. |
+| 2026-12-08 | Estimated reach shows as unavailable with its reason. `allocate()` leaves `potential_households` null by design, because modeled locations aren't household counts. |
 
 ## Open questions
 
@@ -107,4 +112,4 @@
 - The frontend–backend contract still describes the post-approval Evaluate fixture and KPI targets and names views Allocate and Equity. Review with the backend owner to align it with the four steps.
 - Project domain for deployment
 - "Proposal" names both step 2 (Atlas's funding proposal) and the specialist that writes the board memo. Consider renaming the specialist, for example to Memo, with the backend owner.
-- The root agent guide puts scenario runs and approvals in Firestore. Confirm with the backend owner that PostgreSQL holds only auth data, or agree to move those records to it.
+- The Phase 4 agreements with the agent owner: [PLAN.md 4.0](PLAN.md#40-agreements-with-the-agent-owner-blocks-4f-only), items 1 to 7.

@@ -212,12 +212,127 @@ Two parts. **3a** needs no cloud access and can start now. **3b** deploys to Goo
 - `docs/DEPLOY.md` rebuilds the deployment in an empty project, with no edits beyond the shell variables.
 - STATUS records the service URL, project, region and image tag.
 
+## Phase 4: Planning workspace
+
+Builds the workspace in the [SPEC](SPEC.md#spec-planning-workspace-phase-4) on two backends: Atlas on Agent Runtime for chat, runs, audit and memo, and the Cloud Run GIS server for map geometry. The prototype on the `frontend/planning-workspace` branch is the starting point for the views. It is ported piece by piece, not merged, because it predates Phase 0: it has its own app setup, no sign-in or tests, a different design system, other step names, a post-approval Evaluate and its own fixture allocation rules.
+
+**Order.** 4a to 4e build the whole workspace against a fixture backend that implements the contract with recorded Atlas artifacts. Only 4f, the switch to the live backends, waits on the agreements in 4.0, so the agent owner's work and the frontend run in parallel. This is the one exception to "each phase starts when the previous one is done".
+
+### What the backends do today (probed and read 2026-12-08)
+
+| Finding | Effect on the plan |
+|---|---|
+| One Atlas turn that allocates $1.4 million took **194 s**: about 75 s in Discovery, 35 s in Allocation, 75 s writing the answer. The GIS server's chat took 111 s for a one-line reply. | A budget control can't wait for an Atlas turn. Chat shows specialist progress while it waits. |
+| The tools behind that turn are deterministic. `discover_tracts` runs one bounded BigQuery query, `allocate_budget` runs `planning.allocate()` and one audit query, and `draft_proposal` renders the memo without Gemini. The time goes to Gemini orchestration. | The workspace calls these operations directly (4.0, item 1) and uses Atlas only for conversation. Each direct call should take seconds. |
+| Atlas saves Discovery and Allocation as artifacts with URIs, integer cents, snapshot ID, cost version, statuses and reason codes. | These artifact URIs are the contract's saved runs. The adapter maps them to opaque `run_id`s. |
+| Artifacts are stored under the scope `sha256([user_id, session_id])`. Atlas finds earlier work through `last_discovery_uri`, `last_allocation_uri` and `last_proposal_uri` in session state. | Direct operations must run in the scenario's session scope and update the same state. Otherwise a chat edit made after a budget-control edit starts from the wrong run. |
+| The two backends allocate differently. At $1.4 million the GIS server funds 5 tracts ($1,371,450, tablets included), while Atlas funds 2 wireline tracts ($1,400,000). | The workspace takes funding figures only from Atlas. The map uses GIS geometry, facilities and closures, never its buckets or costs. |
+| Atlas returns allocation details inside tool responses and Markdown, not as a typed event. | The adapter reads the saved artifact for authoritative rows and totals, as the contract's `run_saved` describes. |
+| The allocation artifact holds the equity audit: selected and baseline shares, both denominators, `delta_pp` and the comparison scope. An empty funded cohort returns `unavailable` with "No funded tracts". | The adapter builds the reports from the saved artifact: spending by intervention sums funded rows. No new backend report is needed. A $0 budget is the natural empty-cohort test. |
+| `allocate()` sets `potential_households` to null on purpose: modeled broadband serviceable locations never become household counts. | Estimated reach is unavailable for every run, with that reason. Evaluate is built for it rather than waiting for a number. |
+| Approval is an operator function, `operator.approve_proposal`, that writes an `approval` artifact. It also freezes the demo adoption target for the 90-day simulation. | The browser's **Approve** needs it as a direct operation (4.0, items 1 and 4). |
+| The GIS server allows anyone to call it, with CORS `*`. Its chat shares one session across all users. | The browser never calls the GIS server. The adapter uses its map route only. |
+
+### 4.0: Agreements with the agent owner (blocks 4f only)
+
+1. **Planning operations.** Expose five calls outside the Gemini turn. Each takes the scenario's `user_id` and `session_id` and writes the same session state as its tool. To keep chat and the budget control on one allocation operation, extract the body of each tool into a function that both the tool and the direct call use.
+
+   | Operation | Reuses | Returns |
+   |---|---|---|
+   | `discover(user_id, session_id)` | `EvidenceQueries.discover`, snapshot ID, artifact save | Discovery URI |
+   | `allocate(user_id, session_id, discovery_uri, budget_cents)` | `planning.allocate()`, `EvidenceQueries.audit` | Allocation URI and totals |
+   | `draft_memo(user_id, session_id, allocation_uri)` | `reporting.render_proposal` | Proposal, PDF and CSV URIs |
+   | `approve(user_id, session_id, proposal_uri)` | `operator.approve_proposal` | Approval URI |
+   | `read_artifact(user_id, session_id, uri)` | `ArtifactStore.get` | Manifest and bytes |
+
+   Recommended home: custom methods on the `careatlas-dev` Agent Runtime app, so there is one deployment, one service account and one copy of the code. Fallback: a thin FastAPI service on Cloud Run that imports `care_atlas`, which the root guide allows.
+2. **Selection in chat.** Agree how each message carries the selected run's URI and GEOID: a short context block that the adapter prepends and Atlas's instruction treats as the base run, or a session state update before the turn. Atlas then edits the run the planner is looking at, not just the latest one.
+3. **Access.** Grant the frontend service account `roles/aiplatform.user` on `careatlas-dev` (or `run.invoker` on the fallback service) and invoker-only access to the GIS server. Then remove the GIS server's public access and CORS `*`. Because `read_artifact` serves the bytes, the frontend needs no bucket or Firestore access.
+4. **Approval.** The `approval` artifact is the record, and the adapter keeps only its ID. Confirm that browser approvals may carry the demo adoption target, or split approval from the simulation's target.
+5. **Records.** Confirm that scenarios and the run index live in the frontend's PostgreSQL, while run contents stay in artifacts. The root guide names Firestore for runs and approvals.
+6. **Turn time.** Agree a turn-time target for chat, and whether Atlas reuses the session's Discovery artifact instead of running Discovery again on each budget turn.
+7. **Contract.** Update the contract's routes, IDs and events to match what 4.0 settles, add `GET /scenarios`, and review the result with the backend owner (PROCESS.md).
+
+### 4a: Data layer and fixture backend
+
+| File | Purpose |
+|---|---|
+| `lib/contract/types.ts` | Contract payloads and SSE events, ported from the prototype's `types.ts` without its extensions |
+| `lib/contract/errors.ts` | One helper for the error body and status codes, replacing the inline `401` |
+| `lib/backend/types.ts` | `PlanningBackend`: `discover`, `allocate`, `draftMemo`, `approve`, `readArtifact`, `streamTurn`, `mapData`. `CAREATLAS_BACKEND=fixture` or `live` selects it. Development and tests default to `fixture`. Production refuses to start with `fixture`. |
+| `lib/backend/fixture.ts` | Serves recorded artifacts and replays a recorded ADK event stream. Test-only switches simulate an upstream timeout and a mid-stream failure. |
+| `lib/backend/allocate.ts` | Fixture-only TypeScript port of `planning.allocate()`, so the budget control works at any amount during development. Never used in live mode. |
+| `fixtures/atlas/` | Recorded once with `scripts/run-scenario.sh budget-revision` and `proposal`: the 65-tract Discovery artifact, the $2M and $1.4M allocations, a proposal with its PDF and CSV, and the ADK events of the $1.4M chat turn. Plus one `/api/gis/map-data` response. |
+| `lib/event-translation.ts` | Pure function from ADK events to the contract's `specialist_started`, `answer_delta`, `run_saved`, `completed` and `failed` |
+| `lib/planning.ts` | Scenario and run service: ownership, idempotency keys scoped to user and operation, the stale `base_run_id` check, and reports built from the allocation artifact |
+| `prisma/schema.prisma` | `Scenario` (owner, agent session ID, Discovery URI, budget, current run), `Run` (scenario, artifact URI, base run, budget, source `control` or `chat`), `IdempotencyRecord` (user, operation, key, request hash, response), `Message` and `MessageEvent` (stream resume), `Approval` (proposal URI, run, memo version, approval URI) |
+| `app/api/v1/…` | The contract routes plus `GET /scenarios`. Each checks the session and ownership, and calls only `lib/planning.ts`. |
+
+**Stream resume.** The message route saves every translated event to `MessageEvent` before sending it. A repeated POST with the same key and `Last-Event-ID` replays the saved events after that ID. If the turn is still running, it waits for further events until the terminal one. The turn itself never restarts. This works across Cloud Run instances, because no event lives only in memory.
+
+**Tests**
+
+- The parity test runs the TypeScript `allocate` against the recorded Python results at $2M and $1.4M, plus $0. Rows, statuses, reason codes and totals must be identical.
+- Event translation runs against the recorded ADK events: one `run_saved` that names the saved run, then exactly one terminal event.
+- Routes: a repeated key returns the original run, and a reused key with different input returns `409`. A stale `base_run_id` returns `409`. Another user's scenario or run returns `404`. A negative or malformed budget returns `422`, and $0 is accepted.
+- Resume: a reconnect after event 2 gets events 3 and up, and the scenario still has one new run.
+
+**Done when (4a):** every contract route answers from the fixture backend, the tests above pass, and contract integration-check steps 1 and 3 (budget-control path) pass against fixtures.
+
+### 4b: Workspace shell and Atlas panel
+
+`/dashboard` lists the planner's scenarios and creates one: covered Mississippi sample, $2 million by default. Creating a scenario runs `discover` and then the first `allocate`. `/dashboard/[scenarioId]` holds the four-step navigation, the run picker, and `?step=`, `?run=` and `?tract=` in the URL. The collapsible Atlas panel streams through `lib/sse-client.ts`, which resumes with `Last-Event-ID`, deduplicates by message and event ID, and follows `run_saved`. Ported from the prototype's `Workspace.tsx` and `Assistant.tsx`, restyled with BRAND.md tokens and shadcn components.
+
+**Tests.** e2e on the fixture backend: create a scenario and reopen it after sign-out and sign-in, see only your own scenarios (criterion 11), switch steps, keep the selection after a reload, collapse the panel, show specialist progress and the streamed answer, and resume a stream cut off mid-turn. Plus keyboard reach and axe in light and dark mode on both pages (criterion 5).
+
+### 4c: Discover
+
+The tract map (the prototype's SVG `MapView`, with GIS geometry joined to evidence by GEOID), the ranked table and the evidence drawer (`DetailPanel`). The drawer shows observed and predicted gap, up to three signed drivers, recommendation, verification status and cited sources. Predicted values say Predicted, and modeled broadband says Modeled.
+
+**Tests.** All 65 tracts appear on the map and in the table, and every GEOID joins to a shape. The drawer for a fixed GEOID matches the Discovery artifact row and its snapshot ID. The labels are present (criteria 12 and 18).
+
+### 4d: Proposal and Adjust
+
+Proposal shows the first $2 million run: rows by tract and intervention with status and reason, and proposed and remaining totals. Adjust adds the budget control and the run history. The control takes dollars, rejects a negative amount or more than two decimals inline, and stays disabled until the run is saved. Each run lists what changed from its base run by GEOID and intervention. Chat edits arrive through `run_saved`. A `409` shows the newer run before another edit is allowed.
+
+**Tests.** The $2 million to $1.4 million replay through the control and through chat gives identical rows and totals, and funded costs plus remaining equal the budget. A conditional tablet kit shows its reason. Earlier runs stay readable. A disconnect resumes without a second run. A stale edit shows the newer run (criteria 13 to 15).
+
+### 4e: Evaluate
+
+For the selected run: spending by intervention, estimated reach shown as unavailable with its reason, the equity audit with shares, denominators and percentage-point differences, and the board memo. **Draft memo** calls `draft_memo` for that run, and the PDF and CSV download through `/artifacts/{id}/download`. **Approve** asks for confirmation, then freezes the memo version and its run. Every panel names its run, and projections carry the Estimated label. No 90-day scorecard.
+
+**Tests.** Every report names the selected run. A $0 run shows the audit as unavailable with "No funded tracts". A simulated upstream failure keeps the last saved run on screen and offers a retry. Approve freezes the memo, and a later edit leaves it unchanged. Downloads of another user's artifact return `404` (criteria 14, 16, 17 and 18).
+
+### 4f: Live backends (after 4.0)
+
+| File | Purpose |
+|---|---|
+| `lib/backend/live.ts` | Agent Runtime client authenticated with Application Default Credentials: one managed session per scenario with the signed-in user's ID, streamed turns through `lib/event-translation.ts`, and the five planning operations |
+| `lib/gis.ts` | Fetches `/api/gis/map-data` as the frontend service account and caches it in memory. The geometry changes only with a data release. |
+| `.env.example` | `CAREATLAS_BACKEND`, `CAREATLAS_RUNTIME_RESOURCE` and `CAREATLAS_GIS_URL`, each documented |
+
+The fixture backend stays for e2e. The contract and the [architecture](../../docs/architecture.md) are updated in the same change.
+
+**Tests.** An opt-in live smoke test (`ATLAS_LIVE=1`) runs the contract's first integration check against `careatlas-dev`. It includes the replay through chat and through the control, which must produce identical rows and totals. Record new fixtures from the live run if the artifact shapes changed.
+
+### 4g: Release
+
+Deploy with the 4.0 grants and the new tables through the migrate job. The service needs these changes:
+
+- `--timeout=600`, because a chat turn takes up to about 200 s and its SSE response holds the request open.
+- Always-allocated CPU (`--no-cpu-throttling`), so a turn keeps saving events after the browser disconnects. Verify that resume works on Cloud Run before relying on it.
+- `CAREATLAS_BACKEND=live` and the two backend URLs.
+
+Run the replay on the Cloud Run URL and record the Agent Runtime and adapter latency in STATUS. Update DEPLOY.md.
+
+### Done when (Phase 4)
+
+- SPEC criteria 11 to 18 pass in e2e against the fixture backend, and once against the live backends.
+- The root guide's replay passes on the deployed site: $2 million to $1.4 million through chat and the budget control, a disconnected stream, an empty funded cohort and an upstream failure.
+- STATUS records the 4.0 agreements, measured latency and any contract changes.
+
 ## Backlog
 
-These follow the pilot and need SPEC entries before work starts:
-
-- Workspace shell with Discover → Proposal → Adjust → Evaluate navigation and a collapsible Atlas panel
-- `/api/v1` route handlers serving [contract](../../docs/frontend-backend-contract.md) fixtures, including chat SSE
-- Discover, Proposal, Adjust ($2M → $1.4M through chat and the budget control) and Evaluate (estimated reach, equity audit and board memo, with approval freezing the memo and run)
-- Server adapter to the agent backend
-- Tract map
+- OpenTelemetry traces through the adapter to Cloud Trace, correlated with Agent Runtime request IDs
+- A lasting Google Cloud project before the lab expires
+- Design system: settle `DESIGN.md` (prototype) against `BRAND.md` with the prototype's author
