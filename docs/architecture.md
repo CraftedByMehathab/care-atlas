@@ -6,7 +6,9 @@ The browser workspace follows **Discover → Proposal → Adjust → Evaluate**.
 
 ## Agents and responsibilities
 
-All five agents use Python ADK and Gemini on Google Cloud. Atlas is the planner's conversational contact. Each specialist receives a task with named inputs and returns a structured result to Atlas.
+All five agents use Python ADK and share the Gemini 4 Neon configuration on Google Cloud. The separate Cloud Run Track 2 planner also defaults to Neon. Both deployments use the `global` model location and accept `CAREATLAS_GEMINI_MODEL` for an operator override. Atlas is the planner's conversational contact. Each specialist receives a task with named inputs and returns a structured result to Atlas. [Gemini 4 Neon](https://docs.cloud.google.com/gemini/platform/models/gemini/4-neon)
+
+Neon uses `LOW` thinking and a 4,096-token generation cap for the planner's bounded tools and summaries. The SDK backs off and retries transient inference errors up to three times without rerunning completed tools. [Gemini 4 Neon generation settings](https://docs.cloud.google.com/gemini/platform/models/guides/gemini-4-neon) · [Google Cloud throughput and throttling](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/standard-paygo)
 
 | Agent | Receives and does | Returns |
 |---|---|---|

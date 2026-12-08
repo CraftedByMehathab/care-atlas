@@ -12,7 +12,7 @@ from care_atlas.tools.bigquery import EvidenceQueries
 @pytest.fixture
 def evidence():
     """Configure a query adapter with a synthetic project and no credentials."""
-    return EvidenceQueries(Settings("demo-project", "global", "gemini-3.5-flash", "a4i_telehealth"))
+    return EvidenceQueries(Settings("demo-project", "global", "gemini-4-neon", "a4i_telehealth"))
 
 
 def test_discovery_parameterizes_tract_and_keeps_audit_fields_out(evidence, monkeypatch):

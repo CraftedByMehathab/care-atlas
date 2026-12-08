@@ -11,6 +11,9 @@ Includes defense-in-depth ADK guardrails:
     non-negative budget validation, and network/tablet-only policy enforcement
   - Read-only BigQuery MCP tool_filter
   - Live telemetry event ring buffer for real-time operations tracking
+
+Cloud Run uses Gemini 4 Neon by default. Set CAREATLAS_GEMINI_MODEL to a
+supported Google Cloud model ID to override it for this deployment.
 """
 
 from __future__ import annotations
@@ -564,8 +567,21 @@ Core Rules You Always Follow:
    - Confirm zero `audit_*` demographic columns were used in model training; present quantitative post-output Equity Audit comparisons whenever producing an allocation plan.
 """
 
+_GEMINI_MODEL = os.environ.get("CAREATLAS_GEMINI_MODEL", "gemini-4-neon")
+
 root_agent = LlmAgent(
-    model="gemini-2.5-flash",
+    model=_GEMINI_MODEL,
+    # Bound the synchronous response and retry transient Gemini throttling.
+    generate_content_config=(
+        types.GenerateContentConfig(
+            thinking_config=types.ThinkingConfig(thinking_level="LOW"),
+            max_output_tokens=4096,
+            http_options=types.HttpOptions(
+                retry_options=types.HttpRetryOptions(attempts=4, initial_delay=5, max_delay=20, jitter=3),
+            ),
+        )
+        if _GEMINI_MODEL == "gemini-4-neon" else None
+    ),
     name="ms_track2_grant_planner",
     description="Mississippi Track 2 Broadband & Device Grant Allocation Planner powered by BigQuery ML and BigQuery MCP.",
     instruction=SYSTEM_INSTRUCTION,

@@ -14,7 +14,7 @@ from care_atlas.reporting import render_proposal
 @pytest.fixture
 def settings(tmp_path):
     """Use local storage in an isolated directory for each test."""
-    return Settings("demo-project", "global", "gemini-3.5-flash", "a4i_telehealth", local_directory=str(tmp_path))
+    return Settings("demo-project", "global", "gemini-4-neon", "a4i_telehealth", local_directory=str(tmp_path))
 
 
 def tract(geoid="28011950100"):
