@@ -25,3 +25,15 @@ npm run dev                  # http://localhost:3000
 ```
 
 Checks: `npm run lint`, `npm run typecheck`, `npm test` and `npm run test:e2e`. The end-to-end tests use the `careatlas_test` database and sign in without Google.
+
+## Container
+
+The `Dockerfile` builds two images: `careatlas-web`, the Next.js server, and `careatlas-web-migrate`, which applies database migrations. Cloud Run runs the migrate image as a job before each release. Settings come from the environment at run time, never from the image.
+
+```sh
+npm run docker:build      # both images
+npm run docker:migrate    # migrations against the local database
+npm run docker:run        # http://localhost:3000, settings from .env.local
+```
+
+To run the end-to-end tests against the container, start it on port 3100 with the settings in `tests/e2e/test-env.ts`, then run `E2E_BASE_URL=http://localhost:3100 npm run test:e2e`.

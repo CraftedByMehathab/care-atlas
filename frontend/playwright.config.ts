@@ -1,11 +1,14 @@
 import { defineConfig, devices } from "@playwright/test";
 import { testEnv } from "./tests/e2e/test-env";
 
+// Set E2E_BASE_URL to test a server that is already running, such as the container.
+const externalServer = process.env.E2E_BASE_URL;
+
 export default defineConfig({
   testDir: "tests/e2e",
   globalSetup: "./tests/e2e/global-setup.ts",
   fullyParallel: true,
-  use: { baseURL: testEnv.AUTH_URL },
+  use: { baseURL: externalServer ?? testEnv.AUTH_URL },
   projects: [
     {
       name: "mobile",
@@ -29,11 +32,13 @@ export default defineConfig({
       },
     },
   ],
-  webServer: {
-    command: "npm run build && npm run start -- --port 3100",
-    url: testEnv.AUTH_URL,
-    env: testEnv,
-    timeout: 180_000,
-    reuseExistingServer: false,
-  },
+  webServer: externalServer
+    ? undefined
+    : {
+        command: "npm run build && npm run start -- --port 3100",
+        url: testEnv.AUTH_URL,
+        env: testEnv,
+        timeout: 180_000,
+        reuseExistingServer: false,
+      },
 });
