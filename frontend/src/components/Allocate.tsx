@@ -76,6 +76,8 @@ export default function Allocate(p: Props) {
   const [firstRanking, setFirstRanking] = useState<RankingMode>("need");
   const ranking = run?.constraints.ranking ?? firstRanking;
   const submit = (d = dollars, c: number | null = capOn ? capN : null, o: Override[] = overrides, r: RankingMode = ranking) => p.onRecalculate(Math.round(d * 100), c, o, r);
+  // Impact figures rest on placeholder assumptions, so they only appear when the planner ranks by them.
+  const showImpact = ranking === "impact";
   const advanced = showAdvanced || capOn || ranking === "impact";
   const chooseRanking = (r: RankingMode) => {
     if (r === ranking) return;
@@ -276,13 +278,15 @@ export default function Allocate(p: Props) {
                   <div>
                     <i className="sw bar-free" /> Unallocated <b>{usd(run.remaining_cents)}</b>
                   </div>
-                  <div className="impact">
-                    Expected result <Tag kind="fixture">Placeholder assumptions</Tag>: about <b>{num(run.expected_impact.checkups_mid)}</b> more adults with a yearly checkup
-                    <span className="muted">
-                      {" "}
-                      (range {num(run.expected_impact.checkups_low)} to {num(run.expected_impact.checkups_high)}) from {num(run.expected_impact.adults_reached)} adults reached. This is an assumption to plan with, not a finding.
-                    </span>
-                  </div>
+                  {showImpact && (
+                    <div className="impact">
+                      Expected result <Tag kind="fixture">Placeholder assumptions</Tag>: about <b>{num(run.expected_impact.checkups_mid)}</b> more adults with a yearly checkup
+                      <span className="muted">
+                        {" "}
+                        (range {num(run.expected_impact.checkups_low)} to {num(run.expected_impact.checkups_high)}) from {num(run.expected_impact.adults_reached)} adults reached. This is an assumption to plan with, not a finding.
+                      </span>
+                    </div>
+                  )}
                   <div className="cond">
                     <i className="sw bar-cond" /> Tablet kits awaiting a coverage check, outside the budget <b>{usd(run.conditional_cents)}</b> <Tag kind="conditional" />
                     <span className="muted">
@@ -407,8 +411,12 @@ export default function Allocate(p: Props) {
                     <th scope="col">Intervention</th>
                     <th scope="col" title="What your plan does with the suggestion. Nothing is awarded.">In your plan</th>
                     <th scope="col" className="num">Cost</th>
+                    {showImpact && (
+                      <>
                     <th scope="col" className="num" title="Adults in the households reached, assuming one household per location or kit.">Adults reached <Tag kind="fixture">Estimate</Tag></th>
-                    <th scope="col" className="num" title="Expected additional adults with a yearly checkup, per year. A placeholder assumption with its range, not a finding.">Added checkups / yr <Tag kind="fixture">Placeholder assumptions</Tag></th>
+                        <th scope="col" className="num" title="Expected additional adults with a yearly checkup, per year. A placeholder assumption with its range, not a finding.">Added checkups / yr <Tag kind="fixture">Placeholder assumptions</Tag></th>
+                      </>
+                    )}
                     <th scope="col" className="num" title="Predicted share of adults with a routine checkup, and how far that is from the state rate.">Predicted checkup rate <Tag kind="predicted" /></th>
                     <th scope="col">Your call</th>
                   </tr>
@@ -445,10 +453,14 @@ export default function Allocate(p: Props) {
                           )}
                         </td>
                         <td className={`num ${r.status !== "funded" ? "muted" : ""}`}>{usd(r.cost_cents)}</td>
+                        {showImpact && (
+                          <>
                         <td className="num">{num(r.impact.adults_reached)}</td>
-                        <td className="num">
-                          {r.impact.expected_checkups_mid.toFixed(1)} <span className="vs">{r.impact.expected_checkups_low.toFixed(0)}–{r.impact.expected_checkups_high.toFixed(0)}</span>
-                        </td>
+                            <td className="num">
+                              {r.impact.expected_checkups_mid.toFixed(1)} <span className="vs">{r.impact.expected_checkups_low.toFixed(0)}–{r.impact.expected_checkups_high.toFixed(0)}</span>
+                            </td>
+                          </>
+                        )}
                         <td className="num">{e ? (<>{checkupRate(e.inputs.state_checkup_benchmark_pct, e.predicted_gap_pp)} <span className={`vs ${isBelow(e.predicted_gap_pp) ? "up" : ""}`}>{vsState(e.predicted_gap_pp)}</span></>) : "—"}</td>
                         <td onClick={(ev) => ev.stopPropagation()}>
                           {p.locked ? (
@@ -470,7 +482,7 @@ export default function Allocate(p: Props) {
                       </tr>,
                       editing?.geoid === r.geoid ? (
                         <tr key={`edit:${key(r)}`} className="edit-row">
-                          <td colSpan={9}>
+                          <td colSpan={showImpact ? 9 : 7}>
                             <form
                               onSubmit={(ev) => {
                                 ev.preventDefault();
