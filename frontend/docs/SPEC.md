@@ -52,3 +52,4 @@ Workspace views, Atlas chat, `/api/v1` operations beyond `/me`, roles and permis
 7. The page makes no causal or investment claims.
 8. Signed out, `/dashboard` redirects to `/signin` and `/api/v1/me` returns `401` with the contract error body.
 9. Signed in, `/dashboard` shows the user's name and `/api/v1/me` returns that user. **Sign out** ends the session, and `/dashboard` redirects again.
+10. Every page shows the site header: the CareAtlas wordmark linking to `/`, links to the landing sections (from tablet width up), and **Sign in** when signed out or the user's name linking to `/dashboard` when signed in. Each section link scrolls its section heading into view below the header.

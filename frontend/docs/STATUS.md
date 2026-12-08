@@ -1,6 +1,16 @@
 # Status
 
-**Current phase:** Phase 1 (landing page) is done and pushed. Phase 2 (site header and navigation) is next.
+**Current phase:** Phase 2 (site header and navigation) is done. Phase 3 (polish and deploy) is next.
+
+## Phase 2 checks (2026-12-08)
+
+| Check | Result |
+|---|---|
+| `npm run lint`, `format:check`, `typecheck`, `build` (`/` partially prerendered) | Pass |
+| `npm test` (adds header links, section ids, account link and skip link) | 24 passed |
+| `npm run test:e2e` at 375, 768 and 1280 px (adds Sign in, user name, wordmark from `/dashboard`, section scrolling, phone layout, skip link, focus ring, signed-in axe in light and dark) | 51 passed, 3 skipped by width |
+| Served HTML of `/` holds the header and all sections, and the account link streams in after them | Done |
+| Visual review at 375, 768 and 1280 px | Done |
 
 ## Phase 1 checks (2026-12-08)
 
@@ -38,6 +48,12 @@
 | 2026-12-08 | Phase 1 hero uses an illustrative Allocate preview with no real data. The page shows only scope facts and hypothetical budgets. The footer links to github.com/CraftedByMehathab/care-atlas. |
 | 2026-12-08 | `rolldown` is a direct dev dependency. Without it, npm 11 left Rolldown's platform binaries out of the lockfile and Vitest failed after a reinstall. |
 | 2026-12-08 | `npm audit` reports a high-severity advisory in `effect`, used by the Prisma 7 CLI's config loader (dev only, not bundled into the app). Its fix downgrades Prisma to 6, so it is accepted until Prisma ships a patched release. |
+
+| 2026-12-08 | One site header in the root layout on every page, including `/signin`. The account slot is the only part that reads the session, inside `<Suspense>`. |
+| 2026-12-08 | `/` is now partially prerendered: a static shell with the header and sections, and the account link streamed at request time. This replaces the Phase 1 "static" check. |
+| 2026-12-08 | Section links are hidden below the `md` breakpoint, with no mobile menu. The hero's **See how it works** link leads into the page on phones. |
+| 2026-12-08 | The header shows the user's name linking to `/dashboard`. Sign out stays on the dashboard. |
+| 2026-12-08 | Run npm through `nvm use` (Node 24). On Node 22, Vitest's jsdom fails to load with `ERR_REQUIRE_ESM`. |
 
 ## Open questions
 

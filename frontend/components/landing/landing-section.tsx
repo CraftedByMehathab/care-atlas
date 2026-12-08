@@ -16,7 +16,7 @@ export function LandingSection({
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className="mx-auto w-full max-w-6xl scroll-mt-8 px-6 py-16 md:py-20"
+      className="mx-auto w-full max-w-6xl scroll-mt-20 px-6 py-16 md:py-20"
     >
       <h2
         id={`${id}-title`}

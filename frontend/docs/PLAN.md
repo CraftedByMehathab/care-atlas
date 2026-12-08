@@ -89,9 +89,47 @@ Use shadcn `Button` and `Badge` (`npx shadcn add badge`) and Tabler icons with `
 
 ## Phase 2: Navigation
 
-- Add a site header with the wordmark, section anchors, and **Sign in** or the user's name. The name reads the session inside a `<Suspense>` boundary, so the rest of the page stays static.
+One site header on every page: the wordmark, links to the landing sections, and **Sign in** or the signed-in user's name. With `cacheComponents` on, the header and page content stay in the prerendered static shell. Only the account slot reads the session, inside `<Suspense>`, and streams in at request time. The build then lists `/` as partially prerendered instead of fully static. That is expected and replaces the Phase 1 "static" check.
 
-**Done when:** criteria 1 (navigation) and 2 pass in Playwright.
+### Components
+
+| File | Purpose |
+|---|---|
+| `lib/landing-sections.ts` | One list of `{ id, label }` for the five anchored sections, in page order. A unit test checks that each id exists on the home page. |
+| `components/site-header.tsx` | `<header>` with a skip link, the **CareAtlas** wordmark linking to `/` (text, not a heading), a `<nav aria-label="Sections">` of `/#id` links, and an `account` slot. Sticky, `bg-background` with a bottom border. |
+| `components/account-link.tsx` | `AccountLink` (pure) renders **Sign in** linking to `/signin`, or the user's name (email if there is no name) linking to `/dashboard`, truncated with the full name in `title`. `AccountLinkFallback` reserves its place while the session streams in. |
+| `components/header-account.tsx` | `HeaderAccount` (async) reads the user through `getCurrentUser()` and renders `AccountLink`. |
+| `lib/current-user.ts` | Add `getCurrentUser()`: `io()`, then `auth()`, returning the user or `null`, with no redirect. Wrap it in React `cache()` and have `requireUser()` call it, so `/dashboard` reads the session once per request. |
+| `app/layout.tsx` | Render `<SiteHeader />` above `{children}`, passing `<HeaderAccount />` in `<Suspense>` as its account slot. |
+| `app/page.tsx`, `app/dashboard/page.tsx`, `app/signin/page.tsx` | Give each `<main>` `id="main"` for the skip link. |
+| `components/landing/landing-section.tsx` | Raise `scroll-mt` to clear the sticky header. |
+
+Below `md`, the section links are hidden, and the header holds only the wordmark and account slot. That keeps 375 px free of horizontal scroll without a client-side menu. The hero's **See how it works** link stays as the mobile path into the page.
+
+Labels: How it works, Atlas, Scope, Walkthrough, Data. No figures in the header.
+
+### Tests
+
+- **Unit, `tests/unit/site-header.test.tsx`:**
+  - The wordmark links to `/` and is not a heading. The landing page still has exactly one `h1`.
+  - Section links follow `lib/landing-sections.ts` in order, and each `/#id` matches a rendered section id on the home page.
+  - `AccountLink` with `null` shows **Sign in** linking to `/signin`. With a user, it shows the name linking to `/dashboard`, and the email when the name is empty.
+  - The skip link targets `#main`.
+- **End-to-end, `tests/e2e/navigation.spec.ts`:**
+  - Signed out, the header shows **Sign in**, and following it reaches `/signin`.
+  - Signed in (`signInAs`), the header on `/` shows "Test Planner" linking to `/dashboard`.
+  - At 768 px and 1280 px, clicking each section link scrolls its `h2` into view below the sticky header (the heading's top is below the header's bottom edge).
+  - At 375 px, the section links are hidden and the page has no horizontal scroll.
+  - On `/dashboard`, the wordmark returns to `/` (criterion 2).
+  - Keyboard: the first Tab focuses the skip link, Enter moves focus to `main`, and every header link shows a visible focus ring (criterion 5).
+  - axe reports no violations on `/` signed in and on `/dashboard`, in light and dark mode. The existing signed-out axe test now covers the header too.
+- Existing landing tests stay green. The copy rules test also covers the header's text.
+
+### Done when
+
+- SPEC criteria 2 and 10 pass, and criteria 1, 3, 4, 5 and 7 still pass with the header in place.
+- Lint, format check, type check and build pass. The build lists `/` as partially prerendered, and the served HTML of `/` contains the header and all sections before the account slot streams in.
+- [STATUS.md](STATUS.md) records Phase 2 as done, along with the decisions on the shared header, hidden mobile links and the partially prerendered `/`.
 
 ## Phase 3: Polish and deploy
 

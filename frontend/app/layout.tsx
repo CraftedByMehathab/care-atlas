@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { Instrument_Sans, JetBrains_Mono } from "next/font/google";
+import { Suspense } from "react";
 import "./globals.css";
+import { AccountLinkFallback } from "@/components/account-link";
+import { HeaderAccount } from "@/components/header-account";
+import { SiteHeader } from "@/components/site-header";
 import { cn } from "@/lib/utils";
 
 const instrumentSans = Instrument_Sans({
@@ -29,7 +33,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         jetBrainsMono.variable,
       )}
     >
-      <body className="flex min-h-full flex-col">{children}</body>
+      <body className="flex min-h-full flex-col">
+        <SiteHeader
+          account={
+            <Suspense fallback={<AccountLinkFallback />}>
+              <HeaderAccount />
+            </Suspense>
+          }
+        />
+        {children}
+      </body>
     </html>
   );
 }

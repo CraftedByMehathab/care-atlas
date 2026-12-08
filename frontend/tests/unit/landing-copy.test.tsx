@@ -1,6 +1,8 @@
 import { render } from "@testing-library/react";
 import { expect, test } from "vitest";
 import HomePage from "@/app/page";
+import { AccountLink } from "@/components/account-link";
+import { SiteHeader } from "@/components/site-header";
 
 // SPEC criteria 6 and 7: no causal or promotional claims, and no figures
 // beyond the scope facts, the hypothetical budgets and the license version.
@@ -14,7 +16,12 @@ const BANNED = [
 const ALLOWED_NUMBERS = new Set(["65", "2", "1.4", "2.0"]);
 
 function pageText() {
-  const { container } = render(<HomePage />);
+  const { container } = render(
+    <>
+      <SiteHeader account={<AccountLink user={null} />} />
+      <HomePage />
+    </>,
+  );
   return container.textContent ?? "";
 }
 
