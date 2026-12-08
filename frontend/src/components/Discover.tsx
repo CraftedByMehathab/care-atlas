@@ -1,12 +1,12 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { INTERVENTION_LABELS, checkupRate, isBelow, pct, vsState } from "@/lib/format";
+import { INTERVENTION_LABELS, isBelow, pct, vsState } from "@/lib/format";
 import { noDeviceShare, unservedShare, type LayerId } from "@/lib/layers";
 import type { AllocationRun, EvidenceRow } from "@/lib/types";
 import { TractCompare, TractDetail } from "./DetailPanel";
 import MapView from "./MapView";
-import { Empty, StatusPill, Tag } from "./ui";
+import { Empty, StatusPill } from "./ui";
 
 export interface DiscoverFilters {
   county: string;
@@ -24,6 +24,10 @@ export const BARRIERS: Record<string, { label: string; test: (e: EvidenceRow) =>
   closure: { label: "Within 25 km of a closure", test: (e) => e.near_closure },
   none: { label: "No intervention fits", test: (e) => e.recommendation === "none" },
 };
+
+/** The one measured barrier worth showing in the table; the full evidence is in the detail panel. */
+const barrier = (e: EvidenceRow) =>
+  unservedShare(e) >= 0.25 ? `${pct(unservedShare(e))} without broadband` : noDeviceShare(e) >= 0.05 ? `${pct(noDeviceShare(e))} without a device` : "None measured";
 
 type SortKey = "rank" | "tract" | "county" | "pred" | "obs" | "unserved" | "device" | "clinic" | "reco";
 const SORTS: Record<SortKey, (e: EvidenceRow) => number | string> = {
@@ -215,7 +219,7 @@ export default function Discover(p: Props) {
         <div className="table-wrap">
           {filtered.length > 0 && rows[0]?.inputs.state_checkup_benchmark_pct != null && (
             <p className="table-key">
-              State routine checkup rate: <b>{(rows[0].inputs.state_checkup_benchmark_pct * 100).toFixed(1)}%</b> of adults. &ldquo;Below&rdquo; and &ldquo;above&rdquo; are percentage points against that rate. Click a column heading to sort.
+              State routine checkup rate: <b>{(rows[0].inputs.state_checkup_benchmark_pct * 100).toFixed(1)}%</b> of adults. Gaps are percentage points below or above it.
             </p>
           )}
           {filtered.length === 0 ? (
@@ -228,14 +232,10 @@ export default function Discover(p: Props) {
             <table className="data">
               <thead>
                 <tr>
-                  {th("rank", "Need rank", "num", "1 is the tract with the lowest predicted checkup rate.")}
                   {th("tract", "Tract")}
-                  {th("county", "County")}
-                  {th("pred", <>Predicted checkup rate <Tag kind="predicted" /></>, "num", "Share of adults the model expects to have had a routine checkup in the past year, and how far that is from the state rate.")}
-                  {th("obs", <>Measured checkup rate <Tag kind="observed" /></>, "num", "The same rate as measured in CDC survey data.")}
-                  {th("unserved", <>No broadband <Tag kind="modeled" /></>, "num", "Share of homes and businesses without adequate fixed broadband (below 25/3 Mbps). FCC modeled estimate.")}
-                  {th("device", "No device", "num", "Share of households with no computer, tablet or smartphone.")}
-                  {th("clinic", "Nearest clinic", "num", "Straight-line distance to the nearest safety-net clinic.")}
+                  {th("pred", "Predicted checkup gap", "", "How far the model expects the tract's routine checkup rate to sit from the state rate, in percentage points. The rates themselves are in the tract's detail panel.")}
+                  {th("obs", "Measured checkup gap", "", "The same gap as measured in CDC survey data.")}
+                  {th("unserved", "Main barrier", "", "The measured barrier an intervention could address: missing broadband or missing devices.")}
                   {th("reco", "Suggested intervention", "", "The intervention the rules match to this tract's barrier.")}
                   {p.run && <th scope="col" title="What your current plan does with the suggestion. Nothing is awarded.">In your plan</th>}
                 </tr>
@@ -247,25 +247,18 @@ export default function Discover(p: Props) {
                   const isCmp = r.census_tract_geoid === p.compare;
                   return (
                     <tr key={r.census_tract_geoid} className={on ? "sel" : isCmp ? "cmp-row" : ""} onClick={() => pick(r.census_tract_geoid)} aria-selected={on}>
-                      <td className="num">{r.need_rank}</td>
                       <td>
                         <button className="rowbtn" onClick={(e) => { e.stopPropagation(); pick(r.census_tract_geoid); }}>
                           {r.inputs.tract_label}
-                        </button>
+                        </button>{" "}
+                        <span className="muted small">
+                          {r.inputs.county_name} · {r.inputs.rural_urban_context === "Rural" ? "rural" : "urban"}
+                        </span>
                         {r.near_closure && <span className="flag" title="Within 25 km of a facility closure">closure</span>}
                       </td>
-                      <td>
-                        {r.inputs.county_name} <span className="muted small">{r.inputs.rural_urban_context}</span>
-                      </td>
-                      <td className="num">
-                        <b>{checkupRate(r.inputs.state_checkup_benchmark_pct, r.predicted_gap_pp)}</b> <span className={`vs ${isBelow(r.predicted_gap_pp) ? "up" : ""}`}>{vsState(r.predicted_gap_pp)}</span>
-                      </td>
-                      <td className="num">
-                        {checkupRate(r.inputs.state_checkup_benchmark_pct, r.observed_gap_pp)} <span className={`vs ${isBelow(r.observed_gap_pp) ? "up" : ""}`}>{vsState(r.observed_gap_pp)}</span>
-                      </td>
-                      <td className="num">{pct(unservedShare(r))}</td>
-                      <td className="num">{pct(noDeviceShare(r))}</td>
-                      <td className="num">{r.inputs.nearest_safety_net_km.toFixed(1)} km</td>
+                      <td className={isBelow(r.predicted_gap_pp) ? "up strong" : "muted"}>{vsState(r.predicted_gap_pp)}</td>
+                      <td className={isBelow(r.observed_gap_pp) ? "up" : "muted"}>{vsState(r.observed_gap_pp)}</td>
+                      <td>{barrier(r)}</td>
                       <td>
                         <span className={`dot dot-${r.recommendation}`} />
                         {INTERVENTION_LABELS[r.recommendation]}
