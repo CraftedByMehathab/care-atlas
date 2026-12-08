@@ -37,7 +37,7 @@ Never use color alone. Pair every status color with a text label.
 - Gaps and differences in percentage points: +4.2 pp, −20 pp. Shares as percentages: 60%.
 - Show units and denominators: "30 of 50 enrolled households".
 - GEOIDs as 11-digit strings, county FIPS as 5-digit strings
-- Label values at the point of use: **Hypothetical**, **Modeled**, **Predicted**, **Estimated** or **Simulated**.
+- Label values at the point of use: **Hypothetical**, **Illustrative**, **Modeled**, **Predicted** or **Estimated**.
 - Describe model drivers as associations. Before-and-after changes are descriptive, not causal.
 
 ## Avoid

@@ -44,14 +44,52 @@ Versions checked on 2026-12-08: Next.js 16.5, Tailwind CSS 4.3, shadcn CLI 4.24,
 
 ## Phase 1: Landing page
 
-- Build the seven sections from the SPEC as one component each under `components/landing/`.
-- Keep copy in the components. There is no CMS.
+The home page renders as static HTML: no session read and no data fetch. Copy lives in the components. There is no CMS.
 
-**Done when:** criteria 1 (sections), 3 (responsive), 4 (light and dark), 6 (labels) and 7 (no causal claims) pass. Component tests cover the section order and labels. A Playwright test covers widths and color schemes.
+### Components
+
+| File | Purpose |
+|---|---|
+| `components/value-label.tsx` | Small badge for **Hypothetical**, **Illustrative**, **Modeled**, **Predicted** and **Estimated**. The workspace reuses it later. |
+| `components/allocation-status.tsx` | Badge for funded, conditional, deferred and ineligible, with a status color and text |
+| `components/landing/hero.tsx` | Problem statement, the $2M question with a Hypothetical label, and **Start planning** linking to `/dashboard` |
+| `components/landing/allocation-preview.tsx` | Illustrative Adjust mock at a hypothetical $1.4M: Tract A wireline subsidy (funded), Tract B tablet kit (conditional: cellular coverage unverified), Tract C wireline subsidy (deferred: over budget) |
+| `components/landing/how-it-works.tsx` | The four steps in order: Discover, Proposal, Adjust and Evaluate |
+| `components/landing/atlas-assistant.tsx` | Atlas and its four specialists. Chat and the budget control save the same run. |
+| `components/landing/scope.tsx` | 65 tracts and the six counties, with Hinds marked as the urban comparator |
+| `components/landing/walkthrough.tsx` | The four demo steps as an ordered list |
+| `components/landing/data-trust.tsx` | The five sources with provenance (real or modeled), labeling rules, and associations rather than causes |
+| `components/landing/site-footer.tsx` | Name, Apache 2.0 license and repository link |
+| `app/page.tsx` | Composes the sections in SPEC order, each a `<section>` with an `h2` and an `id` for anchors |
+
+Use shadcn `Button` and `Badge` (`npx shadcn add badge`) and Tabler icons with `aria-hidden`. Use brand tokens only. Numbers use the mono font with tabular figures.
+
+### Tests
+
+- **Unit, `tests/unit/landing.test.tsx`:**
+  - The `h2` headings appear in SPEC order.
+  - **Start planning** links to `/dashboard`.
+  - $2 million carries a Hypothetical label, and the preview carries an Illustrative label.
+  - The broadband source says "Modeled".
+  - The footer has the license and repository link.
+  - The page has exactly one `h1`.
+- **Copy rules, `tests/unit/landing-copy.test.tsx`:** the rendered text contains none of "causes", "proves", "guarantee", "will improve" or "!", and no number other than the scope facts and budgets (criteria 6 and 7).
+- **End-to-end, `tests/e2e/landing.spec.ts`:**
+  - All sections are visible.
+  - No horizontal scroll at 375 px, 768 px and 1280 px. Add a 768 px Playwright project.
+  - Light and dark color schemes render different backgrounds.
+  - Signed out, **Start planning** lands on `/signin`.
+  - `@axe-core/playwright` reports no violations, in both schemes.
+
+### Done when
+
+- SPEC criteria 1 (sections and CTA), 3 (responsive), 4 (light and dark), 6 (labels) and 7 (no causal claims) pass in the tests above.
+- Lint, format check, type check and build pass. The build shows `/` as static.
+- [STATUS.md](STATUS.md) records Phase 1 as done.
 
 ## Phase 2: Navigation
 
-- Connect **Start planning** to `/dashboard`, and add **Sign in** or the user's name to the landing header.
+- Add a site header with the wordmark, section anchors, and **Sign in** or the user's name. The name reads the session inside a `<Suspense>` boundary, so the rest of the page stays static.
 
 **Done when:** criteria 1 (navigation) and 2 pass in Playwright.
 
@@ -66,8 +104,8 @@ Versions checked on 2026-12-08: Next.js 16.5, Tailwind CSS 4.3, shadcn CLI 4.24,
 
 These follow the pilot and need SPEC entries before work starts:
 
-- Workspace shell with Plan → Evaluate navigation and a collapsible Atlas panel
+- Workspace shell with Discover → Proposal → Adjust → Evaluate navigation and a collapsible Atlas panel
 - `/api/v1` route handlers serving [contract](../../docs/frontend-backend-contract.md) fixtures, including chat SSE
-- Discover, Allocate ($2M → $1.4M through chat and the budget control), Equity and Proposal with approval
+- Discover, Proposal, Adjust ($2M → $1.4M through chat and the budget control) and Evaluate (estimated reach, equity audit and board memo, with approval freezing the memo and run)
 - Server adapter to the agent backend
-- Simulated Evaluate preview and tract map
+- Tract map

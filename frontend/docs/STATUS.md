@@ -1,6 +1,15 @@
 # Status
 
-**Current phase:** Phase 0 (scaffold and authentication) is built. Phase 1 (landing page) is next.
+**Current phase:** Phase 1 (landing page) is done and pushed. Phase 2 (site header and navigation) is next.
+
+## Phase 1 checks (2026-12-08)
+
+| Check | Result |
+|---|---|
+| `npm run lint`, `format:check`, `typecheck`, `build` (`/` static) | Pass |
+| `npm test` (sections, CTA, labels, footer, copy rules, route access) | 17 passed |
+| `npm run test:e2e` at 375, 768 and 1280 px, including axe in light and dark mode | 27 passed |
+| Visual review of light, dark and mobile screenshots | Done |
 
 ## Phase 0 checks (2026-12-08)
 
@@ -24,12 +33,17 @@
 | 2026-12-08 | Preset `b312zq0EXg` now resolves to style Sera with Mist neutrals and an emerald primary, not Rhea, Stone and Cyan as BRAND.md recorded. The tokens and fonts in `globals.css` were set by hand to BRAND.md. |
 | 2026-12-08 | No `src/` folder: `app/`, `components/`, `lib/`, `auth.ts` and `proxy.ts` sit at the top of `frontend/`. |
 | 2026-12-08 | Node 24 and local Postgres on port 5433. |
+| 2026-12-08 | The project standard is four steps: **Discover → Proposal → Adjust → Evaluate**. Evaluate means projected reports for the selected run (estimated reach, spending split, equity audit, board memo). Tracking results after approval is out of scope. It is defined in the root AGENTS.md and applied to the playbook, design brief, project handoff and frontend docs. |
+| 2026-12-08 | Buttons use a small radius and sentence case instead of the preset's square, uppercase style, to match BRAND.md. |
+| 2026-12-08 | Phase 1 hero uses an illustrative Allocate preview with no real data. The page shows only scope facts and hypothetical budgets. The footer links to github.com/CraftedByMehathab/care-atlas. |
 | 2026-12-08 | `rolldown` is a direct dev dependency. Without it, npm 11 left Rolldown's platform binaries out of the lockfile and Vitest failed after a reinstall. |
 | 2026-12-08 | `npm audit` reports a high-severity advisory in `effect`, used by the Prisma 7 CLI's config loader (dev only, not bundled into the app). Its fix downgrades Prisma to 6, so it is accepted until Prisma ships a patched release. |
 
 ## Open questions
 
-- Public repository URL and project domain for the footer and deployment
+- Project domain for deployment
+- The frontend–backend contract still describes the post-approval Evaluate fixture and KPI targets and names views Allocate and Equity. Review with the backend owner to align it with the four steps.
+- "Proposal" names both step 2 (Atlas's funding proposal) and the specialist that writes the board memo. Consider renaming the specialist, for example to Memo, with the backend owner.
 - Who owns the Cloud Run service and project for the frontend
 - Who creates the Google OAuth client (needed for the manual sign-in check), and whether sign-in is limited to an allowlist of emails or domains
 - The root agent guide puts scenario runs and approvals in Firestore. Confirm with the backend owner that PostgreSQL holds only auth data, or agree to move those records to it.

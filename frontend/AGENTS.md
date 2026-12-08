@@ -17,7 +17,8 @@ This is the Next.js app for CareAtlas. The current pilot is the public landing p
 - Build only what the SPEC and the current PLAN phase require. Add new needs to the SPEC first.
 - Keep code at the top level (`app/`, `components/`, `lib/`). There is no `src/` folder.
 - Use npm for every command, on Node 24 (`nvm use`). Start Postgres with `npm run db:up` before running the app or the e2e tests.
-- Use brand tokens, never raw colors. Label hypothetical, modeled, predicted, estimated and simulated values where they appear.
+- Use brand tokens, never raw colors. Label hypothetical, illustrative, modeled, predicted and estimated values where they appear.
+- Use the four product steps from the [root guide](../AGENTS.md#product-flow): Discover, Proposal, Adjust and Evaluate.
 - Keep authentication, cloud credentials and ADK tool calls server-side. The browser talks only to `/api/v1`.
 - `/dashboard` and `/api/v1` require a session. Check it in `proxy.ts` and again on the server with `auth()`. Never trust the client.
 - Never commit secrets. Local values go in `.env.local`. Document each new setting in `.env.example`.
