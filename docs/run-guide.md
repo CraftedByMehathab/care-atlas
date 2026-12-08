@@ -51,7 +51,7 @@ bash scripts/run-scenario.sh evaluation --approve-demo
 
 - **Budget revision** compares $2M and $1.4M in one session. Check that the saved allocations share the same Discovery reference and that each run's spending plus balance matches its own budget.
 - **Proposal** writes a cited draft, PDF and CSV. Compare the exports with the same saved allocation.
-- **Evaluation** explicitly approves the draft created by that demo session and asks the specialist for a simulated 90-day scorecard. The fixture counts 30 of 50 households as active, or 60% against an 80% target. The healthcare outcome remains pending.
+- **Evaluation** runs Discovery, Allocation and Proposal as separate turns in one session. It explicitly approves that draft and asks the specialist for a simulated 90-day scorecard. The fixture counts 30 of 50 households as active, or 60% against an 80% target. The healthcare outcome remains pending.
 
 Run several scenarios in sequence with `bash scripts/run-scenarios.sh discovery budget-revision proposal`. The batch runner opens a fresh session per scenario and stops on the first error. Use `--env-file PATH` with the single-scenario runner for an alternate configuration. To add or edit prompts, use the [scenario format and runner reference](../scripts/README.md#write-a-scenario).
 
