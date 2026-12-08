@@ -8,4 +8,4 @@ Use the [team implementation playbook](../docs/careatlas-team-playbook.html) as 
 | Backend | [Agent workspace](../agent/README.md) | Own Atlas and the specialists, tools, authenticated application operations, saved runs, monitoring and replay tests. Follow the [agent guide](../AGENTS.md). |
 | Frontend | [Next.js workspace](../frontend/README.md) | Build against the shared contract and labeled fixtures. Keep selection and budget edits in sync with Atlas, and reload the saved run when streaming reports a successful recalculation. |
 
-The first joint acceptance run follows two contrasting tracts through Discover, Allocate, Equity, Proposal and the simulated Evaluate preview. Record the model ID, snapshot ID, allocation run ID and trace for the live portion.
+The first joint acceptance run follows two contrasting tracts through Discover, Proposal, Adjust and Evaluate. Record the model ID, snapshot ID, allocation run ID and trace for the live portion.
