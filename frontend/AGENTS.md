@@ -1,6 +1,6 @@
 # CareAtlas frontend agent guide
 
-This is the Next.js app for CareAtlas. The current pilot is the public landing page, Google sign-in (Auth.js, Prisma, PostgreSQL) and a protected `/dashboard` placeholder. The planning workspace comes later. Also follow the [root agent guide](../AGENTS.md).
+This is the Next.js app for CareAtlas: the public landing page, Google sign-in (Auth.js, Prisma, PostgreSQL) and the planning workspace under `/dashboard`. The workspace runs on a fixture backend until the live Atlas connection (PLAN.md 4f). Also follow the [root agent guide](../AGENTS.md).
 
 ## Read first, in this order
 

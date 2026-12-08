@@ -1,0 +1,2424 @@
+{
+ "rows": [
+  {
+   "geoid": "28011950100",
+   "county_fips": "28011",
+   "county_name": "Bolivar",
+   "tract_label": "Tract 9501",
+   "routine_checkup_pct": 85.7,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": -2.09,
+   "predicted_gap_pp": -1.19,
+   "drivers": [
+    {
+     "feature": "poverty_rate",
+     "signed_contribution_pp": -0.92
+    },
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": -0.73
+    },
+    {
+     "feature": "unserved_bsl_share",
+     "signed_contribution_pp": 0.69
+    }
+   ],
+   "total_households": 1195,
+   "hh_cellular_data_only_count": 189,
+   "hh_no_computing_device_count": 103,
+   "hh_no_internet_access_count": 293,
+   "no_vehicle_rate": 0.1565,
+   "poverty_rate": 0.4682,
+   "total_bsl_locations": 1397,
+   "unserved_bsl_under_25_3_count": 471,
+   "nearest_safety_net_name": "Delta Health Center Inc",
+   "nearest_safety_net_km": 15.8,
+   "nearest_closed_facility_name": "Quitman County Hospital Rural Acute Closure",
+   "nearest_closure_km": 57.2,
+   "closed_facility_within_25km": false
+  },
+  {
+   "geoid": "28011950200",
+   "county_fips": "28011",
+   "county_name": "Bolivar",
+   "tract_label": "Tract 9502",
+   "routine_checkup_pct": 85.9,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": -2.29,
+   "predicted_gap_pp": -1.18,
+   "drivers": [
+    {
+     "feature": "unserved_bsl_share",
+     "signed_contribution_pp": 0.89
+    },
+    {
+     "feature": "poverty_rate",
+     "signed_contribution_pp": -0.86
+    },
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": -0.73
+    }
+   ],
+   "total_households": 1002,
+   "hh_cellular_data_only_count": 342,
+   "hh_no_computing_device_count": 229,
+   "hh_no_internet_access_count": 306,
+   "no_vehicle_rate": 0.2605,
+   "poverty_rate": 0.4583,
+   "total_bsl_locations": 1175,
+   "unserved_bsl_under_25_3_count": 434,
+   "nearest_safety_net_name": "Bolivar Physician Practices Llc",
+   "nearest_safety_net_km": 2.9,
+   "nearest_closed_facility_name": "Quitman County Hospital Rural Acute Closure",
+   "nearest_closure_km": 76.9,
+   "closed_facility_within_25km": false
+  },
+  {
+   "geoid": "28011950300",
+   "county_fips": "28011",
+   "county_name": "Bolivar",
+   "tract_label": "Tract 9503",
+   "routine_checkup_pct": 86.4,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": -2.79,
+   "predicted_gap_pp": -1.21,
+   "drivers": [
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": -0.73
+    },
+    {
+     "feature": "poverty_rate",
+     "signed_contribution_pp": -0.36
+    },
+    {
+     "feature": "nearest_safety_net_km",
+     "signed_contribution_pp": -0.25
+    }
+   ],
+   "total_households": 1123,
+   "hh_cellular_data_only_count": 269,
+   "hh_no_computing_device_count": 141,
+   "hh_no_internet_access_count": 228,
+   "no_vehicle_rate": 0.1523,
+   "poverty_rate": 0.373,
+   "total_bsl_locations": 1193,
+   "unserved_bsl_under_25_3_count": 313,
+   "nearest_safety_net_name": "Delta Health Center Inc",
+   "nearest_safety_net_km": 4.8,
+   "nearest_closed_facility_name": "Quitman County Hospital Rural Acute Closure",
+   "nearest_closure_km": 62.2,
+   "closed_facility_within_25km": false
+  },
+  {
+   "geoid": "28011950400",
+   "county_fips": "28011",
+   "county_name": "Bolivar",
+   "tract_label": "Tract 9504",
+   "routine_checkup_pct": 82.8,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": 0.81,
+   "predicted_gap_pp": -0.72,
+   "drivers": [
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": -0.73
+    },
+    {
+     "feature": "poverty_rate",
+     "signed_contribution_pp": -0.25
+    },
+    {
+     "feature": "nearest_safety_net_km",
+     "signed_contribution_pp": 0.18
+    }
+   ],
+   "total_households": 1328,
+   "hh_cellular_data_only_count": 456,
+   "hh_no_computing_device_count": 136,
+   "hh_no_internet_access_count": 205,
+   "no_vehicle_rate": 0.1227,
+   "poverty_rate": 0.3546,
+   "total_bsl_locations": 1427,
+   "unserved_bsl_under_25_3_count": 349,
+   "nearest_safety_net_name": "Bolivar Physician Practices Llc",
+   "nearest_safety_net_km": 21.7,
+   "nearest_closed_facility_name": "Greenwood Leflore Hospital Inpatient Service Reductions",
+   "nearest_closure_km": 76.1,
+   "closed_facility_within_25km": false
+  },
+  {
+   "geoid": "28011950500",
+   "county_fips": "28011",
+   "county_name": "Bolivar",
+   "tract_label": "Tract 9505",
+   "routine_checkup_pct": 83.5,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": 0.11,
+   "predicted_gap_pp": 0.31,
+   "drivers": [
+    {
+     "feature": "poverty_rate",
+     "signed_contribution_pp": 0.82
+    },
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": -0.73
+    },
+    {
+     "feature": "unserved_bsl_share",
+     "signed_contribution_pp": 0.34
+    }
+   ],
+   "total_households": 2179,
+   "hh_cellular_data_only_count": 500,
+   "hh_no_computing_device_count": 167,
+   "hh_no_internet_access_count": 337,
+   "no_vehicle_rate": 0.0688,
+   "poverty_rate": 0.1742,
+   "total_bsl_locations": 2505,
+   "unserved_bsl_under_25_3_count": 707,
+   "nearest_safety_net_name": "Delta Health Center Inc",
+   "nearest_safety_net_km": 14.5,
+   "nearest_closed_facility_name": "Greenwood Leflore Hospital Inpatient Service Reductions",
+   "nearest_closure_km": 64.5,
+   "closed_facility_within_25km": false
+  },
+  {
+   "geoid": "28011950701",
+   "county_fips": "28011",
+   "county_name": "Bolivar",
+   "tract_label": "Tract 9507.01",
+   "routine_checkup_pct": 85.9,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": -2.29,
+   "predicted_gap_pp": -0.97,
+   "drivers": [
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": -0.73
+    },
+    {
+     "feature": "poverty_rate",
+     "signed_contribution_pp": -0.33
+    },
+    {
+     "feature": "no_device_share",
+     "signed_contribution_pp": 0.16
+    }
+   ],
+   "total_households": 1238,
+   "hh_cellular_data_only_count": 349,
+   "hh_no_computing_device_count": 70,
+   "hh_no_internet_access_count": 171,
+   "no_vehicle_rate": 0.1252,
+   "poverty_rate": 0.3677,
+   "total_bsl_locations": 1319,
+   "unserved_bsl_under_25_3_count": 306,
+   "nearest_safety_net_name": "Delta Health Center Inc",
+   "nearest_safety_net_km": 17.0,
+   "nearest_closed_facility_name": "Greenwood Leflore Hospital Inpatient Service Reductions",
+   "nearest_closure_km": 56.1,
+   "closed_facility_within_25km": false
+  },
+  {
+   "geoid": "28011950702",
+   "county_fips": "28011",
+   "county_name": "Bolivar",
+   "tract_label": "Tract 9507.02",
+   "routine_checkup_pct": 86.1,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": -2.49,
+   "predicted_gap_pp": -1.11,
+   "drivers": [
+    {
+     "feature": "poverty_rate",
+     "signed_contribution_pp": -0.77
+    },
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": -0.73
+    },
+    {
+     "feature": "unserved_bsl_share",
+     "signed_contribution_pp": 0.58
+    }
+   ],
+   "total_households": 1220,
+   "hh_cellular_data_only_count": 150,
+   "hh_no_computing_device_count": 154,
+   "hh_no_internet_access_count": 330,
+   "no_vehicle_rate": 0.1762,
+   "poverty_rate": 0.4429,
+   "total_bsl_locations": 1354,
+   "unserved_bsl_under_25_3_count": 434,
+   "nearest_safety_net_name": "Delta Health Center Inc",
+   "nearest_safety_net_km": 19.0,
+   "nearest_closed_facility_name": "Greenwood Leflore Hospital Inpatient Service Reductions",
+   "nearest_closure_km": 56.3,
+   "closed_facility_within_25km": false
+  },
+  {
+   "geoid": "28027950100",
+   "county_fips": "28027",
+   "county_name": "Coahoma",
+   "tract_label": "Tract 9501",
+   "routine_checkup_pct": 85.1,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": -1.49,
+   "predicted_gap_pp": -0.65,
+   "drivers": [
+    {
+     "feature": "poverty_rate",
+     "signed_contribution_pp": -0.97
+    },
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": -0.73
+    },
+    {
+     "feature": "unserved_bsl_share",
+     "signed_contribution_pp": 0.56
+    }
+   ],
+   "total_households": 1265,
+   "hh_cellular_data_only_count": 661,
+   "hh_no_computing_device_count": 211,
+   "hh_no_internet_access_count": 268,
+   "no_vehicle_rate": 0.2095,
+   "poverty_rate": 0.4758,
+   "total_bsl_locations": 1474,
+   "unserved_bsl_under_25_3_count": 469,
+   "nearest_safety_net_name": "Quitman Community Hospital",
+   "nearest_safety_net_km": 24.0,
+   "nearest_closed_facility_name": "Quitman County Hospital Rural Acute Closure",
+   "nearest_closure_km": 27.9,
+   "closed_facility_within_25km": false
+  },
+  {
+   "geoid": "28027950200",
+   "county_fips": "28027",
+   "county_name": "Coahoma",
+   "tract_label": "Tract 9502",
+   "routine_checkup_pct": 81.2,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": 2.41,
+   "predicted_gap_pp": 1.26,
+   "drivers": [
+    {
+     "feature": "poverty_rate",
+     "signed_contribution_pp": 1.2
+    },
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": -0.73
+    },
+    {
+     "feature": "unserved_bsl_share",
+     "signed_contribution_pp": 0.55
+    }
+   ],
+   "total_households": 835,
+   "hh_cellular_data_only_count": 320,
+   "hh_no_computing_device_count": 110,
+   "hh_no_internet_access_count": 186,
+   "no_vehicle_rate": 0.0156,
+   "poverty_rate": 0.1101,
+   "total_bsl_locations": 959,
+   "unserved_bsl_under_25_3_count": 303,
+   "nearest_safety_net_name": "Delta Health Center Inc",
+   "nearest_safety_net_km": 32.7,
+   "nearest_closed_facility_name": "Quitman County Hospital Rural Acute Closure",
+   "nearest_closure_km": 42.0,
+   "closed_facility_within_25km": false
+  },
+  {
+   "geoid": "28027950300",
+   "county_fips": "28027",
+   "county_name": "Coahoma",
+   "tract_label": "Tract 9503",
+   "routine_checkup_pct": 83.6,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": 0.01,
+   "predicted_gap_pp": 0.11,
+   "drivers": [
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": -0.73
+    },
+    {
+     "feature": "poverty_rate",
+     "signed_contribution_pp": 0.31
+    },
+    {
+     "feature": "unserved_bsl_share",
+     "signed_contribution_pp": 0.3
+    }
+   ],
+   "total_households": 1285,
+   "hh_cellular_data_only_count": 689,
+   "hh_no_computing_device_count": 183,
+   "hh_no_internet_access_count": 262,
+   "no_vehicle_rate": 0.1089,
+   "poverty_rate": 0.26,
+   "total_bsl_locations": 1401,
+   "unserved_bsl_under_25_3_count": 388,
+   "nearest_safety_net_name": "Aaron E Henry Community Health",
+   "nearest_safety_net_km": 20.4,
+   "nearest_closed_facility_name": "Quitman County Hospital Rural Acute Closure",
+   "nearest_closure_km": 29.1,
+   "closed_facility_within_25km": false
+  },
+  {
+   "geoid": "28027950400",
+   "county_fips": "28027",
+   "county_name": "Coahoma",
+   "tract_label": "Tract 9504",
+   "routine_checkup_pct": 84.4,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": -0.79,
+   "predicted_gap_pp": -0.2,
+   "drivers": [
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": -0.73
+    },
+    {
+     "feature": "poverty_rate",
+     "signed_contribution_pp": 0.4
+    },
+    {
+     "feature": "nearest_safety_net_km",
+     "signed_contribution_pp": 0.3
+    }
+   ],
+   "total_households": 1240,
+   "hh_cellular_data_only_count": 365,
+   "hh_no_computing_device_count": 172,
+   "hh_no_internet_access_count": 168,
+   "no_vehicle_rate": 0.0403,
+   "poverty_rate": 0.2449,
+   "total_bsl_locations": 1369,
+   "unserved_bsl_under_25_3_count": 342,
+   "nearest_safety_net_name": "Quitman County Hospital, Llc",
+   "nearest_safety_net_km": 26.5,
+   "nearest_closed_facility_name": "Quitman County Hospital Rural Acute Closure",
+   "nearest_closure_km": 28.3,
+   "closed_facility_within_25km": false
+  },
+  {
+   "geoid": "28027950500",
+   "county_fips": "28027",
+   "county_name": "Coahoma",
+   "tract_label": "Tract 9505",
+   "routine_checkup_pct": 83.9,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": -0.29,
+   "predicted_gap_pp": -0.0,
+   "drivers": [
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": -0.73
+    },
+    {
+     "feature": "nearest_safety_net_km",
+     "signed_contribution_pp": 0.36
+    },
+    {
+     "feature": "unserved_bsl_share",
+     "signed_contribution_pp": 0.22
+    }
+   ],
+   "total_households": 1902,
+   "hh_cellular_data_only_count": 790,
+   "hh_no_computing_device_count": 105,
+   "hh_no_internet_access_count": 335,
+   "no_vehicle_rate": 0.1257,
+   "poverty_rate": 0.3298,
+   "total_bsl_locations": 2079,
+   "unserved_bsl_under_25_3_count": 550,
+   "nearest_safety_net_name": "Quitman County Hospital, Llc",
+   "nearest_safety_net_km": 28.8,
+   "nearest_closed_facility_name": "Quitman County Hospital Rural Acute Closure",
+   "nearest_closure_km": 30.4,
+   "closed_facility_within_25km": false
+  },
+  {
+   "geoid": "28027950600",
+   "county_fips": "28027",
+   "county_name": "Coahoma",
+   "tract_label": "Tract 9506",
+   "routine_checkup_pct": 85.0,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": -1.39,
+   "predicted_gap_pp": -0.59,
+   "drivers": [
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": -0.73
+    },
+    {
+     "feature": "nearest_safety_net_km",
+     "signed_contribution_pp": 0.3
+    },
+    {
+     "feature": "poverty_rate",
+     "signed_contribution_pp": -0.26
+    }
+   ],
+   "total_households": 408,
+   "hh_cellular_data_only_count": 122,
+   "hh_no_computing_device_count": 48,
+   "hh_no_internet_access_count": 48,
+   "no_vehicle_rate": 0.098,
+   "poverty_rate": 0.3564,
+   "total_bsl_locations": 456,
+   "unserved_bsl_under_25_3_count": 113,
+   "nearest_safety_net_name": "Quitman County Hospital, Llc",
+   "nearest_safety_net_km": 26.5,
+   "nearest_closed_facility_name": "Quitman County Hospital Rural Acute Closure",
+   "nearest_closure_km": 28.1,
+   "closed_facility_within_25km": false
+  },
+  {
+   "geoid": "28027950700",
+   "county_fips": "28027",
+   "county_name": "Coahoma",
+   "tract_label": "Tract 9507",
+   "routine_checkup_pct": 86.2,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": -2.59,
+   "predicted_gap_pp": -1.73,
+   "drivers": [
+    {
+     "feature": "poverty_rate",
+     "signed_contribution_pp": -1.57
+    },
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": -0.73
+    },
+    {
+     "feature": "unserved_bsl_share",
+     "signed_contribution_pp": 0.43
+    }
+   ],
+   "total_households": 1469,
+   "hh_cellular_data_only_count": 453,
+   "hh_no_computing_device_count": 254,
+   "hh_no_internet_access_count": 395,
+   "no_vehicle_rate": 0.226,
+   "poverty_rate": 0.5779,
+   "total_bsl_locations": 1563,
+   "unserved_bsl_under_25_3_count": 464,
+   "nearest_safety_net_name": "Quitman County Hospital, Llc",
+   "nearest_safety_net_km": 25.2,
+   "nearest_closed_facility_name": "Quitman County Hospital Rural Acute Closure",
+   "nearest_closure_km": 26.6,
+   "closed_facility_within_25km": false
+  },
+  {
+   "geoid": "28049000200",
+   "county_fips": "28049",
+   "county_name": "Hinds",
+   "tract_label": "Tract 2",
+   "routine_checkup_pct": 81.3,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": 2.31,
+   "predicted_gap_pp": 2.48,
+   "drivers": [
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": 1.9
+    },
+    {
+     "feature": "poverty_rate",
+     "signed_contribution_pp": 1.76
+    },
+    {
+     "feature": "unserved_bsl_share",
+     "signed_contribution_pp": -0.87
+    }
+   ],
+   "total_households": 1964,
+   "hh_cellular_data_only_count": 41,
+   "hh_no_computing_device_count": 48,
+   "hh_no_internet_access_count": 89,
+   "no_vehicle_rate": 0.027,
+   "poverty_rate": 0.0152,
+   "total_bsl_locations": 2262,
+   "unserved_bsl_under_25_3_count": 211,
+   "nearest_safety_net_name": "University Of Mississippi Medical Center",
+   "nearest_safety_net_km": 3.6,
+   "nearest_closed_facility_name": "Sumrall High School",
+   "nearest_closure_km": 121.6,
+   "closed_facility_within_25km": false
+  },
+  {
+   "geoid": "28049000301",
+   "county_fips": "28049",
+   "county_name": "Hinds",
+   "tract_label": "Tract 3.01",
+   "routine_checkup_pct": 82.0,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": 1.61,
+   "predicted_gap_pp": 0.65,
+   "drivers": [
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": 1.9
+    },
+    {
+     "feature": "unserved_bsl_share",
+     "signed_contribution_pp": -0.98
+    },
+    {
+     "feature": "no_device_share",
+     "signed_contribution_pp": 0.33
+    }
+   ],
+   "total_households": 974,
+   "hh_cellular_data_only_count": 120,
+   "hh_no_computing_device_count": 0,
+   "hh_no_internet_access_count": 32,
+   "no_vehicle_rate": 0.0441,
+   "poverty_rate": 0.3097,
+   "total_bsl_locations": 1099,
+   "unserved_bsl_under_25_3_count": 83,
+   "nearest_safety_net_name": "Ncc",
+   "nearest_safety_net_km": 3.0,
+   "nearest_closed_facility_name": "Sumrall High School",
+   "nearest_closure_km": 123.6,
+   "closed_facility_within_25km": false
+  },
+  {
+   "geoid": "28049000302",
+   "county_fips": "28049",
+   "county_name": "Hinds",
+   "tract_label": "Tract 3.02",
+   "routine_checkup_pct": 82.0,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": 1.61,
+   "predicted_gap_pp": 1.95,
+   "drivers": [
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": 1.9
+    },
+    {
+     "feature": "poverty_rate",
+     "signed_contribution_pp": 1.12
+    },
+    {
+     "feature": "unserved_bsl_share",
+     "signed_contribution_pp": -0.74
+    }
+   ],
+   "total_households": 2258,
+   "hh_cellular_data_only_count": 405,
+   "hh_no_computing_device_count": 89,
+   "hh_no_internet_access_count": 154,
+   "no_vehicle_rate": 0.0589,
+   "poverty_rate": 0.1237,
+   "total_bsl_locations": 2641,
+   "unserved_bsl_under_25_3_count": 301,
+   "nearest_safety_net_name": "University Of Mississippi Medical Center",
+   "nearest_safety_net_km": 3.4,
+   "nearest_closed_facility_name": "Sumrall High School",
+   "nearest_closure_km": 123.6,
+   "closed_facility_within_25km": false
+  },
+  {
+   "geoid": "28049000500",
+   "county_fips": "28049",
+   "county_name": "Hinds",
+   "tract_label": "Tract 5",
+   "routine_checkup_pct": 85.9,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": -2.29,
+   "predicted_gap_pp": 1.0,
+   "drivers": [
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": 1.9
+    },
+    {
+     "feature": "unserved_bsl_share",
+     "signed_contribution_pp": -0.98
+    },
+    {
+     "feature": "nearest_safety_net_km",
+     "signed_contribution_pp": -0.3
+    }
+   ],
+   "total_households": 2075,
+   "hh_cellular_data_only_count": 579,
+   "hh_no_computing_device_count": 99,
+   "hh_no_internet_access_count": 130,
+   "no_vehicle_rate": 0.0665,
+   "poverty_rate": 0.2688,
+   "total_bsl_locations": 2279,
+   "unserved_bsl_under_25_3_count": 172,
+   "nearest_safety_net_name": "Ncc",
+   "nearest_safety_net_km": 3.0,
+   "nearest_closed_facility_name": "Sumrall High School",
+   "nearest_closure_km": 123.9,
+   "closed_facility_within_25km": false
+  },
+  {
+   "geoid": "28049000700",
+   "county_fips": "28049",
+   "county_name": "Hinds",
+   "tract_label": "Tract 7",
+   "routine_checkup_pct": 84.0,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": -0.39,
+   "predicted_gap_pp": 0.73,
+   "drivers": [
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": 1.9
+    },
+    {
+     "feature": "unserved_bsl_share",
+     "signed_contribution_pp": -0.87
+    },
+    {
+     "feature": "no_vehicle_share",
+     "signed_contribution_pp": -0.28
+    }
+   ],
+   "total_households": 1913,
+   "hh_cellular_data_only_count": 328,
+   "hh_no_computing_device_count": 71,
+   "hh_no_internet_access_count": 149,
+   "no_vehicle_rate": 0.0288,
+   "poverty_rate": 0.2979,
+   "total_bsl_locations": 2138,
+   "unserved_bsl_under_25_3_count": 198,
+   "nearest_safety_net_name": "Central Mississippi Civic Improvement Association, Inc",
+   "nearest_safety_net_km": 6.3,
+   "nearest_closed_facility_name": "Sumrall High School",
+   "nearest_closure_km": 126.1,
+   "closed_facility_within_25km": false
+  },
+  {
+   "geoid": "28049000800",
+   "county_fips": "28049",
+   "county_name": "Hinds",
+   "tract_label": "Tract 8",
+   "routine_checkup_pct": 85.3,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": -1.69,
+   "predicted_gap_pp": -0.07,
+   "drivers": [
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": 1.9
+    },
+    {
+     "feature": "unserved_bsl_share",
+     "signed_contribution_pp": -0.84
+    },
+    {
+     "feature": "poverty_rate",
+     "signed_contribution_pp": -0.72
+    }
+   ],
+   "total_households": 1614,
+   "hh_cellular_data_only_count": 401,
+   "hh_no_computing_device_count": 166,
+   "hh_no_internet_access_count": 106,
+   "no_vehicle_rate": 0.057,
+   "poverty_rate": 0.433,
+   "total_bsl_locations": 1841,
+   "unserved_bsl_under_25_3_count": 181,
+   "nearest_safety_net_name": "Ncc",
+   "nearest_safety_net_km": 6.0,
+   "nearest_closed_facility_name": "Sumrall High School",
+   "nearest_closure_km": 123.9,
+   "closed_facility_within_25km": false
+  },
+  {
+   "geoid": "28049001300",
+   "county_fips": "28049",
+   "county_name": "Hinds",
+   "tract_label": "Tract 13",
+   "routine_checkup_pct": 79.7,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": 3.91,
+   "predicted_gap_pp": 1.41,
+   "drivers": [
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": 1.9
+    },
+    {
+     "feature": "unserved_bsl_share",
+     "signed_contribution_pp": -1.06
+    },
+    {
+     "feature": "poverty_rate",
+     "signed_contribution_pp": 0.72
+    }
+   ],
+   "total_households": 1668,
+   "hh_cellular_data_only_count": 259,
+   "hh_no_computing_device_count": 16,
+   "hh_no_internet_access_count": 96,
+   "no_vehicle_rate": 0.0618,
+   "poverty_rate": 0.1912,
+   "total_bsl_locations": 1797,
+   "unserved_bsl_under_25_3_count": 112,
+   "nearest_safety_net_name": "Ncc",
+   "nearest_safety_net_km": 0.9,
+   "nearest_closed_facility_name": "Sumrall High School",
+   "nearest_closure_km": 121.2,
+   "closed_facility_within_25km": false
+  },
+  {
+   "geoid": "28049001500",
+   "county_fips": "28049",
+   "county_name": "Hinds",
+   "tract_label": "Tract 15",
+   "routine_checkup_pct": 78.1,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": 5.51,
+   "predicted_gap_pp": 1.61,
+   "drivers": [
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": 1.9
+    },
+    {
+     "feature": "unserved_bsl_share",
+     "signed_contribution_pp": -1.16
+    },
+    {
+     "feature": "poverty_rate",
+     "signed_contribution_pp": 1.1
+    }
+   ],
+   "total_households": 1285,
+   "hh_cellular_data_only_count": 75,
+   "hh_no_computing_device_count": 10,
+   "hh_no_internet_access_count": 10,
+   "no_vehicle_rate": 0.0233,
+   "poverty_rate": 0.1269,
+   "total_bsl_locations": 1408,
+   "unserved_bsl_under_25_3_count": 66,
+   "nearest_safety_net_name": "Ncc",
+   "nearest_safety_net_km": 2.3,
+   "nearest_closed_facility_name": "Sumrall High School",
+   "nearest_closure_km": 119.2,
+   "closed_facility_within_25km": false
+  },
+  {
+   "geoid": "28049001600",
+   "county_fips": "28049",
+   "county_name": "Hinds",
+   "tract_label": "Tract 16",
+   "routine_checkup_pct": 79.6,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": 4.01,
+   "predicted_gap_pp": 1.47,
+   "drivers": [
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": 1.9
+    },
+    {
+     "feature": "unserved_bsl_share",
+     "signed_contribution_pp": -0.53
+    },
+    {
+     "feature": "poverty_rate",
+     "signed_contribution_pp": 0.44
+    }
+   ],
+   "total_households": 1810,
+   "hh_cellular_data_only_count": 350,
+   "hh_no_computing_device_count": 316,
+   "hh_no_internet_access_count": 324,
+   "no_vehicle_rate": 0.2403,
+   "poverty_rate": 0.2384,
+   "total_bsl_locations": 2032,
+   "unserved_bsl_under_25_3_count": 296,
+   "nearest_safety_net_name": "Ncc",
+   "nearest_safety_net_km": 3.2,
+   "nearest_closed_facility_name": "Sumrall High School",
+   "nearest_closure_km": 119.3,
+   "closed_facility_within_25km": false
+  },
+  {
+   "geoid": "28049002100",
+   "county_fips": "28049",
+   "county_name": "Hinds",
+   "tract_label": "Tract 21",
+   "routine_checkup_pct": 83.3,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": 0.31,
+   "predicted_gap_pp": 0.0,
+   "drivers": [
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": 1.9
+    },
+    {
+     "feature": "unserved_bsl_share",
+     "signed_contribution_pp": -0.84
+    },
+    {
+     "feature": "poverty_rate",
+     "signed_contribution_pp": -0.64
+    }
+   ],
+   "total_households": 1236,
+   "hh_cellular_data_only_count": 275,
+   "hh_no_computing_device_count": 182,
+   "hh_no_internet_access_count": 171,
+   "no_vehicle_rate": 0.1796,
+   "poverty_rate": 0.4201,
+   "total_bsl_locations": 1318,
+   "unserved_bsl_under_25_3_count": 128,
+   "nearest_safety_net_name": "Ncc",
+   "nearest_safety_net_km": 6.3,
+   "nearest_closed_facility_name": "Sumrall High School",
+   "nearest_closure_km": 121.4,
+   "closed_facility_within_25km": false
+  },
+  {
+   "geoid": "28049002400",
+   "county_fips": "28049",
+   "county_name": "Hinds",
+   "tract_label": "Tract 24",
+   "routine_checkup_pct": 85.9,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": -2.29,
+   "predicted_gap_pp": 0.21,
+   "drivers": [
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": 1.9
+    },
+    {
+     "feature": "poverty_rate",
+     "signed_contribution_pp": -0.72
+    },
+    {
+     "feature": "unserved_bsl_share",
+     "signed_contribution_pp": -0.71
+    }
+   ],
+   "total_households": 1573,
+   "hh_cellular_data_only_count": 378,
+   "hh_no_computing_device_count": 152,
+   "hh_no_internet_access_count": 204,
+   "no_vehicle_rate": 0.124,
+   "poverty_rate": 0.4338,
+   "total_bsl_locations": 1756,
+   "unserved_bsl_under_25_3_count": 207,
+   "nearest_safety_net_name": "Ncc",
+   "nearest_safety_net_km": 7.5,
+   "nearest_closed_facility_name": "Sumrall High School",
+   "nearest_closure_km": 120.5,
+   "closed_facility_within_25km": false
+  },
+  {
+   "geoid": "28049002700",
+   "county_fips": "28049",
+   "county_name": "Hinds",
+   "tract_label": "Tract 27",
+   "routine_checkup_pct": 81.3,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": 2.31,
+   "predicted_gap_pp": 0.69,
+   "drivers": [
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": 1.9
+    },
+    {
+     "feature": "unserved_bsl_share",
+     "signed_contribution_pp": -1.03
+    },
+    {
+     "feature": "no_device_share",
+     "signed_contribution_pp": 0.31
+    }
+   ],
+   "total_households": 800,
+   "hh_cellular_data_only_count": 116,
+   "hh_no_computing_device_count": 4,
+   "hh_no_internet_access_count": 9,
+   "no_vehicle_rate": 0.1025,
+   "poverty_rate": 0.3629,
+   "total_bsl_locations": 908,
+   "unserved_bsl_under_25_3_count": 62,
+   "nearest_safety_net_name": "Ncc",
+   "nearest_safety_net_km": 5.0,
+   "nearest_closed_facility_name": "Sumrall High School",
+   "nearest_closure_km": 117.0,
+   "closed_facility_within_25km": false
+  },
+  {
+   "geoid": "28049003300",
+   "county_fips": "28049",
+   "county_name": "Hinds",
+   "tract_label": "Tract 33",
+   "routine_checkup_pct": 82.4,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": 1.21,
+   "predicted_gap_pp": 0.75,
+   "drivers": [
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": 1.9
+    },
+    {
+     "feature": "unserved_bsl_share",
+     "signed_contribution_pp": -0.91
+    },
+    {
+     "feature": "no_vehicle_share",
+     "signed_contribution_pp": -0.16
+    }
+   ],
+   "total_households": 1927,
+   "hh_cellular_data_only_count": 526,
+   "hh_no_computing_device_count": 119,
+   "hh_no_internet_access_count": 132,
+   "no_vehicle_rate": 0.0711,
+   "poverty_rate": 0.3211,
+   "total_bsl_locations": 2149,
+   "unserved_bsl_under_25_3_count": 186,
+   "nearest_safety_net_name": "Ncc",
+   "nearest_safety_net_km": 9.7,
+   "nearest_closed_facility_name": "Sumrall High School",
+   "nearest_closure_km": 118.9,
+   "closed_facility_within_25km": false
+  },
+  {
+   "geoid": "28049003500",
+   "county_fips": "28049",
+   "county_name": "Hinds",
+   "tract_label": "Tract 35",
+   "routine_checkup_pct": 81.8,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": 1.81,
+   "predicted_gap_pp": 0.5,
+   "drivers": [
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": 1.9
+    },
+    {
+     "feature": "poverty_rate",
+     "signed_contribution_pp": -0.89
+    },
+    {
+     "feature": "unserved_bsl_share",
+     "signed_contribution_pp": -0.77
+    }
+   ],
+   "total_households": 1269,
+   "hh_cellular_data_only_count": 198,
+   "hh_no_computing_device_count": 36,
+   "hh_no_internet_access_count": 61,
+   "no_vehicle_rate": 0.1915,
+   "poverty_rate": 0.4625,
+   "total_bsl_locations": 1496,
+   "unserved_bsl_under_25_3_count": 162,
+   "nearest_safety_net_name": "Ncc",
+   "nearest_safety_net_km": 10.2,
+   "nearest_closed_facility_name": "Sumrall High School",
+   "nearest_closure_km": 116.3,
+   "closed_facility_within_25km": false
+  },
+  {
+   "geoid": "28049010102",
+   "county_fips": "28049",
+   "county_name": "Hinds",
+   "tract_label": "Tract 101.02",
+   "routine_checkup_pct": 83.3,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": 0.31,
+   "predicted_gap_pp": 1.83,
+   "drivers": [
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": 1.9
+    },
+    {
+     "feature": "poverty_rate",
+     "signed_contribution_pp": 1.22
+    },
+    {
+     "feature": "unserved_bsl_share",
+     "signed_contribution_pp": -1.04
+    }
+   ],
+   "total_households": 2264,
+   "hh_cellular_data_only_count": 116,
+   "hh_no_computing_device_count": 64,
+   "hh_no_internet_access_count": 21,
+   "no_vehicle_rate": 0.0442,
+   "poverty_rate": 0.1067,
+   "total_bsl_locations": 2566,
+   "unserved_bsl_under_25_3_count": 170,
+   "nearest_safety_net_name": "University Of Mississippi Medical Center",
+   "nearest_safety_net_km": 6.3,
+   "nearest_closed_facility_name": "Sumrall High School",
+   "nearest_closure_km": 124.8,
+   "closed_facility_within_25km": false
+  },
+  {
+   "geoid": "28049010201",
+   "county_fips": "28049",
+   "county_name": "Hinds",
+   "tract_label": "Tract 102.01",
+   "routine_checkup_pct": 83.6,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": 0.01,
+   "predicted_gap_pp": 0.84,
+   "drivers": [
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": 1.9
+    },
+    {
+     "feature": "unserved_bsl_share",
+     "signed_contribution_pp": -0.83
+    },
+    {
+     "feature": "nearest_safety_net_km",
+     "signed_contribution_pp": -0.24
+    }
+   ],
+   "total_households": 1264,
+   "hh_cellular_data_only_count": 247,
+   "hh_no_computing_device_count": 207,
+   "hh_no_internet_access_count": 186,
+   "no_vehicle_rate": 0.1764,
+   "poverty_rate": 0.281,
+   "total_bsl_locations": 1342,
+   "unserved_bsl_under_25_3_count": 133,
+   "nearest_safety_net_name": "Ncc",
+   "nearest_safety_net_km": 5.1,
+   "nearest_closed_facility_name": "Sumrall High School",
+   "nearest_closure_km": 125.5,
+   "closed_facility_within_25km": false
+  },
+  {
+   "geoid": "28049011001",
+   "county_fips": "28049",
+   "county_name": "Hinds",
+   "tract_label": "Tract 110.01",
+   "routine_checkup_pct": 82.7,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": 0.91,
+   "predicted_gap_pp": 1.69,
+   "drivers": [
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": 1.9
+    },
+    {
+     "feature": "unserved_bsl_share",
+     "signed_contribution_pp": -1.08
+    },
+    {
+     "feature": "no_device_share",
+     "signed_contribution_pp": 0.29
+    }
+   ],
+   "total_households": 1833,
+   "hh_cellular_data_only_count": 659,
+   "hh_no_computing_device_count": 22,
+   "hh_no_internet_access_count": 40,
+   "no_vehicle_rate": 0.1784,
+   "poverty_rate": 0.2668,
+   "total_bsl_locations": 2031,
+   "unserved_bsl_under_25_3_count": 122,
+   "nearest_safety_net_name": "Ncc",
+   "nearest_safety_net_km": 11.7,
+   "nearest_closed_facility_name": "Sumrall High School",
+   "nearest_closure_km": 120.4,
+   "closed_facility_within_25km": false
+  },
+  {
+   "geoid": "28049011002",
+   "county_fips": "28049",
+   "county_name": "Hinds",
+   "tract_label": "Tract 110.02",
+   "routine_checkup_pct": 83.4,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": 0.21,
+   "predicted_gap_pp": 1.62,
+   "drivers": [
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": 1.9
+    },
+    {
+     "feature": "poverty_rate",
+     "signed_contribution_pp": 1.13
+    },
+    {
+     "feature": "unserved_bsl_share",
+     "signed_contribution_pp": -1.13
+    }
+   ],
+   "total_households": 1297,
+   "hh_cellular_data_only_count": 167,
+   "hh_no_computing_device_count": 71,
+   "hh_no_internet_access_count": 41,
+   "no_vehicle_rate": 0.0093,
+   "poverty_rate": 0.1209,
+   "total_bsl_locations": 1406,
+   "unserved_bsl_under_25_3_count": 74,
+   "nearest_safety_net_name": "Ncc",
+   "nearest_safety_net_km": 13.0,
+   "nearest_closed_facility_name": "Sumrall High School",
+   "nearest_closure_km": 118.3,
+   "closed_facility_within_25km": false
+  },
+  {
+   "geoid": "28083950100",
+   "county_fips": "28083",
+   "county_name": "Leflore",
+   "tract_label": "Tract 9501",
+   "routine_checkup_pct": 84.0,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": -0.39,
+   "predicted_gap_pp": 1.74,
+   "drivers": [
+    {
+     "feature": "poverty_rate",
+     "signed_contribution_pp": 1.34
+    },
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": -0.73
+    },
+    {
+     "feature": "unserved_bsl_share",
+     "signed_contribution_pp": 0.49
+    }
+   ],
+   "total_households": 220,
+   "hh_cellular_data_only_count": 116,
+   "hh_no_computing_device_count": 9,
+   "hh_no_internet_access_count": 45,
+   "no_vehicle_rate": 0.0818,
+   "poverty_rate": 0.0853,
+   "total_bsl_locations": 254,
+   "unserved_bsl_under_25_3_count": 78,
+   "nearest_safety_net_name": "State Of Mississippi - University Of Mississippi Medical Center",
+   "nearest_safety_net_km": 26.3,
+   "nearest_closed_facility_name": "Greenwood Leflore Hospital Inpatient Service Reductions",
+   "nearest_closure_km": 25.5,
+   "closed_facility_within_25km": false
+  },
+  {
+   "geoid": "28083950200",
+   "county_fips": "28083",
+   "county_name": "Leflore",
+   "tract_label": "Tract 9502",
+   "routine_checkup_pct": 84.8,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": -1.19,
+   "predicted_gap_pp": -1.91,
+   "drivers": [
+    {
+     "feature": "poverty_rate",
+     "signed_contribution_pp": -1.57
+    },
+    {
+     "feature": "unserved_bsl_share",
+     "signed_contribution_pp": 0.84
+    },
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": -0.73
+    }
+   ],
+   "total_households": 1113,
+   "hh_cellular_data_only_count": 329,
+   "hh_no_computing_device_count": 162,
+   "hh_no_internet_access_count": 380,
+   "no_vehicle_rate": 0.1707,
+   "poverty_rate": 0.5771,
+   "total_bsl_locations": 1248,
+   "unserved_bsl_under_25_3_count": 451,
+   "nearest_safety_net_name": "State Of Mississippi - University Of Mississippi Medical Center",
+   "nearest_safety_net_km": 11.1,
+   "nearest_closed_facility_name": "Greenwood Leflore Hospital Inpatient Service Reductions",
+   "nearest_closure_km": 11.8,
+   "closed_facility_within_25km": true
+  },
+  {
+   "geoid": "28083950300",
+   "county_fips": "28083",
+   "county_name": "Leflore",
+   "tract_label": "Tract 9503",
+   "routine_checkup_pct": 83.1,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": 0.51,
+   "predicted_gap_pp": -0.84,
+   "drivers": [
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": -0.73
+    },
+    {
+     "feature": "poverty_rate",
+     "signed_contribution_pp": -0.59
+    },
+    {
+     "feature": "unserved_bsl_share",
+     "signed_contribution_pp": 0.5
+    }
+   ],
+   "total_households": 1522,
+   "hh_cellular_data_only_count": 512,
+   "hh_no_computing_device_count": 247,
+   "hh_no_internet_access_count": 300,
+   "no_vehicle_rate": 0.1032,
+   "poverty_rate": 0.4117,
+   "total_bsl_locations": 1765,
+   "unserved_bsl_under_25_3_count": 544,
+   "nearest_safety_net_name": "Mallory Community Health",
+   "nearest_safety_net_km": 25.4,
+   "nearest_closed_facility_name": "Greenwood Leflore Hospital Inpatient Service Reductions",
+   "nearest_closure_km": 22.8,
+   "closed_facility_within_25km": true
+  },
+  {
+   "geoid": "28083950400",
+   "county_fips": "28083",
+   "county_name": "Leflore",
+   "tract_label": "Tract 9504",
+   "routine_checkup_pct": 84.6,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": -0.99,
+   "predicted_gap_pp": 0.1,
+   "drivers": [
+    {
+     "feature": "poverty_rate",
+     "signed_contribution_pp": 0.76
+    },
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": -0.73
+    },
+    {
+     "feature": "unserved_bsl_share",
+     "signed_contribution_pp": 0.25
+    }
+   ],
+   "total_households": 1537,
+   "hh_cellular_data_only_count": 563,
+   "hh_no_computing_device_count": 186,
+   "hh_no_internet_access_count": 217,
+   "no_vehicle_rate": 0.0436,
+   "poverty_rate": 0.1846,
+   "total_bsl_locations": 1748,
+   "unserved_bsl_under_25_3_count": 470,
+   "nearest_safety_net_name": "Mallory Community Health",
+   "nearest_safety_net_km": 12.2,
+   "nearest_closed_facility_name": "Greenwood Leflore Hospital Inpatient Service Reductions",
+   "nearest_closure_km": 10.2,
+   "closed_facility_within_25km": true
+  },
+  {
+   "geoid": "28083950600",
+   "county_fips": "28083",
+   "county_name": "Leflore",
+   "tract_label": "Tract 9506",
+   "routine_checkup_pct": 83.4,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": 0.21,
+   "predicted_gap_pp": 0.25,
+   "drivers": [
+    {
+     "feature": "poverty_rate",
+     "signed_contribution_pp": 1.36
+    },
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": -0.73
+    },
+    {
+     "feature": "no_vehicle_share",
+     "signed_contribution_pp": -0.28
+    }
+   ],
+   "total_households": 2007,
+   "hh_cellular_data_only_count": 465,
+   "hh_no_computing_device_count": 174,
+   "hh_no_internet_access_count": 113,
+   "no_vehicle_rate": 0.0289,
+   "poverty_rate": 0.0825,
+   "total_bsl_locations": 2222,
+   "unserved_bsl_under_25_3_count": 470,
+   "nearest_safety_net_name": "State Of Mississippi - University Of Mississippi Medical Center",
+   "nearest_safety_net_km": 5.2,
+   "nearest_closed_facility_name": "Greenwood Leflore Hospital Inpatient Service Reductions",
+   "nearest_closure_km": 3.3,
+   "closed_facility_within_25km": true
+  },
+  {
+   "geoid": "28083950700",
+   "county_fips": "28083",
+   "county_name": "Leflore",
+   "tract_label": "Tract 9507",
+   "routine_checkup_pct": 83.8,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": -0.19,
+   "predicted_gap_pp": -0.5,
+   "drivers": [
+    {
+     "feature": "unserved_bsl_share",
+     "signed_contribution_pp": 0.8
+    },
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": -0.73
+    },
+    {
+     "feature": "nearest_safety_net_km",
+     "signed_contribution_pp": -0.28
+    }
+   ],
+   "total_households": 630,
+   "hh_cellular_data_only_count": 220,
+   "hh_no_computing_device_count": 61,
+   "hh_no_internet_access_count": 181,
+   "no_vehicle_rate": 0.1492,
+   "poverty_rate": 0.3374,
+   "total_bsl_locations": 734,
+   "unserved_bsl_under_25_3_count": 261,
+   "nearest_safety_net_name": "Mallory Community Health",
+   "nearest_safety_net_km": 3.8,
+   "nearest_closed_facility_name": "Greenwood Leflore Hospital Inpatient Service Reductions",
+   "nearest_closure_km": 1.3,
+   "closed_facility_within_25km": true
+  },
+  {
+   "geoid": "28083950800",
+   "county_fips": "28083",
+   "county_name": "Leflore",
+   "tract_label": "Tract 9508",
+   "routine_checkup_pct": 85.1,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": -1.49,
+   "predicted_gap_pp": -1.63,
+   "drivers": [
+    {
+     "feature": "poverty_rate",
+     "signed_contribution_pp": -1.08
+    },
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": -0.73
+    },
+    {
+     "feature": "unserved_bsl_share",
+     "signed_contribution_pp": 0.59
+    }
+   ],
+   "total_households": 1698,
+   "hh_cellular_data_only_count": 609,
+   "hh_no_computing_device_count": 325,
+   "hh_no_internet_access_count": 456,
+   "no_vehicle_rate": 0.2173,
+   "poverty_rate": 0.4941,
+   "total_bsl_locations": 1897,
+   "unserved_bsl_under_25_3_count": 612,
+   "nearest_safety_net_name": "Mallory Community Health",
+   "nearest_safety_net_km": 5.6,
+   "nearest_closed_facility_name": "Greenwood Leflore Hospital Inpatient Service Reductions",
+   "nearest_closure_km": 3.0,
+   "closed_facility_within_25km": true
+  },
+  {
+   "geoid": "28083950900",
+   "county_fips": "28083",
+   "county_name": "Leflore",
+   "tract_label": "Tract 9509",
+   "routine_checkup_pct": 84.4,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": -0.79,
+   "predicted_gap_pp": -0.76,
+   "drivers": [
+    {
+     "feature": "unserved_bsl_share",
+     "signed_contribution_pp": 0.98
+    },
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": -0.73
+    },
+    {
+     "feature": "no_device_share",
+     "signed_contribution_pp": -0.37
+    }
+   ],
+   "total_households": 1476,
+   "hh_cellular_data_only_count": 315,
+   "hh_no_computing_device_count": 346,
+   "hh_no_internet_access_count": 558,
+   "no_vehicle_rate": 0.1944,
+   "poverty_rate": 0.3161,
+   "total_bsl_locations": 1664,
+   "unserved_bsl_under_25_3_count": 637,
+   "nearest_safety_net_name": "Mallory Community Health",
+   "nearest_safety_net_km": 3.3,
+   "nearest_closed_facility_name": "Greenwood Leflore Hospital Inpatient Service Reductions",
+   "nearest_closure_km": 1.2,
+   "closed_facility_within_25km": true
+  },
+  {
+   "geoid": "28133950100",
+   "county_fips": "28133",
+   "county_name": "Sunflower",
+   "tract_label": "Tract 9501",
+   "routine_checkup_pct": 79.3,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": 4.31,
+   "predicted_gap_pp": -0.77,
+   "drivers": [
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": -0.73
+    },
+    {
+     "feature": "poverty_rate",
+     "signed_contribution_pp": -0.5
+    },
+    {
+     "feature": "unserved_bsl_share",
+     "signed_contribution_pp": 0.3
+    }
+   ],
+   "total_households": 1349,
+   "hh_cellular_data_only_count": 700,
+   "hh_no_computing_device_count": 155,
+   "hh_no_internet_access_count": 231,
+   "no_vehicle_rate": 0.1549,
+   "poverty_rate": 0.3973,
+   "total_bsl_locations": 1511,
+   "unserved_bsl_under_25_3_count": 417,
+   "nearest_safety_net_name": "Delta Health Center Inc",
+   "nearest_safety_net_km": 15.9,
+   "nearest_closed_facility_name": "Quitman County Hospital Rural Acute Closure",
+   "nearest_closure_km": 49.1,
+   "closed_facility_within_25km": false
+  },
+  {
+   "geoid": "28133950200",
+   "county_fips": "28133",
+   "county_name": "Sunflower",
+   "tract_label": "Tract 9502",
+   "routine_checkup_pct": 84.6,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": -0.99,
+   "predicted_gap_pp": 0.34,
+   "drivers": [
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": -0.73
+    },
+    {
+     "feature": "nearest_safety_net_km",
+     "signed_contribution_pp": 0.42
+    },
+    {
+     "feature": "cellular_only_share",
+     "signed_contribution_pp": 0.22
+    }
+   ],
+   "total_households": 1269,
+   "hh_cellular_data_only_count": 609,
+   "hh_no_computing_device_count": 123,
+   "hh_no_internet_access_count": 230,
+   "no_vehicle_rate": 0.1694,
+   "poverty_rate": 0.2919,
+   "total_bsl_locations": 1375,
+   "unserved_bsl_under_25_3_count": 361,
+   "nearest_safety_net_name": "Delta Health Center Inc",
+   "nearest_safety_net_km": 31.0,
+   "nearest_closed_facility_name": "Greenwood Leflore Hospital Inpatient Service Reductions",
+   "nearest_closure_km": 40.9,
+   "closed_facility_within_25km": false
+  },
+  {
+   "geoid": "28133950300",
+   "county_fips": "28133",
+   "county_name": "Sunflower",
+   "tract_label": "Tract 9503",
+   "routine_checkup_pct": 83.0,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": 0.61,
+   "predicted_gap_pp": -0.21,
+   "drivers": [
+    {
+     "feature": "unserved_bsl_share",
+     "signed_contribution_pp": 0.75
+    },
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": -0.73
+    },
+    {
+     "feature": "nearest_safety_net_km",
+     "signed_contribution_pp": 0.46
+    }
+   ],
+   "total_households": 809,
+   "hh_cellular_data_only_count": 221,
+   "hh_no_computing_device_count": 105,
+   "hh_no_internet_access_count": 231,
+   "no_vehicle_rate": 0.0779,
+   "poverty_rate": 0.3582,
+   "total_bsl_locations": 930,
+   "unserved_bsl_under_25_3_count": 323,
+   "nearest_safety_net_name": "Delta Health Center, Inc",
+   "nearest_safety_net_km": 32.7,
+   "nearest_closed_facility_name": "Greenwood Leflore Hospital Inpatient Service Reductions",
+   "nearest_closure_km": 36.2,
+   "closed_facility_within_25km": false
+  },
+  {
+   "geoid": "28133950401",
+   "county_fips": "28133",
+   "county_name": "Sunflower",
+   "tract_label": "Tract 9504.01",
+   "routine_checkup_pct": 84.2,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": -0.59,
+   "predicted_gap_pp": 0.37,
+   "drivers": [
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": -0.73
+    },
+    {
+     "feature": "poverty_rate",
+     "signed_contribution_pp": 0.69
+    },
+    {
+     "feature": "no_device_share",
+     "signed_contribution_pp": 0.29
+    }
+   ],
+   "total_households": 1162,
+   "hh_cellular_data_only_count": 336,
+   "hh_no_computing_device_count": 15,
+   "hh_no_internet_access_count": 55,
+   "no_vehicle_rate": 0.0861,
+   "poverty_rate": 0.1956,
+   "total_bsl_locations": 1264,
+   "unserved_bsl_under_25_3_count": 250,
+   "nearest_safety_net_name": "Delta Health Center, Inc",
+   "nearest_safety_net_km": 21.9,
+   "nearest_closed_facility_name": "Greenwood Leflore Hospital Inpatient Service Reductions",
+   "nearest_closure_km": 44.6,
+   "closed_facility_within_25km": false
+  },
+  {
+   "geoid": "28133950402",
+   "county_fips": "28133",
+   "county_name": "Sunflower",
+   "tract_label": "Tract 9504.02",
+   "routine_checkup_pct": 85.1,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": -1.49,
+   "predicted_gap_pp": -0.4,
+   "drivers": [
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": -0.73
+    },
+    {
+     "feature": "unserved_bsl_share",
+     "signed_contribution_pp": 0.22
+    },
+    {
+     "feature": "nearest_safety_net_km",
+     "signed_contribution_pp": 0.14
+    }
+   ],
+   "total_households": 1836,
+   "hh_cellular_data_only_count": 694,
+   "hh_no_computing_device_count": 175,
+   "hh_no_internet_access_count": 316,
+   "no_vehicle_rate": 0.1013,
+   "poverty_rate": 0.3171,
+   "total_bsl_locations": 2012,
+   "unserved_bsl_under_25_3_count": 531,
+   "nearest_safety_net_name": "Delta Health Center, Inc",
+   "nearest_safety_net_km": 20.1,
+   "nearest_closed_facility_name": "Greenwood Leflore Hospital Inpatient Service Reductions",
+   "nearest_closure_km": 46.1,
+   "closed_facility_within_25km": false
+  },
+  {
+   "geoid": "28133950500",
+   "county_fips": "28133",
+   "county_name": "Sunflower",
+   "tract_label": "Tract 9505",
+   "routine_checkup_pct": 82.7,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": 0.91,
+   "predicted_gap_pp": -0.07,
+   "drivers": [
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": -0.73
+    },
+    {
+     "feature": "nearest_safety_net_km",
+     "signed_contribution_pp": 0.42
+    },
+    {
+     "feature": "unserved_bsl_share",
+     "signed_contribution_pp": 0.32
+    }
+   ],
+   "total_households": 669,
+   "hh_cellular_data_only_count": 308,
+   "hh_no_computing_device_count": 62,
+   "hh_no_internet_access_count": 128,
+   "no_vehicle_rate": 0.1061,
+   "poverty_rate": 0.3454,
+   "total_bsl_locations": 741,
+   "unserved_bsl_under_25_3_count": 207,
+   "nearest_safety_net_name": "Delta Health Center, Inc",
+   "nearest_safety_net_km": 31.2,
+   "nearest_closed_facility_name": "Greenwood Leflore Hospital Inpatient Service Reductions",
+   "nearest_closure_km": 36.5,
+   "closed_facility_within_25km": false
+  },
+  {
+   "geoid": "28133950600",
+   "county_fips": "28133",
+   "county_name": "Sunflower",
+   "tract_label": "Tract 9506",
+   "routine_checkup_pct": 84.4,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": -0.79,
+   "predicted_gap_pp": 0.49,
+   "drivers": [
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": -0.73
+    },
+    {
+     "feature": "poverty_rate",
+     "signed_contribution_pp": 0.58
+    },
+    {
+     "feature": "unserved_bsl_share",
+     "signed_contribution_pp": 0.36
+    }
+   ],
+   "total_households": 940,
+   "hh_cellular_data_only_count": 391,
+   "hh_no_computing_device_count": 47,
+   "hh_no_internet_access_count": 200,
+   "no_vehicle_rate": 0.0894,
+   "poverty_rate": 0.2143,
+   "total_bsl_locations": 1034,
+   "unserved_bsl_under_25_3_count": 296,
+   "nearest_safety_net_name": "Delta Health Center, Inc",
+   "nearest_safety_net_km": 17.3,
+   "nearest_closed_facility_name": "Greenwood Leflore Hospital Inpatient Service Reductions",
+   "nearest_closure_km": 50.6,
+   "closed_facility_within_25km": false
+  },
+  {
+   "geoid": "28151000200",
+   "county_fips": "28151",
+   "county_name": "Washington",
+   "tract_label": "Tract 2",
+   "routine_checkup_pct": 84.1,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": -0.49,
+   "predicted_gap_pp": -0.08,
+   "drivers": [
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": -0.73
+    },
+    {
+     "feature": "unserved_bsl_share",
+     "signed_contribution_pp": 0.37
+    },
+    {
+     "feature": "no_device_share",
+     "signed_contribution_pp": -0.22
+    }
+   ],
+   "total_households": 593,
+   "hh_cellular_data_only_count": 283,
+   "hh_no_computing_device_count": 108,
+   "hh_no_internet_access_count": 123,
+   "no_vehicle_rate": 0.1197,
+   "poverty_rate": 0.2939,
+   "total_bsl_locations": 657,
+   "unserved_bsl_under_25_3_count": 189,
+   "nearest_safety_net_name": "Delta Health Center, Inc",
+   "nearest_safety_net_km": 22.0,
+   "nearest_closed_facility_name": "Greenwood Leflore Hospital Inpatient Service Reductions",
+   "nearest_closure_km": 84.6,
+   "closed_facility_within_25km": false
+  },
+  {
+   "geoid": "28151000300",
+   "county_fips": "28151",
+   "county_name": "Washington",
+   "tract_label": "Tract 3",
+   "routine_checkup_pct": 84.5,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": -0.89,
+   "predicted_gap_pp": -0.78,
+   "drivers": [
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": -0.73
+    },
+    {
+     "feature": "poverty_rate",
+     "signed_contribution_pp": -0.45
+    },
+    {
+     "feature": "cellular_only_share",
+     "signed_contribution_pp": 0.24
+    }
+   ],
+   "total_households": 965,
+   "hh_cellular_data_only_count": 481,
+   "hh_no_computing_device_count": 96,
+   "hh_no_internet_access_count": 147,
+   "no_vehicle_rate": 0.1337,
+   "poverty_rate": 0.389,
+   "total_bsl_locations": 1057,
+   "unserved_bsl_under_25_3_count": 268,
+   "nearest_safety_net_name": "Delta Health Center, Inc",
+   "nearest_safety_net_km": 16.3,
+   "nearest_closed_facility_name": "Greenwood Leflore Hospital Inpatient Service Reductions",
+   "nearest_closure_km": 80.6,
+   "closed_facility_within_25km": false
+  },
+  {
+   "geoid": "28151000400",
+   "county_fips": "28151",
+   "county_name": "Washington",
+   "tract_label": "Tract 4",
+   "routine_checkup_pct": 84.0,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": -0.39,
+   "predicted_gap_pp": -1.42,
+   "drivers": [
+    {
+     "feature": "poverty_rate",
+     "signed_contribution_pp": -1.51
+    },
+    {
+     "feature": "no_vehicle_share",
+     "signed_contribution_pp": 0.74
+    },
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": -0.73
+    }
+   ],
+   "total_households": 906,
+   "hh_cellular_data_only_count": 363,
+   "hh_no_computing_device_count": 206,
+   "hh_no_internet_access_count": 266,
+   "no_vehicle_rate": 0.3852,
+   "poverty_rate": 0.5674,
+   "total_bsl_locations": 1008,
+   "unserved_bsl_under_25_3_count": 336,
+   "nearest_safety_net_name": "Delta Health Center, Inc",
+   "nearest_safety_net_km": 18.0,
+   "nearest_closed_facility_name": "Greenwood Leflore Hospital Inpatient Service Reductions",
+   "nearest_closure_km": 82.7,
+   "closed_facility_within_25km": false
+  },
+  {
+   "geoid": "28151000600",
+   "county_fips": "28151",
+   "county_name": "Washington",
+   "tract_label": "Tract 6",
+   "routine_checkup_pct": 82.6,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": 1.01,
+   "predicted_gap_pp": -0.39,
+   "drivers": [
+    {
+     "feature": "unserved_bsl_share",
+     "signed_contribution_pp": 1.06
+    },
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": -0.73
+    },
+    {
+     "feature": "no_vehicle_share",
+     "signed_contribution_pp": 0.63
+    }
+   ],
+   "total_households": 1013,
+   "hh_cellular_data_only_count": 405,
+   "hh_no_computing_device_count": 285,
+   "hh_no_internet_access_count": 456,
+   "no_vehicle_rate": 0.3475,
+   "poverty_rate": 0.3934,
+   "total_bsl_locations": 1095,
+   "unserved_bsl_under_25_3_count": 433,
+   "nearest_safety_net_name": "Delta Health Center, Inc",
+   "nearest_safety_net_km": 18.9,
+   "nearest_closed_facility_name": "Greenwood Leflore Hospital Inpatient Service Reductions",
+   "nearest_closure_km": 84.3,
+   "closed_facility_within_25km": false
+  },
+  {
+   "geoid": "28151000701",
+   "county_fips": "28151",
+   "county_name": "Washington",
+   "tract_label": "Tract 7.01",
+   "routine_checkup_pct": 84.0,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": -0.39,
+   "predicted_gap_pp": 0.23,
+   "drivers": [
+    {
+     "feature": "poverty_rate",
+     "signed_contribution_pp": 0.8
+    },
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": -0.73
+    },
+    {
+     "feature": "no_device_share",
+     "signed_contribution_pp": -0.32
+    }
+   ],
+   "total_households": 1282,
+   "hh_cellular_data_only_count": 459,
+   "hh_no_computing_device_count": 276,
+   "hh_no_internet_access_count": 213,
+   "no_vehicle_rate": 0.1209,
+   "poverty_rate": 0.1773,
+   "total_bsl_locations": 1449,
+   "unserved_bsl_under_25_3_count": 403,
+   "nearest_safety_net_name": "Delta Health Center, Inc",
+   "nearest_safety_net_km": 15.5,
+   "nearest_closed_facility_name": "Greenwood Leflore Hospital Inpatient Service Reductions",
+   "nearest_closure_km": 81.4,
+   "closed_facility_within_25km": false
+  },
+  {
+   "geoid": "28151000702",
+   "county_fips": "28151",
+   "county_name": "Washington",
+   "tract_label": "Tract 7.02",
+   "routine_checkup_pct": 82.1,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": 1.51,
+   "predicted_gap_pp": 0.63,
+   "drivers": [
+    {
+     "feature": "poverty_rate",
+     "signed_contribution_pp": 0.85
+    },
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": -0.73
+    },
+    {
+     "feature": "unserved_bsl_share",
+     "signed_contribution_pp": 0.26
+    }
+   ],
+   "total_households": 1415,
+   "hh_cellular_data_only_count": 509,
+   "hh_no_computing_device_count": 129,
+   "hh_no_internet_access_count": 204,
+   "no_vehicle_rate": 0.0678,
+   "poverty_rate": 0.1688,
+   "total_bsl_locations": 1608,
+   "unserved_bsl_under_25_3_count": 435,
+   "nearest_safety_net_name": "Delta Health Center, Inc",
+   "nearest_safety_net_km": 21.5,
+   "nearest_closed_facility_name": "Greenwood Leflore Hospital Inpatient Service Reductions",
+   "nearest_closure_km": 87.5,
+   "closed_facility_within_25km": false
+  },
+  {
+   "geoid": "28151000800",
+   "county_fips": "28151",
+   "county_name": "Washington",
+   "tract_label": "Tract 8",
+   "routine_checkup_pct": 84.0,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": -0.39,
+   "predicted_gap_pp": -0.04,
+   "drivers": [
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": -0.73
+    },
+    {
+     "feature": "poverty_rate",
+     "signed_contribution_pp": 0.39
+    },
+    {
+     "feature": "no_vehicle_share",
+     "signed_contribution_pp": -0.18
+    }
+   ],
+   "total_households": 1486,
+   "hh_cellular_data_only_count": 412,
+   "hh_no_computing_device_count": 82,
+   "hh_no_internet_access_count": 117,
+   "no_vehicle_rate": 0.0646,
+   "poverty_rate": 0.247,
+   "total_bsl_locations": 1676,
+   "unserved_bsl_under_25_3_count": 391,
+   "nearest_safety_net_name": "Delta Health Center, Inc",
+   "nearest_safety_net_km": 18.1,
+   "nearest_closed_facility_name": "Greenwood Leflore Hospital Inpatient Service Reductions",
+   "nearest_closure_km": 84.2,
+   "closed_facility_within_25km": false
+  },
+  {
+   "geoid": "28151000900",
+   "county_fips": "28151",
+   "county_name": "Washington",
+   "tract_label": "Tract 9",
+   "routine_checkup_pct": 83.5,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": 0.11,
+   "predicted_gap_pp": -1.1,
+   "drivers": [
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": -0.73
+    },
+    {
+     "feature": "poverty_rate",
+     "signed_contribution_pp": -0.59
+    },
+    {
+     "feature": "no_vehicle_share",
+     "signed_contribution_pp": -0.27
+    }
+   ],
+   "total_households": 966,
+   "hh_cellular_data_only_count": 443,
+   "hh_no_computing_device_count": 62,
+   "hh_no_internet_access_count": 29,
+   "no_vehicle_rate": 0.0342,
+   "poverty_rate": 0.4111,
+   "total_bsl_locations": 1120,
+   "unserved_bsl_under_25_3_count": 252,
+   "nearest_safety_net_name": "Delta Health Center, Inc",
+   "nearest_safety_net_km": 17.4,
+   "nearest_closed_facility_name": "Greenwood Leflore Hospital Inpatient Service Reductions",
+   "nearest_closure_km": 83.1,
+   "closed_facility_within_25km": false
+  },
+  {
+   "geoid": "28151001000",
+   "county_fips": "28151",
+   "county_name": "Washington",
+   "tract_label": "Tract 10",
+   "routine_checkup_pct": 84.7,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": -1.09,
+   "predicted_gap_pp": 0.01,
+   "drivers": [
+    {
+     "feature": "no_vehicle_share",
+     "signed_contribution_pp": 0.97
+    },
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": -0.73
+    },
+    {
+     "feature": "poverty_rate",
+     "signed_contribution_pp": -0.69
+    }
+   ],
+   "total_households": 369,
+   "hh_cellular_data_only_count": 182,
+   "hh_no_computing_device_count": 75,
+   "hh_no_internet_access_count": 76,
+   "no_vehicle_rate": 0.4634,
+   "poverty_rate": 0.4283,
+   "total_bsl_locations": 432,
+   "unserved_bsl_under_25_3_count": 138,
+   "nearest_safety_net_name": "Delta Health Center, Inc",
+   "nearest_safety_net_km": 17.7,
+   "nearest_closed_facility_name": "Greenwood Leflore Hospital Inpatient Service Reductions",
+   "nearest_closure_km": 83.1,
+   "closed_facility_within_25km": false
+  },
+  {
+   "geoid": "28151001100",
+   "county_fips": "28151",
+   "county_name": "Washington",
+   "tract_label": "Tract 11",
+   "routine_checkup_pct": 84.6,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": -0.99,
+   "predicted_gap_pp": -0.73,
+   "drivers": [
+    {
+     "feature": "poverty_rate",
+     "signed_contribution_pp": -0.73
+    },
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": -0.73
+    },
+    {
+     "feature": "no_vehicle_share",
+     "signed_contribution_pp": 0.44
+    }
+   ],
+   "total_households": 467,
+   "hh_cellular_data_only_count": 244,
+   "hh_no_computing_device_count": 67,
+   "hh_no_internet_access_count": 66,
+   "no_vehicle_rate": 0.2784,
+   "poverty_rate": 0.4351,
+   "total_bsl_locations": 515,
+   "unserved_bsl_under_25_3_count": 130,
+   "nearest_safety_net_name": "Delta Health Center, Inc",
+   "nearest_safety_net_km": 16.8,
+   "nearest_closed_facility_name": "Greenwood Leflore Hospital Inpatient Service Reductions",
+   "nearest_closure_km": 82.1,
+   "closed_facility_within_25km": false
+  },
+  {
+   "geoid": "28151001200",
+   "county_fips": "28151",
+   "county_name": "Washington",
+   "tract_label": "Tract 12",
+   "routine_checkup_pct": 85.9,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": -2.29,
+   "predicted_gap_pp": -1.47,
+   "drivers": [
+    {
+     "feature": "poverty_rate",
+     "signed_contribution_pp": -1.0
+    },
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": -0.73
+    },
+    {
+     "feature": "unserved_bsl_share",
+     "signed_contribution_pp": 0.58
+    }
+   ],
+   "total_households": 689,
+   "hh_cellular_data_only_count": 233,
+   "hh_no_computing_device_count": 126,
+   "hh_no_internet_access_count": 217,
+   "no_vehicle_rate": 0.1945,
+   "poverty_rate": 0.4819,
+   "total_bsl_locations": 734,
+   "unserved_bsl_under_25_3_count": 235,
+   "nearest_safety_net_name": "Delta Health Center, Inc",
+   "nearest_safety_net_km": 15.8,
+   "nearest_closed_facility_name": "Greenwood Leflore Hospital Inpatient Service Reductions",
+   "nearest_closure_km": 81.0,
+   "closed_facility_within_25km": false
+  },
+  {
+   "geoid": "28151001300",
+   "county_fips": "28151",
+   "county_name": "Washington",
+   "tract_label": "Tract 13",
+   "routine_checkup_pct": 84.1,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": -0.49,
+   "predicted_gap_pp": -1.24,
+   "drivers": [
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": -0.73
+    },
+    {
+     "feature": "no_device_share",
+     "signed_contribution_pp": -0.41
+    },
+    {
+     "feature": "unserved_bsl_share",
+     "signed_contribution_pp": 0.34
+    }
+   ],
+   "total_households": 776,
+   "hh_cellular_data_only_count": 275,
+   "hh_no_computing_device_count": 192,
+   "hh_no_internet_access_count": 188,
+   "no_vehicle_rate": 0.0812,
+   "poverty_rate": 0.3367,
+   "total_bsl_locations": 825,
+   "unserved_bsl_under_25_3_count": 233,
+   "nearest_safety_net_name": "Delta Health Center, Inc",
+   "nearest_safety_net_km": 12.4,
+   "nearest_closed_facility_name": "Greenwood Leflore Hospital Inpatient Service Reductions",
+   "nearest_closure_km": 77.7,
+   "closed_facility_within_25km": false
+  },
+  {
+   "geoid": "28151001400",
+   "county_fips": "28151",
+   "county_name": "Washington",
+   "tract_label": "Tract 14",
+   "routine_checkup_pct": 83.4,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": 0.21,
+   "predicted_gap_pp": -0.15,
+   "drivers": [
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": -0.73
+    },
+    {
+     "feature": "cellular_only_share",
+     "signed_contribution_pp": 0.25
+    },
+    {
+     "feature": "no_vehicle_share",
+     "signed_contribution_pp": 0.14
+    }
+   ],
+   "total_households": 1307,
+   "hh_cellular_data_only_count": 657,
+   "hh_no_computing_device_count": 84,
+   "hh_no_internet_access_count": 98,
+   "no_vehicle_rate": 0.176,
+   "poverty_rate": 0.297,
+   "total_bsl_locations": 1417,
+   "unserved_bsl_under_25_3_count": 297,
+   "nearest_safety_net_name": "Delta Health Center, Inc",
+   "nearest_safety_net_km": 12.7,
+   "nearest_closed_facility_name": "Greenwood Leflore Hospital Inpatient Service Reductions",
+   "nearest_closure_km": 78.5,
+   "closed_facility_within_25km": false
+  },
+  {
+   "geoid": "28151001500",
+   "county_fips": "28151",
+   "county_name": "Washington",
+   "tract_label": "Tract 15",
+   "routine_checkup_pct": 80.0,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": 3.61,
+   "predicted_gap_pp": 0.43,
+   "drivers": [
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": -0.73
+    },
+    {
+     "feature": "poverty_rate",
+     "signed_contribution_pp": 0.52
+    },
+    {
+     "feature": "nearest_safety_net_km",
+     "signed_contribution_pp": 0.31
+    }
+   ],
+   "total_households": 1643,
+   "hh_cellular_data_only_count": 644,
+   "hh_no_computing_device_count": 96,
+   "hh_no_internet_access_count": 286,
+   "no_vehicle_rate": 0.073,
+   "poverty_rate": 0.2244,
+   "total_bsl_locations": 1786,
+   "unserved_bsl_under_25_3_count": 465,
+   "nearest_safety_net_name": "Delta Health Center, Inc",
+   "nearest_safety_net_km": 26.6,
+   "nearest_closed_facility_name": "Greenwood Leflore Hospital Inpatient Service Reductions",
+   "nearest_closure_km": 87.3,
+   "closed_facility_within_25km": false
+  },
+  {
+   "geoid": "28151001600",
+   "county_fips": "28151",
+   "county_name": "Washington",
+   "tract_label": "Tract 16",
+   "routine_checkup_pct": 83.9,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": -0.29,
+   "predicted_gap_pp": -0.14,
+   "drivers": [
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": -0.73
+    },
+    {
+     "feature": "poverty_rate",
+     "signed_contribution_pp": 0.28
+    },
+    {
+     "feature": "nearest_safety_net_km",
+     "signed_contribution_pp": -0.23
+    }
+   ],
+   "total_households": 745,
+   "hh_cellular_data_only_count": 275,
+   "hh_no_computing_device_count": 63,
+   "hh_no_internet_access_count": 133,
+   "no_vehicle_rate": 0.1611,
+   "poverty_rate": 0.2651,
+   "total_bsl_locations": 808,
+   "unserved_bsl_under_25_3_count": 211,
+   "nearest_safety_net_name": "Delta Health Center, Inc",
+   "nearest_safety_net_km": 5.6,
+   "nearest_closed_facility_name": "Greenwood Leflore Hospital Inpatient Service Reductions",
+   "nearest_closure_km": 70.2,
+   "closed_facility_within_25km": false
+  },
+  {
+   "geoid": "28151001700",
+   "county_fips": "28151",
+   "county_name": "Washington",
+   "tract_label": "Tract 17",
+   "routine_checkup_pct": 83.0,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": 0.61,
+   "predicted_gap_pp": -0.06,
+   "drivers": [
+    {
+     "feature": "poverty_rate",
+     "signed_contribution_pp": 0.89
+    },
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": -0.73
+    },
+    {
+     "feature": "nearest_safety_net_km",
+     "signed_contribution_pp": -0.29
+    }
+   ],
+   "total_households": 1011,
+   "hh_cellular_data_only_count": 472,
+   "hh_no_computing_device_count": 180,
+   "hh_no_internet_access_count": 104,
+   "no_vehicle_rate": 0.1048,
+   "poverty_rate": 0.1625,
+   "total_bsl_locations": 1124,
+   "unserved_bsl_under_25_3_count": 267,
+   "nearest_safety_net_name": "Delta Health Center, Inc",
+   "nearest_safety_net_km": 3.2,
+   "nearest_closed_facility_name": "Greenwood Leflore Hospital Inpatient Service Reductions",
+   "nearest_closure_km": 67.1,
+   "closed_facility_within_25km": false
+  },
+  {
+   "geoid": "28151002000",
+   "county_fips": "28151",
+   "county_name": "Washington",
+   "tract_label": "Tract 20",
+   "routine_checkup_pct": 84.2,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": -0.59,
+   "predicted_gap_pp": -1.25,
+   "drivers": [
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": -0.73
+    },
+    {
+     "feature": "poverty_rate",
+     "signed_contribution_pp": -0.34
+    },
+    {
+     "feature": "nearest_safety_net_km",
+     "signed_contribution_pp": 0.23
+    }
+   ],
+   "total_households": 383,
+   "hh_cellular_data_only_count": 65,
+   "hh_no_computing_device_count": 47,
+   "hh_no_internet_access_count": 59,
+   "no_vehicle_rate": 0.0574,
+   "poverty_rate": 0.3695,
+   "total_bsl_locations": 406,
+   "unserved_bsl_under_25_3_count": 96,
+   "nearest_safety_net_name": "Delta Health Center, Inc",
+   "nearest_safety_net_km": 23.8,
+   "nearest_closed_facility_name": "Greenwood Leflore Hospital Inpatient Service Reductions",
+   "nearest_closure_km": 74.5,
+   "closed_facility_within_25km": false
+  },
+  {
+   "geoid": "28151002100",
+   "county_fips": "28151",
+   "county_name": "Washington",
+   "tract_label": "Tract 21",
+   "routine_checkup_pct": 84.4,
+   "state_mean_checkup_pct": 83.61,
+   "observed_gap_pp": -0.79,
+   "predicted_gap_pp": -0.3,
+   "drivers": [
+    {
+     "feature": "rural_urban_context",
+     "signed_contribution_pp": -0.73
+    },
+    {
+     "feature": "cellular_only_share",
+     "signed_contribution_pp": 0.36
+    },
+    {
+     "feature": "no_vehicle_share",
+     "signed_contribution_pp": -0.31
+    }
+   ],
+   "total_households": 507,
+   "hh_cellular_data_only_count": 298,
+   "hh_no_computing_device_count": 93,
+   "hh_no_internet_access_count": 69,
+   "no_vehicle_rate": 0.0197,
+   "poverty_rate": 0.2661,
+   "total_bsl_locations": 565,
+   "unserved_bsl_under_25_3_count": 144,
+   "nearest_safety_net_name": "Delta Health Center, Inc",
+   "nearest_safety_net_km": 21.1,
+   "nearest_closed_facility_name": "Greenwood Leflore Hospital Inpatient Service Reductions",
+   "nearest_closure_km": 74.3,
+   "closed_facility_within_25km": false
+  }
+ ],
+ "sources": [
+  "data/cdc_tract_health_utilization.parquet",
+  "data/acs_income_and_device_ownership.parquet",
+  "data/fcc_broadband_coverage_by_tract.parquet",
+  "data/active_health_facilities_registry.parquet",
+  "data/historical_facility_closures_10yr.parquet",
+  "fixture/ols-stand-in-predictions"
+ ],
+ "prediction_source": "fixture_ols_stand_in",
+ "model_id": "fixture-ols-ms65-v1",
+ "geo_scope": {
+  "geoid": "",
+  "county_fips": ""
+ },
+ "snapshot_id": "9d0587b58850f07404e64379d2452dcfd75969187334f7b53690c5dc4c93b21a"
+}

@@ -258,22 +258,22 @@ Builds the workspace in the [SPEC](SPEC.md#spec-planning-workspace-phase-4) on t
 | File | Purpose |
 |---|---|
 | `lib/contract/types.ts` | Contract payloads and SSE events, ported from the prototype's `types.ts` without its extensions |
-| `lib/contract/errors.ts` | One helper for the error body and status codes, replacing the inline `401` |
-| `lib/backend/types.ts` | `PlanningBackend`: `discover`, `allocate`, `draftMemo`, `approve`, `readArtifact`, `streamTurn`, `mapData`. `CAREATLAS_BACKEND=fixture` or `live` selects it. Development and tests default to `fixture`. Production refuses to start with `fixture`. |
-| `lib/backend/fixture.ts` | Serves recorded artifacts and replays a recorded ADK event stream. Test-only switches simulate an upstream timeout and a mid-stream failure. |
+| `lib/api-error.ts` | The contract error body, typed errors (`404`, `409`, `422`, `503`) and `withApiErrors` for route handlers |
+| `lib/backend/types.ts` | `PlanningBackend`: `discover`, `allocate`, `draftMemo`, `approve`, `readArtifact`, `streamTurn`, `mapData`. `CAREATLAS_BACKEND=fixture` or `live` selects it. Development defaults to `fixture`. A production server has no default, so a deployment must choose. |
+| `lib/backend/fixture/` | Saves artifacts locally in the agent's layout and scope. A scripted Atlas turn emits ADK-shaped events through the real event translation. The `careatlas-fixture-fault` cookie, read only by this backend, simulates an allocation `503` or a failed turn for e2e. |
 | `lib/backend/allocate.ts` | Fixture-only TypeScript port of `planning.allocate()`, so the budget control works at any amount during development. Never used in live mode. |
-| `fixtures/atlas/` | Recorded once with `scripts/run-scenario.sh budget-revision` and `proposal`: the 65-tract Discovery artifact, the $2M and $1.4M allocations, a proposal with its PDF and CSV, and the ADK events of the $1.4M chat turn. Plus one `/api/gis/map-data` response. |
+| `fixtures/atlas/` | Built by `scripts/build_atlas_fixtures.py` with the agent's own `planning.allocate()` and `reporting.render_proposal()`: a 65-tract Discovery artifact from the prototype's tract facts (`data/*.parquet`, with stand-in OLS predictions), audit-only demographics, the $2M, $1.4M and $0 allocations and the $1.4M memo CSV for parity, and the prototype's projected map shapes. Recording from the live Atlas needs the lab project, so it moves to 4f. |
 | `lib/event-translation.ts` | Pure function from ADK events to the contract's `specialist_started`, `answer_delta`, `run_saved`, `completed` and `failed` |
-| `lib/planning.ts` | Scenario and run service: ownership, idempotency keys scoped to user and operation, the stale `base_run_id` check, and reports built from the allocation artifact |
+| `lib/planning/` | Scenarios, runs, memos and chat turns: ownership, idempotency keys scoped to user and operation, the stale `base_run_id` check, and reports and evidence built from the saved artifacts |
 | `prisma/schema.prisma` | `Scenario` (owner, agent session ID, Discovery URI, budget, current run), `Run` (scenario, artifact URI, base run, budget, source `control` or `chat`), `IdempotencyRecord` (user, operation, key, request hash, response), `Message` and `MessageEvent` (stream resume), `Approval` (proposal URI, run, memo version, approval URI) |
-| `app/api/v1/…` | The contract routes plus `GET /scenarios`. Each checks the session and ownership, and calls only `lib/planning.ts`. |
+| `app/api/v1/…` | The contract routes plus `GET /scenarios` and `GET /map`. Each checks the session and ownership, and calls only `lib/planning/`. |
 
 **Stream resume.** The message route saves every translated event to `MessageEvent` before sending it. A repeated POST with the same key and `Last-Event-ID` replays the saved events after that ID. If the turn is still running, it waits for further events until the terminal one. The turn itself never restarts. This works across Cloud Run instances, because no event lives only in memory.
 
 **Tests**
 
-- The parity test runs the TypeScript `allocate` against the recorded Python results at $2M and $1.4M, plus $0. Rows, statuses, reason codes and totals must be identical.
-- Event translation runs against the recorded ADK events: one `run_saved` that names the saved run, then exactly one terminal event.
+- The parity tests run the TypeScript `allocate` against the Python results at $2M, $1.4M and $0 (rows, order, statuses, reason codes and totals identical), and the memo CSV against the Python CSV byte for byte.
+- Event translation runs against ADK events in both key styles: specialist calls, saved allocations from the state delta, partial and final text, and errors.
 - Routes: a repeated key returns the original run, and a reused key with different input returns `409`. A stale `base_run_id` returns `409`. Another user's scenario or run returns `404`. A negative or malformed budget returns `422`, and $0 is accepted.
 - Resume: a reconnect after event 2 gets events 3 and up, and the scenario still has one new run.
 

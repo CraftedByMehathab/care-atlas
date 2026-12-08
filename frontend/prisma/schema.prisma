@@ -1,4 +1,6 @@
-// Auth.js tables for the Prisma adapter. Scenario runs and approvals live in the backend.
+// Auth.js tables for the Prisma adapter, plus the planning workspace's index.
+// Run contents (rows, totals, audit, memo files) stay in Atlas's immutable
+// artifacts; these tables only map opaque IDs to artifact URIs and owners.
 generator client {
   provider = "prisma-client"
   output   = "../generated/prisma"
@@ -16,6 +18,7 @@ model User {
   image         String?
   accounts      Account[]
   sessions      Session[]
+  scenarios     Scenario[]
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
 }
@@ -56,4 +59,116 @@ model VerificationToken {
   expires    DateTime
 
   @@id([identifier, token])
+}
+
+/// One planning workspace. Owns one Atlas session, whose artifact scope holds every run.
+model Scenario {
+  id               String     @id @default(cuid())
+  userId           String
+  /// Agent Runtime session ID. Atlas scopes artifacts by user ID and this ID.
+  agentSessionId   String     @unique
+  /// The Discovery artifact every run of this scenario allocates against.
+  discoveryUri     String
+  budgetCents      BigInt
+  /// The newest accepted run. An edit must name it as its base, or it gets 409.
+  currentRunId     String?
+  createdAt        DateTime   @default(now())
+  updatedAt        DateTime   @updatedAt
+
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  runs     Run[]
+  messages Message[]
+
+  @@index([userId, createdAt])
+}
+
+/// One saved allocation. Immutable once created.
+model Run {
+  id          String     @id @default(cuid())
+  scenarioId  String
+  sequence    Int
+  artifactUri String
+  baseRunId   String?
+  budgetCents BigInt
+  /// `control` for the budget control, `chat` for an Atlas turn
+  source      String
+  createdAt   DateTime   @default(now())
+
+  scenario  Scenario   @relation(fields: [scenarioId], references: [id], onDelete: Cascade)
+  proposals Proposal[]
+
+  @@unique([scenarioId, sequence])
+}
+
+/// The first result of a POST, replayed for a retry with the same key.
+model IdempotencyRecord {
+  userId      String
+  operation   String
+  key         String
+  /// SHA-256 of the request body. The same key with other input gets 409.
+  requestHash String
+  status      Int
+  body        Json
+  createdAt   DateTime @default(now())
+
+  @@id([userId, operation, key])
+}
+
+/// One chat turn. Its events are saved so a dropped stream resumes without a new turn.
+model Message {
+  id             String         @id @default(cuid())
+  scenarioId     String
+  userId         String
+  idempotencyKey String
+  requestHash    String
+  baseRunId      String?
+  /// `running`, `completed` or `failed`
+  status         String         @default("running")
+  createdAt      DateTime       @default(now())
+
+  scenario Scenario       @relation(fields: [scenarioId], references: [id], onDelete: Cascade)
+  events   MessageEvent[]
+
+  @@unique([userId, idempotencyKey])
+}
+
+model MessageEvent {
+  messageId String
+  /// The SSE `id`, increasing from 1 within a message
+  sequence  Int
+  event     String
+  data      Json
+
+  message Message @relation(fields: [messageId], references: [id], onDelete: Cascade)
+
+  @@id([messageId, sequence])
+}
+
+/// A board memo version for one run, with its PDF and CSV artifacts.
+model Proposal {
+  id          String    @id @default(cuid())
+  runId       String
+  version     Int
+  proposalUri String
+  pdfUri      String
+  csvUri      String
+  createdAt   DateTime  @default(now())
+
+  run      Run       @relation(fields: [runId], references: [id], onDelete: Cascade)
+  approval Approval?
+
+  @@unique([runId, version])
+}
+
+/// An explicit approval. Freezes its memo version and run: the run gets no new memo.
+model Approval {
+  id          String   @id @default(cuid())
+  proposalId  String   @unique
+  runId       String
+  version     Int
+  approvalUri String
+  userId      String
+  createdAt   DateTime @default(now())
+
+  proposal Proposal @relation(fields: [proposalId], references: [id], onDelete: Cascade)
 }
