@@ -12,7 +12,7 @@ Start each feature with the [team implementation playbook](docs/careatlas-team-p
 
 ## Application and operations
 
-The Next.js workspace consumes the [proposed v1 contract](docs/frontend-backend-contract.md). Keep authentication, cloud credentials and ADK tool calls server-side. Stream Atlas text and specialist progress through the application API. A saved-run event lets the UI fetch authoritative rows and totals. Use the contract's retry rules to avoid a second allocation after a disconnect.
+The Next.js workspace consumes the [proposed v1 contract](docs/frontend-backend-contract.md). Keep authentication, cloud credentials and ADK tool calls server-side. Stream Atlas text and specialist progress through the application API. A saved-run event lets the UI fetch authoritative rows and totals. Use the contract's retry rules to avoid a second allocation after a disconnect. For frontend work, follow the [frontend agent guide](frontend/AGENTS.md) and its spec, plan and status docs.
 
 Use Google Cloud for hosted services and resources. The proposed stack uses managed sessions for conversation, Firestore for scenario runs and approval records, and Cloud Storage when downloadable artifacts are needed. Keep the server adapter replaceable between Next.js and a thin FastAPI service on Cloud Run. Trace requests, delegation, tool calls and BigQuery jobs with OpenTelemetry and Cloud Trace. Correlate structured Cloud Logging entries with run and request IDs. Monitor latency and upstream errors with Cloud Monitoring.
 
