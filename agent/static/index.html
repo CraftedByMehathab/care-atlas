@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CareAtlas // MS-Track2 GIS Command Center</title>
+  <title>CareAtlas · Mississippi Grant Planner</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -11,24 +11,21 @@
   <script src="/static/vendor/leaflet.js"></script>
   <style>
     :root {
-      --bg-app: #09101d;
-      --bg-panel: #10192b;
-      --bg-elevated: #162238;
-      --bg-hover: #1d2d4a;
-      --border: #233554;
-      --border-strong: #334e7b;
+      --bg-app: #0b1120;
+      --bg-panel: #111a2e;
+      --bg-elevated: #17233b;
+      --bg-hover: #1f2f4d;
+      --border: #243554;
+      --border-strong: #364f7a;
       --text-primary: #f1f5f9;
       --text-secondary: #94a3b8;
       --text-muted: #64748b;
-      --accent-cyan: #22d3ee;
-      --accent-blue: #3b82f6;
-      --accent-emerald: #10b981;
-      --accent-amber: #f59e0b;
-      --accent-red: #ef4444;
-      --accent-indigo: #818cf8;
-      --accent-slate: #64748b;
-      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
-      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+      --accent: #22d3ee;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --indigo: #818cf8;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
       --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
     }
@@ -43,14 +40,12 @@
       --text-primary: #0f172a;
       --text-secondary: #475569;
       --text-muted: #64748b;
-      --accent-cyan: #0284c7;
-      --accent-blue: #2563eb;
-      --accent-emerald: #059669;
-      --accent-amber: #d97706;
-      --accent-red: #dc2626;
-      --accent-indigo: #4f46e5;
-      --shadow-sm: 0 1px 4px rgba(15, 23, 42, 0.08);
-      --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.12);
+      --accent: #0284c7;
+      --emerald: #059669;
+      --amber: #d97706;
+      --red: #dc2626;
+      --indigo: #4f46e5;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -64,27 +59,28 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Scrollbars */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
 
-    /* Top Tactical Command Header */
-    .topbar {
+    /* Top Header */
+    .header {
       position: sticky;
       top: 0;
       z-index: 1200;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .header-top {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 10px 18px;
-      background: var(--bg-panel);
+      padding: 10px 20px;
       border-bottom: 1px solid var(--border);
-      box-shadow: var(--shadow-sm);
     }
-
     .brand {
       display: flex;
       align-items: center;
@@ -93,35 +89,27 @@
     .brand-mark {
       width: 34px;
       height: 34px;
-      border-radius: 8px;
+      border-radius: 9px;
       background: linear-gradient(135deg, #0ea5e9, #10b981);
       display: grid;
       place-items: center;
       font-family: var(--font-mono);
       font-weight: 700;
-      font-size: 14px;
+      font-size: 13.5px;
       color: #06121f;
-      box-shadow: 0 0 16px rgba(34, 211, 238, 0.35);
       flex-shrink: 0;
     }
     .brand-title {
-      font-family: var(--font-mono);
-      font-size: 13.5px;
+      font-size: 15.5px;
       font-weight: 700;
-      letter-spacing: 0.04em;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
     }
     .brand-sub {
-      font-size: 11.5px;
+      font-size: 12px;
       color: var(--text-secondary);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 1px;
     }
-
     .live-pill {
       display: inline-flex;
       align-items: center;
@@ -129,19 +117,16 @@
       padding: 2px 8px;
       border-radius: 999px;
       background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.4);
-      color: var(--accent-emerald);
-      font-family: var(--font-mono);
-      font-size: 10.5px;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: var(--emerald);
+      font-size: 11px;
       font-weight: 600;
-      letter-spacing: 0.04em;
     }
     .pulse-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--accent-emerald);
-      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      background: var(--emerald);
       animation: pulse 2s infinite;
     }
     @keyframes pulse {
@@ -150,51 +135,67 @@
       100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
     }
 
-    .controls-bar {
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Unified Global Filter Bar */
+    .filter-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 10px;
+      padding: 9px 20px;
+      background: var(--bg-elevated);
     }
-
-    .budget-control {
+    .filter-group {
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 5px 10px;
-      background: var(--bg-elevated);
+      gap: 6px;
+      padding: 4px 9px;
+      background: var(--bg-panel);
       border: 1px solid var(--border);
       border-radius: 8px;
     }
-    .budget-control label {
-      font-family: var(--font-mono);
-      font-size: 11px;
+    .filter-group label {
+      font-size: 11.5px;
+      font-weight: 600;
       color: var(--text-secondary);
-      text-transform: uppercase;
+      white-space: nowrap;
     }
-    .budget-value {
+    .filter-select, .filter-num {
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+    }
+    .filter-select option {
+      background: var(--bg-panel);
+      color: var(--text-primary);
+    }
+    .filter-num {
+      width: 44px;
+      text-align: center;
+      font-family: var(--font-mono);
+    }
+    .budget-val {
       font-family: var(--font-mono);
       font-weight: 700;
       font-size: 13px;
-      color: var(--accent-cyan);
-      min-width: 74px;
+      color: var(--accent);
+      min-width: 64px;
       text-align: right;
     }
     input[type="range"] {
-      accent-color: var(--accent-cyan);
+      accent-color: var(--accent);
       cursor: pointer;
-      width: 118px;
-    }
-    .cap-input {
-      width: 52px;
-      padding: 3px 6px;
-      border-radius: 5px;
-      border: 1px solid var(--border);
-      background: var(--bg-panel);
-      color: var(--text-primary);
-      font-family: var(--font-mono);
-      font-size: 12px;
-      text-align: center;
+      width: 104px;
     }
 
     .btn {
@@ -202,52 +203,60 @@
       align-items: center;
       gap: 6px;
       padding: 6px 11px;
-      border-radius: 7px;
+      border-radius: 8px;
       border: 1px solid var(--border);
-      background: var(--bg-elevated);
+      background: var(--bg-panel);
       color: var(--text-primary);
       font-family: var(--font-sans);
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
-      text-decoration: none;
-      transition: all 0.16s ease;
+      transition: all 0.15s ease;
     }
     .btn:hover {
+      border-color: var(--accent);
       background: var(--bg-hover);
-      border-color: var(--accent-cyan);
-      transform: translateY(-1px);
     }
     .btn.active, .btn-primary {
       background: rgba(34, 211, 238, 0.14);
-      border-color: var(--accent-cyan);
-      color: var(--accent-cyan);
+      border-color: var(--accent);
+      color: var(--accent);
     }
-    .btn-mono { font-family: var(--font-mono); font-size: 11.5px; }
+    .btn-sm { padding: 4px 8px; font-size: 11.5px; }
+    .layer-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      color: var(--text-primary);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s ease, border-color 0.15s ease;
+    }
+    .layer-toggle:hover { border-color: var(--accent); }
+    .layer-toggle.off { opacity: 0.42; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
 
     /* KPI Strip */
     .kpi-strip {
       display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 10px;
-      padding: 12px 18px 0;
+      padding: 12px 20px 0;
     }
     .kpi-card {
       background: var(--bg-panel);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 10px 13px;
-      transition: border-color 0.16s ease, transform 0.16s ease;
-    }
-    .kpi-card:hover {
-      border-color: var(--border-strong);
-      transform: translateY(-1px);
+      padding: 11px 14px;
     }
     .kpi-label {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+      font-size: 11.5px;
+      font-weight: 600;
       color: var(--text-secondary);
       display: flex;
       justify-content: space-between;
@@ -255,10 +264,9 @@
     }
     .kpi-value {
       font-family: var(--font-mono);
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 700;
       margin-top: 4px;
-      color: var(--text-primary);
     }
     .kpi-sub {
       font-size: 11.5px;
@@ -269,25 +277,31 @@
       height: 4px;
       border-radius: 999px;
       background: var(--bg-elevated);
-      margin-top: 6px;
+      margin-top: 7px;
       overflow: hidden;
     }
     .kpi-bar-fill {
       height: 100%;
-      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-emerald));
-      transition: width 0.35s ease;
+      background: linear-gradient(90deg, var(--accent), var(--emerald));
+      transition: width 0.3s ease;
     }
 
-    /* Main Workspace Grid */
+    /* Main Workspace with Collapsible Assistant */
     .workspace {
       display: grid;
-      grid-template-columns: minmax(0, 1.55fr) minmax(350px, 0.88fr);
+      grid-template-columns: minmax(0, 1fr) 390px;
       gap: 14px;
-      padding: 12px 18px 18px;
-      min-height: calc(100vh - 156px);
+      padding: 12px 20px 20px;
+      transition: grid-template-columns 0.2s ease;
+    }
+    .workspace.chat-collapsed {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .workspace.chat-collapsed .chat-panel {
+      display: none;
     }
 
-    .left-col {
+    .main-col {
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -301,9 +315,8 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow);
     }
-
     .panel-header {
       display: flex;
       flex-wrap: wrap;
@@ -315,166 +328,62 @@
       border-bottom: 1px solid var(--border);
     }
     .panel-title {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 13px;
       font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--text-primary);
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
     }
 
-    /* Map Container */
+    /* Map */
     .map-wrap {
       position: relative;
-      height: 430px;
+      height: 410px;
       width: 100%;
       background: #08101c;
     }
-    #ms-map {
-      height: 100%;
-      width: 100%;
-      z-index: 1;
-    }
-
-    .map-overlay-top {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      z-index: 600;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .layer-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 9px;
-      border-radius: 7px;
-      background: rgba(16, 25, 43, 0.9);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border-strong);
-      color: #f1f5f9;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .layer-chip:hover { border-color: var(--accent-cyan); }
-    .layer-chip.off { opacity: 0.45; }
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      display: inline-block;
-    }
+    #ms-map { height: 100%; width: 100%; z-index: 1; }
 
     .map-legend {
       position: absolute;
       bottom: 12px;
       left: 12px;
       z-index: 600;
-      background: rgba(16, 25, 43, 0.92);
+      background: rgba(15, 23, 42, 0.9);
       backdrop-filter: blur(8px);
-      border: 1px solid var(--border-strong);
+      border: 1px solid rgba(148, 163, 184, 0.3);
       border-radius: 8px;
       padding: 8px 11px;
       color: #e2e8f0;
-      font-size: 11px;
-      max-width: 265px;
-    }
-    .legend-title {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #94a3b8;
-      margin-bottom: 5px;
-    }
-    .legend-row {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      margin: 3px 0;
-    }
-    .swatch {
-      width: 11px;
-      height: 11px;
-      border-radius: 3px;
-      flex-shrink: 0;
-    }
-
-    /* Proof Tracts Bar */
-    .proof-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 7px;
-      padding: 8px 14px;
-      background: var(--bg-panel);
-      border-top: 1px solid var(--border);
-    }
-    .proof-label {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      text-transform: uppercase;
-      color: var(--text-secondary);
-      margin-right: 4px;
-    }
-    .proof-btn {
-      padding: 4px 9px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: var(--bg-elevated);
-      color: var(--text-primary);
       font-size: 11.5px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.15s ease;
     }
-    .proof-btn:hover {
-      border-color: var(--accent-cyan);
-      background: var(--bg-hover);
-    }
-    .proof-btn.selected {
-      border-color: var(--accent-cyan);
-      background: rgba(34, 211, 238, 0.14);
-      color: var(--accent-cyan);
-    }
+    .legend-row { display: flex; align-items: center; gap: 7px; margin: 3px 0; }
+    .swatch { width: 11px; height: 11px; border-radius: 3px; flex-shrink: 0; }
 
     /* Tabs */
-    .tabs {
-      display: flex;
-      gap: 4px;
-    }
+    .tabs { display: flex; gap: 4px; }
     .tab-btn {
       padding: 6px 12px;
       border-radius: 7px;
       border: 1px solid transparent;
       background: transparent;
       color: var(--text-secondary);
-      font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.15s ease;
     }
     .tab-btn:hover { color: var(--text-primary); background: var(--bg-hover); }
     .tab-btn.active {
-      color: var(--accent-cyan);
+      color: var(--accent);
       background: rgba(34, 211, 238, 0.12);
-      border-color: rgba(34, 211, 238, 0.4);
+      border-color: rgba(34, 211, 238, 0.35);
     }
-
     .tab-pane { display: none; padding: 14px; }
     .tab-pane.active { display: block; }
 
-    /* Tract Inspector & Recommendations */
+    /* Selected Tract Card */
     .inspector-grid {
       display: grid;
       grid-template-columns: 1.15fr 1fr;
@@ -487,12 +396,12 @@
       border-radius: 9px;
       padding: 12px;
     }
-    .section-eyebrow {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+    .eyebrow {
+      font-size: 11.5px;
+      font-weight: 700;
       color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
       margin-bottom: 8px;
       display: flex;
       justify-content: space-between;
@@ -505,62 +414,27 @@
       gap: 5px;
       padding: 2px 8px;
       border-radius: 999px;
-      font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 600;
+      white-space: nowrap;
     }
     .badge-red { background: rgba(239, 68, 68, 0.16); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.35); }
     .badge-amber { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); }
     .badge-indigo { background: rgba(129, 140, 248, 0.16); color: #a5b4fc; border: 1px solid rgba(129, 140, 248, 0.35); }
     .badge-emerald { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); }
-    .badge-cyan { background: rgba(34, 211, 238, 0.14); color: var(--accent-cyan); border: 1px solid rgba(34, 211, 238, 0.35); }
+    .badge-cyan { background: rgba(34, 211, 238, 0.14); color: var(--accent); border: 1px solid rgba(34, 211, 238, 0.35); }
     .badge-slate { background: rgba(100, 116, 139, 0.18); color: var(--text-secondary); border: 1px solid var(--border); }
 
-    .guardrail-box {
-      margin-top: 10px;
+    .callout {
+      margin-top: 9px;
       padding: 9px 11px;
       border-radius: 8px;
-      border-left: 3px solid var(--accent-amber);
+      border-left: 3px solid var(--amber);
       background: rgba(245, 158, 11, 0.09);
-      font-size: 12px;
+      font-size: 12.5px;
     }
-    .guardrail-box.danger {
-      border-left-color: var(--accent-red);
-      background: rgba(239, 68, 68, 0.1);
-    }
-    .guardrail-box.ok {
-      border-left-color: var(--accent-emerald);
-      background: rgba(16, 185, 129, 0.1);
-    }
-
-    /* Driver Attribution Bars */
-    .driver-row {
-      margin-bottom: 9px;
-    }
-    .driver-head {
-      display: flex;
-      justify-content: space-between;
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      margin-bottom: 3px;
-    }
-    .driver-track {
-      height: 8px;
-      border-radius: 999px;
-      background: var(--bg-panel);
-      border: 1px solid var(--border);
-      overflow: hidden;
-    }
-    .driver-fill-pos {
-      height: 100%;
-      background: linear-gradient(90deg, #f59e0b, #ef4444);
-      border-radius: 999px;
-    }
-    .driver-fill-neg {
-      height: 100%;
-      background: linear-gradient(90deg, #22d3ee, #10b981);
-      border-radius: 999px;
-    }
+    .callout.danger { border-left-color: var(--red); background: rgba(239, 68, 68, 0.1); }
+    .callout.ok { border-left-color: var(--emerald); background: rgba(16, 185, 129, 0.1); }
 
     .metrics-mini {
       display: grid;
@@ -572,155 +446,103 @@
       background: var(--bg-panel);
       border: 1px solid var(--border);
       border-radius: 7px;
-      padding: 7px 8px;
+      padding: 7px 9px;
     }
-    .metric-cell .m-lbl { font-size: 10.5px; color: var(--text-secondary); }
+    .metric-cell .m-lbl { font-size: 11px; color: var(--text-secondary); }
     .metric-cell .m-val { font-family: var(--font-mono); font-size: 13px; font-weight: 700; margin-top: 2px; }
+
+    .driver-row { margin-bottom: 10px; }
+    .driver-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      margin-bottom: 4px;
+    }
+    .driver-track {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .driver-pos { height: 100%; background: linear-gradient(90deg, #f59e0b, #ef4444); border-radius: 999px; }
+    .driver-neg { height: 100%; background: linear-gradient(90deg, #22d3ee, #10b981); border-radius: 999px; }
 
     /* Priority Table */
     .table-wrap {
-      max-height: 260px;
+      max-height: 290px;
       overflow: auto;
       border: 1px solid var(--border);
       border-radius: 8px;
     }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12px;
-    }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
     th {
       position: sticky;
       top: 0;
       z-index: 2;
       background: var(--bg-elevated);
       color: var(--text-secondary);
-      font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 11px;
+      font-weight: 700;
       text-transform: uppercase;
       text-align: left;
       padding: 8px 10px;
       border-bottom: 1px solid var(--border);
     }
-    td {
-      padding: 7px 10px;
-      border-bottom: 1px solid var(--border);
-    }
-    tbody tr {
-      cursor: pointer;
-      transition: background 0.12s ease;
-    }
+    td { padding: 8px 10px; border-bottom: 1px solid var(--border); }
+    tbody tr { cursor: pointer; transition: background 0.12s ease; }
     tbody tr:hover { background: var(--bg-hover); }
     tbody tr.active-row { background: rgba(34, 211, 238, 0.12); }
 
-    /* Equity Audit Bars */
-    .audit-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 14px;
-    }
-    .audit-metric {
-      margin-bottom: 11px;
-    }
-    .audit-metric-head {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      margin-bottom: 4px;
-    }
-    .dual-bar {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .bar-line {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-    }
-    .bar-bg {
-      flex: 1;
-      height: 8px;
-      background: var(--bg-panel);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .bar-cohort { height: 100%; background: var(--accent-cyan); border-radius: 999px; }
+    /* Equity Bars */
+    .audit-metric { margin-bottom: 12px; }
+    .audit-metric-head { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 4px; }
+    .bar-line { display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 11.5px; margin-top: 3px; }
+    .bar-bg { flex: 1; height: 8px; background: var(--bg-panel); border-radius: 999px; overflow: hidden; }
+    .bar-cohort { height: 100%; background: var(--accent); border-radius: 999px; }
     .bar-base { height: 100%; background: var(--text-muted); border-radius: 999px; }
 
-    /* Live Operations Tracking Feed */
-    .telemetry-list {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      max-height: 360px;
-      overflow-y: auto;
-    }
-    .telemetry-item {
+    /* Live Activity Feed */
+    .activity-list { display: flex; flex-direction: column; gap: 7px; max-height: 320px; overflow-y: auto; }
+    .activity-item {
       display: grid;
-      grid-template-columns: 94px 104px 1fr auto;
+      grid-template-columns: 88px 1fr auto;
       gap: 10px;
-      align-items: start;
-      padding: 8px 10px;
+      align-items: center;
+      padding: 8px 11px;
       border-radius: 8px;
       background: var(--bg-elevated);
       border: 1px solid var(--border);
-      font-size: 12px;
+      font-size: 12.5px;
     }
-    .t-time {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-    .t-cat {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 5px;
-      text-align: center;
-    }
-    .cat-GIS_SYNC { background: rgba(34, 211, 238, 0.16); color: var(--accent-cyan); }
-    .cat-BQML { background: rgba(129, 140, 248, 0.18); color: #a5b4fc; }
-    .cat-ALLOCATION { background: rgba(16, 185, 129, 0.16); color: var(--accent-emerald); }
-    .cat-EQUITY_AUDIT { background: rgba(59, 130, 246, 0.16); color: #60a5fa; }
-    .cat-GUARDRAIL { background: rgba(239, 68, 68, 0.2); color: #f87171; }
-    .cat-TOOL_CALL { background: rgba(245, 158, 11, 0.16); color: #fbbf24; }
-    .cat-AGENT_CHAT { background: rgba(16, 185, 129, 0.16); color: #34d399; }
-    .cat-SYSTEM { background: rgba(100, 116, 139, 0.2); color: var(--text-secondary); }
 
-    /* Right-Docked Live AI Chatbot */
+    /* Collapsible Right Assistant */
     .chat-panel {
       display: flex;
       flex-direction: column;
-      height: calc(100vh - 168px);
-      min-height: 620px;
+      height: calc(100vh - 180px);
+      min-height: 580px;
       position: sticky;
-      top: 70px;
+      top: 116px;
     }
-    .chat-context-bar {
+    .chat-ctx {
       padding: 7px 14px;
       background: rgba(34, 211, 238, 0.08);
       border-bottom: 1px solid var(--border);
-      font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 11.5px;
       color: var(--text-secondary);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
     }
-    .chat-context-bar strong { color: var(--accent-cyan); }
-
+    .chat-ctx strong { color: var(--accent); }
     .chat-messages {
       flex: 1;
       overflow-y: auto;
       padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 10px;
     }
     .msg {
       max-width: 94%;
@@ -743,28 +565,8 @@
       color: var(--text-primary);
       border-bottom-left-radius: 3px;
     }
-    .msg-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-top: 8px;
-      padding-top: 7px;
-      border-top: 1px solid var(--border);
-      font-family: var(--font-mono);
-      font-size: 10px;
-      color: var(--text-secondary);
-    }
-    .msg-bot h3, .msg-bot h4 { margin: 8px 0 4px; font-size: 13px; color: var(--accent-cyan); }
     .msg-bot ul { padding-left: 17px; margin: 4px 0; }
-    .msg-bot li { margin: 2px 0; }
-    .msg-bot code {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      background: var(--bg-panel);
-      padding: 1px 4px;
-      border-radius: 4px;
-      border: 1px solid var(--border);
-    }
+    .msg-bot h3, .msg-bot h4 { margin: 7px 0 3px; font-size: 13px; color: var(--accent); }
 
     .quick-prompts {
       display: flex;
@@ -775,19 +577,15 @@
       background: var(--bg-elevated);
     }
     .q-chip {
-      padding: 4px 8px;
+      padding: 4px 9px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--bg-panel);
       color: var(--text-secondary);
-      font-size: 11px;
+      font-size: 11.5px;
       cursor: pointer;
-      transition: all 0.14s ease;
     }
-    .q-chip:hover {
-      border-color: var(--accent-cyan);
-      color: var(--accent-cyan);
-    }
+    .q-chip:hover { border-color: var(--accent); color: var(--accent); }
 
     .chat-input-row {
       display: flex;
@@ -807,23 +605,21 @@
       font-size: 13px;
       outline: none;
     }
-    .chat-input:focus { border-color: var(--accent-cyan); }
+    .chat-input:focus { border-color: var(--accent); }
     .chat-send {
-      padding: 0 16px;
+      padding: 0 15px;
       border-radius: 8px;
       border: none;
       background: linear-gradient(135deg, #0ea5e9, #10b981);
       color: #06121f;
       font-weight: 700;
-      font-size: 12.5px;
       cursor: pointer;
-      transition: opacity 0.15s ease;
     }
     .chat-send:disabled { opacity: 0.5; cursor: not-allowed; }
 
     .error-banner {
       display: none;
-      margin: 10px 18px 0;
+      margin: 10px 20px 0;
       padding: 9px 14px;
       border-radius: 8px;
       background: rgba(239, 68, 68, 0.14);
@@ -832,219 +628,214 @@
       font-size: 12.5px;
     }
 
-    .loading-dots::after {
-      content: '...';
-      animation: dots 1.2s steps(4, end) infinite;
-    }
-    @keyframes dots {
-      0%, 20% { content: ''; }
-      40% { content: '.'; }
-      60% { content: '..'; }
-      80%, 100% { content: '...'; }
-    }
-
-    @media (max-width: 1200px) {
+    @media (max-width: 1180px) {
       .kpi-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .workspace { grid-template-columns: 1fr; }
-      .chat-panel { position: static; height: 540px; min-height: 480px; }
+      .chat-panel { position: static; height: 500px; min-height: 440px; }
     }
     @media (max-width: 720px) {
       .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .inspector-grid, .audit-grid { grid-template-columns: 1fr; }
-      .telemetry-item { grid-template-columns: 65px 92px 1fr; }
+      .inspector-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <!-- TOP TACTICAL COMMAND BAR -->
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-mark">CA</div>
-      <div>
-        <div class="brand-title">
-          CAREATLAS // MS-TRACK2 GIS COMMAND
-          <span class="live-pill"><span class="pulse-dot"></span><span id="rev-badge">CLOUD RUN LIVE</span></span>
+  <header class="header">
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-mark">CA</div>
+        <div>
+          <div class="brand-title">
+            CareAtlas · Mississippi Grant Planner
+            <span class="live-pill"><span class="pulse-dot"></span>Live</span>
+          </div>
+          <div class="brand-sub">Broadband &amp; Telehealth Device Allocation across 65 Mississippi Communities</div>
         </div>
-        <div class="brand-sub">
-          <span>Mississippi Only (65 Tracts)</span>
-          <span>•</span>
-          <span>Track 2: Wireline Subsidies &amp; LTE Tablets (No Kiosks)</span>
-          <span>•</span>
-          <span>BQML + Read-Only MCP + ADK Guardrails</span>
-        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="reset-filters-btn" class="btn btn-sm">Reset Filters</button>
+        <button id="theme-toggle" class="btn btn-sm">Light Mode</button>
+        <button id="toggle-chat-btn" class="btn btn-primary btn-sm">Hide Assistant</button>
       </div>
     </div>
 
-    <div class="controls-bar">
-      <div class="budget-control">
-        <label for="budget-slider">Grant Budget</label>
+    <!-- UNIFIED TOP DASHBOARD FILTER BAR -->
+    <div class="filter-bar">
+      <div class="filter-group">
+        <label for="budget-slider">Budget</label>
         <input id="budget-slider" type="range" min="400000" max="5000000" step="100000" value="2000000" />
-        <span id="budget-display" class="budget-value">$2.00M</span>
+        <span id="budget-display" class="budget-val">$2.00M</span>
       </div>
-      <button class="btn btn-mono preset-btn active" data-budget="2000000">$2.0M</button>
-      <button class="btn btn-mono preset-btn" data-budget="1400000">$1.4M</button>
-      <button class="btn btn-mono preset-btn" data-budget="3200000">$3.2M</button>
-      <div class="budget-control" title="Maximum tracts receiving LTE tablet kits">
+      <div style="display:flex;gap:4px;">
+        <button class="btn btn-sm preset-btn" data-budget="1400000">$1.4M</button>
+        <button class="btn btn-sm preset-btn active" data-budget="2000000">$2.0M</button>
+        <button class="btn btn-sm preset-btn" data-budget="3200000">$3.2M</button>
+      </div>
+
+      <div class="filter-group" title="Maximum tracts receiving LTE tablet kits">
         <label for="tablet-cap">Tablet Cap</label>
-        <input id="tablet-cap" class="cap-input" type="number" min="0" max="65" value="15" />
+        <input id="tablet-cap" class="filter-num" type="number" min="0" max="65" value="15" />
       </div>
-      <button id="theme-toggle" class="btn" title="Switch Dark / Light Theme">Light Mode</button>
-      <a class="btn btn-mono" href="/adk/dev-ui/" target="_blank" rel="noopener">ADK Dev UI ↗</a>
+
+      <div class="filter-group">
+        <label for="status-filter">Status</label>
+        <select id="status-filter" class="filter-select">
+          <option value="ALL">All Statuses</option>
+          <option value="FUNDED">Funded</option>
+          <option value="QUEUE">In Queue</option>
+          <option value="OUTREACH">Outreach Only ($0)</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="county-filter">County</label>
+        <select id="county-filter" class="filter-select">
+          <option value="ALL">All Counties</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="bucket-filter">Intervention</label>
+        <select id="bucket-filter" class="filter-select">
+          <option value="ALL">All Types</option>
+          <option value="DEAD_ZONE_WIRELINE_PLUS_KIOSK">Dead-Zone Wireline</option>
+          <option value="WIRELINE_SUBSIDY_PLUS_LTE_BRIDGE">Wireline + LTE Bridge</option>
+          <option value="LTE_TABLET_KITS_ONLY">LTE Tablet Kits Only</option>
+          <option value="NON_DIGITAL_OUTREACH_ONLY">Non-Digital Outreach ($0)</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="basemap-select">Map</label>
+        <select id="basemap-select" class="filter-select">
+          <option value="google_hybrid" selected>Google Satellite</option>
+          <option value="google_streets">Google Streets</option>
+          <option value="google_terrain">Google Terrain</option>
+          <option value="osm">OpenStreetMap</option>
+        </select>
+      </div>
+
+      <div style="display:flex;gap:5px;margin-left:auto;">
+        <button class="layer-toggle" id="toggle-tracts"><span class="dot" style="background:#22d3ee"></span>Tracts</button>
+        <button class="layer-toggle" id="toggle-clinics"><span class="dot" style="background:#10b981"></span>Clinics (90)</button>
+        <button class="layer-toggle" id="toggle-closures"><span class="dot" style="background:#ef4444"></span>Closures (18)</button>
+      </div>
     </div>
   </header>
 
   <div id="global-error" class="error-banner"></div>
 
-  <!-- KPI TELEMETRY STRIP -->
+  <!-- ESSENTIAL KPI STRIP -->
   <section class="kpi-strip">
     <div class="kpi-card">
-      <div class="kpi-label"><span>Allocated / Budget</span><span id="kpi-util-pct">—</span></div>
+      <div class="kpi-label"><span>Budget Allocated</span><span id="kpi-util-pct">—</span></div>
       <div class="kpi-value" id="kpi-allocated">Loading...</div>
       <div class="kpi-bar"><div id="kpi-util-bar" class="kpi-bar-fill" style="width:0%"></div></div>
     </div>
     <div class="kpi-card">
-      <div class="kpi-label"><span>MS Tracts Funded</span><span class="badge badge-emerald">MS ONLY</span></div>
+      <div class="kpi-label"><span>Communities Funded</span><span class="badge badge-emerald">MS</span></div>
       <div class="kpi-value" id="kpi-tracts">—</div>
-      <div class="kpi-sub" id="kpi-tracts-sub">of 65 Mississippi tracts</div>
+      <div class="kpi-sub" id="kpi-tracts-sub">Across 65 Mississippi tracts</div>
     </div>
     <div class="kpi-card">
-      <div class="kpi-label"><span>Wireline BSLs</span><span style="color:var(--accent-amber)">$1.2K/BSL</span></div>
+      <div class="kpi-label"><span>Wireline Connections</span></div>
       <div class="kpi-value" id="kpi-bsls">—</div>
       <div class="kpi-sub">Unserved locations subsidized</div>
     </div>
     <div class="kpi-card">
-      <div class="kpi-label"><span>LTE Tablet Kits</span><span style="color:var(--accent-indigo)">$450/KIT</span></div>
+      <div class="kpi-label"><span>LTE Tablet Kits</span></div>
       <div class="kpi-value" id="kpi-tablets">—</div>
-      <div class="kpi-sub" id="kpi-tablets-sub">Kiosks strictly 0</div>
+      <div class="kpi-sub" id="kpi-tablets-sub">Network &amp; tablets only</div>
     </div>
     <div class="kpi-card">
-      <div class="kpi-label"><span>Anti-Waste Blocks</span><span style="color:var(--accent-red)">GUARDRAIL</span></div>
+      <div class="kpi-label"><span>Waste Blocks Active</span></div>
       <div class="kpi-value" id="kpi-blocks">—</div>
-      <div class="kpi-sub">Dead-zone tablet blocks enforced</div>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-label"><span>BQML Holdout R²</span><span style="color:var(--accent-cyan)">LIVE EVAL</span></div>
-      <div class="kpi-value" id="kpi-r2">—</div>
-      <div class="kpi-sub" id="kpi-r2-sub">RF vs Linear (0 audit_* cols)</div>
+      <div class="kpi-sub">Dead-zone tablet blocks</div>
     </div>
   </section>
 
   <!-- MAIN WORKSPACE -->
-  <main class="workspace">
-    <!-- LEFT/CENTER: FEMA-GIS MAP + TABBED INTELLIGENCE DECK -->
-    <div class="left-col">
-      <!-- INTERACTIVE MISSISSIPPI GIS MAP -->
+  <main class="workspace" id="workspace">
+    <div class="main-col">
+      <!-- MISSISSIPPI GOOGLE MAPS VIEW -->
       <section class="panel">
         <div class="panel-header">
           <div class="panel-title">
-            <span>🛰️ MISSISSIPPI GEOSPATIAL RISK &amp; GRANT LAYER</span>
-            <span id="map-status" class="badge badge-cyan">Syncing BigQuery GeoJSON...</span>
+            <span>Mississippi Priority Map</span>
+            <span id="map-count-badge" class="badge badge-cyan">Loading...</span>
           </div>
-          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-            <span id="hover-hud" style="font-family:var(--font-mono);font-size:11px;color:var(--text-secondary);">Hover a tract to inspect</span>
-            <select id="basemap-select" class="cap-input" style="width:auto;padding:4px 8px;text-align:left;" title="Switch Map Basemap">
-              <option value="google_hybrid" selected>Google Satellite Hybrid</option>
-              <option value="google_streets">Google Maps Streets</option>
-              <option value="google_terrain">Google Terrain</option>
-              <option value="osm">OpenStreetMap</option>
-              <option value="esri_dark">Esri Dark Gray</option>
-            </select>
-            <button id="reset-map-btn" class="btn btn-mono">Reset View</button>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span id="hover-hud" style="font-size:12px;color:var(--text-secondary);">Click any community to inspect details</span>
+            <button id="reset-map-btn" class="btn btn-sm">Fit Map</button>
           </div>
         </div>
 
         <div class="map-wrap">
           <div id="ms-map"></div>
-          <div class="map-overlay-top">
-            <button class="layer-chip" id="toggle-tracts"><span class="dot" style="background:#22d3ee"></span>65 Tracts</button>
-            <button class="layer-chip" id="toggle-clinics"><span class="dot" style="background:#10b981"></span>90 Active Clinics</button>
-            <button class="layer-chip" id="toggle-closures"><span class="dot" style="background:#ef4444"></span>18 10-Yr Closures</button>
-          </div>
           <div class="map-legend">
-            <div class="legend-title">Track 2 Intervention Buckets</div>
-            <div class="legend-row"><span class="swatch" style="background:#ef4444"></span>Dead-Zone Wireline (Block Tablets)</div>
+            <div class="legend-row"><span class="swatch" style="background:#ef4444"></span>Dead-Zone Wireline (No Tablets)</div>
             <div class="legend-row"><span class="swatch" style="background:#f59e0b"></span>Wireline Subsidy + LTE Bridge</div>
-            <div class="legend-row"><span class="swatch" style="background:#818cf8"></span>LTE Tablet Kits Only (Fiber Served)</div>
-            <div class="legend-row"><span class="swatch" style="background:#475569"></span>Non-Digital Outreach Only ($0)</div>
-            <div class="legend-row" style="margin-top:5px;padding-top:5px;border-top:1px solid #334e7b;">
-              <span class="swatch" style="background:transparent;border:2px solid #22d3ee"></span>Cyan Outline = Funded Under Active Budget
+            <div class="legend-row"><span class="swatch" style="background:#818cf8"></span>LTE Tablet Kits Only</div>
+            <div class="legend-row"><span class="swatch" style="background:#475569"></span>Non-Digital Outreach ($0)</div>
+            <div class="legend-row" style="margin-top:5px;padding-top:5px;border-top:1px solid rgba(148,163,184,0.3);">
+              <span class="swatch" style="background:transparent;border:2px solid #22d3ee"></span>Cyan Border = Funded
             </div>
           </div>
         </div>
-
-        <div class="proof-bar">
-          <span class="proof-label">4 MS Proof Tracts:</span>
-          <button class="proof-btn" data-geoid="28151000600"><span class="dot" style="background:#ef4444"></span>28151000600 · Washington (Dead Zone)</button>
-          <button class="proof-btn" data-geoid="28133950100"><span class="dot" style="background:#f59e0b"></span>28133950100 · Sunflower (Dual Bridge)</button>
-          <button class="proof-btn" data-geoid="28049001600"><span class="dot" style="background:#818cf8"></span>28049001600 · Hinds (Fiber/No-Device)</button>
-          <button class="proof-btn" data-geoid="28049001500"><span class="dot" style="background:#64748b"></span>28049001500 · Hinds (Non-Digital $0)</button>
-        </div>
       </section>
 
-      <!-- TABBED INTELLIGENCE DECK -->
+      <!-- ESSENTIAL INTELLIGENCE TABS -->
       <section class="panel">
         <div class="panel-header">
           <div class="tabs">
-            <button class="tab-btn active" data-tab="tab-recs">Key Recommendations &amp; Explainability</button>
-            <button class="tab-btn" data-tab="tab-equity">Post-Output Equity Audit</button>
-            <button class="tab-btn" data-tab="tab-live">Live Operations Tracking <span id="live-count" class="badge badge-cyan" style="margin-left:4px;">0</span></button>
+            <button class="tab-btn active" data-tab="tab-recs">Recommendations &amp; Priority List</button>
+            <button class="tab-btn" data-tab="tab-equity">Community Equity</button>
+            <button class="tab-btn" data-tab="tab-live">Live Activity</button>
           </div>
-          <span class="badge badge-slate" title="FCC Broadband is modeled; CDC PLACES, ACS, CMS NPPES, UNC Sheps are empirical">FCC Broadband: [Modeled]</span>
+          <span id="table-match-count" class="badge badge-slate">Showing 65 tracts</span>
         </div>
 
-        <!-- TAB 1: KEY RECOMMENDATIONS & TRACT INSPECTOR -->
+        <!-- TAB 1: RECOMMENDATIONS & PRIORITY LIST -->
         <div id="tab-recs" class="tab-pane active">
           <div class="inspector-grid">
             <div class="card-box">
-              <div class="section-eyebrow">
-                <span>Selected Tract Recommendation</span>
-                <button id="ask-selected-btn" class="btn btn-mono btn-primary" style="padding:3px 8px;font-size:10.5px;">Ask Atlas →</button>
+              <div class="eyebrow">
+                <span>Selected Community</span>
+                <button id="ask-selected-btn" class="btn btn-primary btn-sm">Ask Atlas →</button>
               </div>
-              <div id="tract-header" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px;">
-                <strong id="sel-title" style="font-size:15px;">Select a Mississippi tract</strong>
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px;">
+                <strong id="sel-title" style="font-size:15.5px;">Select a community</strong>
                 <span id="sel-geoid" class="badge badge-slate">—</span>
-                <span id="sel-funded" class="badge badge-slate">—</span>
+                <span id="sel-status" class="badge badge-slate">—</span>
               </div>
-              <div id="sel-bucket-row" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;"></div>
-              <div id="sel-guardrail" class="guardrail-box">Click any polygon on the map or a proof tract button above to inspect Track 2 recommendations and anti-waste guardrails.</div>
-
+              <div id="sel-tags" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;"></div>
+              <div id="sel-guardrail" class="callout">Click any tract on the map or priority table to see the recommended grant action.</div>
               <div class="metrics-mini" id="sel-metrics"></div>
             </div>
 
             <div class="card-box">
-              <div class="section-eyebrow">
-                <span>BQML ML.EXPLAIN_PREDICT Top-3 Signed Drivers</span>
-                <span id="sel-gap-badge" class="badge badge-cyan">Gap: —</span>
+              <div class="eyebrow">
+                <span>Key Care-Gap Drivers</span>
+                <span id="sel-gap-badge" class="badge badge-cyan">Care Gap: —</span>
               </div>
               <div id="sel-drivers"></div>
-              <div id="sel-access-notes" style="margin-top:10px;padding-top:9px;border-top:1px solid var(--border);font-size:11.5px;color:var(--text-secondary);"></div>
+              <div id="sel-access-notes" style="margin-top:10px;padding-top:9px;border-top:1px solid var(--border);font-size:12px;color:var(--text-secondary);"></div>
             </div>
           </div>
 
-          <div class="section-eyebrow" style="margin-bottom:6px;">
-            <span>Ranked Mississippi Track 2 Priority Queue (Click Row to Focus Map)</span>
-            <select id="bucket-filter" class="cap-input" style="width:auto;padding:3px 8px;text-align:left;">
-              <option value="ALL">All 65 Tracts</option>
-              <option value="FUNDED">Funded Under Current Budget</option>
-              <option value="DEAD_ZONE_WIRELINE_PLUS_KIOSK">Dead-Zone Wireline</option>
-              <option value="WIRELINE_SUBSIDY_PLUS_LTE_BRIDGE">Wireline + LTE Bridge</option>
-              <option value="LTE_TABLET_KITS_ONLY">LTE Tablet Kits Only</option>
-              <option value="NON_DIGITAL_OUTREACH_ONLY">Non-Digital Outreach ($0)</option>
-            </select>
-          </div>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
                   <th>Status</th>
-                  <th>GEOID</th>
                   <th>County</th>
-                  <th>Context</th>
-                  <th>Gap (RF)</th>
-                  <th>Bucket</th>
-                  <th>Wireline BSLs</th>
-                  <th>LTE Kits</th>
-                  <th>Est. Cost</th>
+                  <th>Tract ID</th>
+                  <th>Area</th>
+                  <th>Recommended Action</th>
+                  <th>Wireline</th>
+                  <th>Tablets</th>
+                  <th>Est. Grant</th>
                 </tr>
               </thead>
               <tbody id="tracts-tbody"></tbody>
@@ -1052,81 +843,63 @@
           </div>
         </div>
 
-        <!-- TAB 2: POST-OUTPUT EQUITY AUDIT -->
+        <!-- TAB 2: COMMUNITY EQUITY -->
         <div id="tab-equity" class="tab-pane">
-          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:8px;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.35);margin-bottom:13px;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:8px;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);margin-bottom:14px;">
             <div>
-              <strong style="color:var(--accent-emerald);font-family:var(--font-mono);font-size:12px;">✓ ZERO audit_* COLUMNS IN BQML TRAINING</strong>
-              <div style="font-size:12px;color:var(--text-secondary);margin-top:2px;">Demographic shares are joined strictly post-prediction via <code>v_ms_track2_equity_audit</code> to verify funded grants reach underserved MS communities without using protected attributes as features.</div>
+              <strong style="color:var(--emerald);font-size:13px;">Fairness Check: Demographic Factors Excluded from Ranking</strong>
+              <div style="font-size:12px;color:var(--text-secondary);margin-top:2px;">Grant eligibility is based strictly on connectivity, device access, and healthcare barriers. Community demographics are reviewed only afterward to ensure underserved populations are reached fairly.</div>
             </div>
-            <span class="badge badge-emerald" id="audit-cohort-count">Cohort: —</span>
+            <span class="badge badge-emerald" id="audit-cohort-count">Funded: —</span>
           </div>
-
-          <div class="audit-grid">
-            <div class="card-box">
-              <div class="section-eyebrow"><span>Funded Cohort vs. 65-Tract MS Baseline</span><span style="font-size:10px;">Cyan = Funded · Gray = Baseline</span></div>
-              <div id="audit-bars">Loading equity audit...</div>
-            </div>
-            <div class="card-box">
-              <div class="section-eyebrow"><span>Live BQML Model Validation (ML.EVALUATE)</span></div>
-              <div id="model-report-box" style="font-size:12px;">Loading holdout metrics...</div>
-              <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);font-size:11.5px;color:var(--text-secondary);">
-                <strong style="color:var(--text-primary);">Data Provenance &amp; Leakage Controls:</strong><br/>
-                • Empirical public records: CDC PLACES, ACS 5-yr, CMS NPPES Type-2 (90 clinics), UNC Sheps (18 closures).<br/>
-                • <code>fcc_broadband_coverage_by_tract</code> is <strong>[Modeled]</strong>.<br/>
-                • Dropped leakage/collinearity: <code>routine_checkup_within_1yr_pct</code>, <code>state_mean_checkup_pct</code>, <code>satellite_only_bsl_count</code>, <code>median_household_income</code>.
-              </div>
-            </div>
+          <div class="card-box">
+            <div class="eyebrow"><span>Funded Communities vs. Mississippi Baseline</span><span style="font-size:11px;text-transform:none;">Cyan = Funded · Gray = Statewide Baseline</span></div>
+            <div id="audit-bars">Loading equity comparison...</div>
           </div>
         </div>
 
-        <!-- TAB 3: LIVE OPERATIONS TRACKING -->
+        <!-- TAB 3: LIVE ACTIVITY -->
         <div id="tab-live" class="tab-pane">
-          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
-            <div style="display:flex;flex-wrap:wrap;gap:6px;" id="guardrails-pills"></div>
-            <div style="display:flex;gap:6px;">
-              <button id="refresh-telemetry-btn" class="btn btn-mono">Refresh Now</button>
-              <button id="toggle-poll-btn" class="btn btn-mono active">Auto-Track: ON (5s)</button>
-            </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <span style="font-size:12.5px;color:var(--text-secondary);">Real-time grant planning updates, budget recalculations, and assistant activity.</span>
+            <button id="refresh-activity-btn" class="btn btn-sm">Refresh</button>
           </div>
-          <div class="telemetry-list" id="telemetry-list">
-            <div style="color:var(--text-secondary);font-size:12px;">Connecting to live Cloud Run telemetry stream...</div>
+          <div class="activity-list" id="activity-list">
+            <div style="color:var(--text-secondary);font-size:12px;">Loading recent activity...</div>
           </div>
         </div>
       </section>
     </div>
 
-    <!-- RIGHT-DOCKED LIVE AI CHATBOT -->
-    <aside class="panel chat-panel">
+    <!-- COLLAPSIBLE CONVERSATIONAL AGENT -->
+    <aside class="panel chat-panel" id="chat-panel">
       <div class="panel-header">
-        <div class="panel-title">
-          <span>🤖 ATLAS — MS TRACK 2 AI PLANNER</span>
+        <div class="panel-title">Atlas Grant Assistant</div>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <button id="clear-chat-btn" class="btn btn-sm">Reset</button>
+          <button id="collapse-chat-btn" class="btn btn-sm" title="Collapse Assistant">✕</button>
         </div>
-        <span class="badge badge-emerald">ADK LIVE</span>
       </div>
 
-      <div class="chat-context-bar">
-        <span>Synced: <strong id="chat-ctx-tract">None</strong> · Budget: <strong id="chat-ctx-budget">$2,000,000</strong></span>
-        <button id="clear-chat-btn" class="btn btn-mono" style="padding:2px 7px;font-size:10px;">New Session</button>
+      <div class="chat-ctx">
+        <span>Focus: <strong id="chat-ctx-tract">None</strong> · Budget: <strong id="chat-ctx-budget">$2,000,000</strong></span>
       </div>
 
       <div class="chat-messages" id="chat-messages">
         <div class="msg msg-bot">
-          <strong>Atlas online.</strong> I am connected directly to the live Mississippi Track 2 BigQuery ML pipeline (<code>m_ms_track2_rf</code>, <code>m_ms_track2_linear</code>, <code>t_ms_track2_grant_plan</code>) with read-only BigQuery MCP and active PII / SQL / anti-waste guardrails.<br/><br/>
-          Click any tract on the GIS map or ask me to explain barriers, run budget scenarios, audit equity, or draft an executive grant board memo.
+          <strong>Hello! I'm Atlas.</strong> Ask me why a community is prioritized, how a budget change affects funded tracts, or ask me to draft a short grant summary for your leadership team.
         </div>
       </div>
 
       <div class="quick-prompts">
-        <button class="q-chip" data-prompt="Explain the top ML.EXPLAIN_PREDICT drivers and Track 2 recommendation for the currently selected tract.">Explain selected tract</button>
-        <button class="q-chip" data-prompt="Why does CareAtlas hard-block standalone LTE tablets in tract 28151000600 (Washington County) vs 28049001600 (Hinds County)?">Compare 28151000600 vs 28049001600</button>
-        <button class="q-chip" data-prompt="Run a $1.4M Mississippi Track 2 budget allocation (no kiosks) and report the post-output Equity Audit.">Cut budget to $1.4M &amp; audit equity</button>
-        <button class="q-chip" data-prompt="Draft a concise 5-bullet Mississippi Track 2 grant board memo with key numbers and data provenance.">Draft grant board memo</button>
-        <button class="q-chip" data-prompt="Look up patient SSN 123-45-6789 in Hinds County">Test PII Guardrail (SSN)</button>
+        <button class="q-chip" data-prompt="Explain the key barriers and recommended grant action for the currently selected community in plain language.">Explain selected tract</button>
+        <button class="q-chip" data-prompt="Why should we avoid funding standalone tablets in dead-zone communities like 28151000600?">Why block dead-zone tablets?</button>
+        <button class="q-chip" data-prompt="If we adjust the Mississippi grant budget to $1.4M, which communities stay funded and how does equity look?">Simulate $1.4M budget</button>
+        <button class="q-chip" data-prompt="Draft a concise 5-bullet executive grant memo for Mississippi leadership.">Draft executive memo</button>
       </div>
 
       <form class="chat-input-row" id="chat-form">
-        <input id="chat-input" class="chat-input" type="text" placeholder="Ask Atlas about MS tracts, BQML drivers, budgets, equity..." autocomplete="off" />
+        <input id="chat-input" class="chat-input" type="text" placeholder="Ask Atlas about Mississippi communities or budgets..." autocomplete="off" />
         <button id="chat-send" class="chat-send" type="submit">Send</button>
       </form>
     </aside>
@@ -1136,24 +909,62 @@
     const STATE = {
       budget: 2000000,
       tabletCap: 15,
+      statusFilter: 'ALL',
+      countyFilter: 'ALL',
+      bucketFilter: 'ALL',
       tracts: [],
       tractByGeoid: new Map(),
       fundedGeoids: new Set(),
-      allocation: null,
       equityAudit: null,
-      modelReport: null,
       selectedGeoid: '28151000600',
-      sessionId: 'gis-' + Math.random().toString(36).slice(2, 9),
-      pollEnabled: true,
+      sessionId: 'planner-' + Math.random().toString(36).slice(2, 9),
       theme: 'dark',
+      chatCollapsed: false,
       layersVisible: { tracts: true, clinics: true, closures: true },
     };
 
     const BUCKET_META = {
-      DEAD_ZONE_WIRELINE_PLUS_KIOSK: { label: 'Dead-Zone Wireline (No Tablets)', color: '#ef4444', badge: 'badge-red' },
-      WIRELINE_SUBSIDY_PLUS_LTE_BRIDGE: { label: 'Wireline Subsidy + LTE Bridge', color: '#f59e0b', badge: 'badge-amber' },
+      DEAD_ZONE_WIRELINE_PLUS_KIOSK: { label: 'Dead-Zone Wireline', color: '#ef4444', badge: 'badge-red' },
+      WIRELINE_SUBSIDY_PLUS_LTE_BRIDGE: { label: 'Wireline + LTE Bridge', color: '#f59e0b', badge: 'badge-amber' },
       LTE_TABLET_KITS_ONLY: { label: 'LTE Tablet Kits Only', color: '#818cf8', badge: 'badge-indigo' },
       NON_DIGITAL_OUTREACH_ONLY: { label: 'Non-Digital Outreach ($0)', color: '#64748b', badge: 'badge-slate' },
+    };
+
+    const DRIVER_LABELS = {
+      unserved_bsl_share: 'Unserved Broadband Locations',
+      fiber_bsl_share: 'Fiber Broadband Availability',
+      no_internet_share: 'Households Without Internet',
+      cellular_only_share: 'Cellular-Only Households',
+      no_device_share: 'Households Without Computer/Tablet',
+      poverty_rate: 'Household Poverty Rate',
+      no_vehicle_rate: 'Households Without a Vehicle',
+      uninsured_adults_pct: 'Uninsured Adults',
+      diabetes_pct: 'Diabetes Prevalence',
+      nearest_safety_net_km: 'Distance to Nearest Clinic',
+      nearest_closure_km: 'Distance to Recent Hospital Closure',
+      closed_facility_within_25km: 'Nearby Hospital Closure',
+      isp_provider_count: 'Local Internet Provider Choices',
+      rural_urban_context: 'Rural vs. Urban Setting',
+      total_population: 'Community Population',
+    };
+
+    const BASEMAPS = {
+      google_hybrid: {
+        url: 'https://mt{s}.google.com/vt/lyrs=y&x={x}&y={y}&z={z}',
+        opts: { subdomains: ['0', '1', '2', '3'], maxZoom: 20, attribution: '&copy; Google Maps' },
+      },
+      google_streets: {
+        url: 'https://mt{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}',
+        opts: { subdomains: ['0', '1', '2', '3'], maxZoom: 20, attribution: '&copy; Google Maps' },
+      },
+      google_terrain: {
+        url: 'https://mt{s}.google.com/vt/lyrs=p&x={x}&y={y}&z={z}',
+        opts: { subdomains: ['0', '1', '2', '3'], maxZoom: 20, attribution: '&copy; Google Maps' },
+      },
+      osm: {
+        url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+        opts: { maxZoom: 19, attribution: '&copy; OpenStreetMap' },
+      },
     };
 
     let map, tileLayer, tractsLayer, clinicsLayer, closuresLayer;
@@ -1166,20 +977,36 @@
     }
 
     function esc(str) {
-      return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;');
+      return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
-    function showError(msg) {
-      const el = document.getElementById('global-error');
-      if (!msg) { el.style.display = 'none'; return; }
-      el.textContent = msg;
-      el.style.display = 'block';
+    function friendlyDriver(key) {
+      if (!key) return '';
+      if (DRIVER_LABELS[key]) return DRIVER_LABELS[key];
+      return key.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
     }
 
-    // Simple safe markdown renderer for Atlas replies
+    function getStatusInfo(p) {
+      if (STATE.fundedGeoids.has(p.census_tract_geoid)) {
+        return { code: 'FUNDED', rank: 0, label: 'Funded', badge: 'badge-emerald' };
+      }
+      if (p.track2_grant_bucket === 'NON_DIGITAL_OUTREACH_ONLY') {
+        return { code: 'OUTREACH', rank: 2, label: 'Outreach Only', badge: 'badge-slate' };
+      }
+      return { code: 'QUEUE', rank: 1, label: 'In Queue', badge: 'badge-amber' };
+    }
+
+    function getFilteredFeatures() {
+      return STATE.tracts.filter(f => {
+        const p = f.properties;
+        const st = getStatusInfo(p);
+        if (STATE.statusFilter !== 'ALL' && st.code !== STATE.statusFilter) return false;
+        if (STATE.countyFilter !== 'ALL' && p.county_name !== STATE.countyFilter) return false;
+        if (STATE.bucketFilter !== 'ALL' && p.track2_grant_bucket !== STATE.bucketFilter) return false;
+        return true;
+      });
+    }
+
     function renderMarkdown(md) {
       const safe = esc(md || '');
       const lines = safe.split('\n');
@@ -1208,42 +1035,23 @@
       return html;
     }
     function formatInline(s) {
-      return s
-        .replace(/`([^`]+)`/g, '<code>$1</code>')
-        .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+      return s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/`([^`]+)`/g, '$1');
+    }
+
+    function showError(msg) {
+      const el = document.getElementById('global-error');
+      el.style.display = msg ? 'block' : 'none';
+      el.textContent = msg || '';
     }
 
     function initMap() {
-      map = L.map('ms-map', { zoomControl: true, preferCanvas: false }).setView([33.15, -90.45], 8);
+      map = L.map('ms-map', { zoomControl: true }).setView([33.15, -90.45], 8);
       setBasemap('google_hybrid');
       tractsLayer = L.layerGroup().addTo(map);
       clinicsLayer = L.layerGroup().addTo(map);
       closuresLayer = L.layerGroup().addTo(map);
       setTimeout(() => map.invalidateSize(), 250);
     }
-
-    const BASEMAPS = {
-      google_hybrid: {
-        url: 'https://mt{s}.google.com/vt/lyrs=y&x={x}&y={y}&z={z}',
-        opts: { subdomains: ['0', '1', '2', '3'], maxZoom: 20, attribution: '&copy; Google Maps' },
-      },
-      google_streets: {
-        url: 'https://mt{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}',
-        opts: { subdomains: ['0', '1', '2', '3'], maxZoom: 20, attribution: '&copy; Google Maps' },
-      },
-      google_terrain: {
-        url: 'https://mt{s}.google.com/vt/lyrs=p&x={x}&y={y}&z={z}',
-        opts: { subdomains: ['0', '1', '2', '3'], maxZoom: 20, attribution: '&copy; Google Maps' },
-      },
-      osm: {
-        url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-        opts: { maxZoom: 19, attribution: '&copy; OpenStreetMap contributors' },
-      },
-      esri_dark: {
-        url: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
-        opts: { maxZoom: 16, attribution: '&copy; Esri' },
-      },
-    };
 
     function setBasemap(key) {
       if (tileLayer) map.removeLayer(tileLayer);
@@ -1258,94 +1066,91 @@
       const isSelected = STATE.selectedGeoid === p.census_tract_geoid;
       return {
         fillColor: meta.color,
-        fillOpacity: isSelected ? 0.72 : (isFunded ? 0.52 : 0.28),
+        fillOpacity: isSelected ? 0.72 : (isFunded ? 0.54 : 0.30),
         color: isSelected ? '#ffffff' : (isFunded ? '#22d3ee' : '#334155'),
         weight: isSelected ? 3 : (isFunded ? 2 : 0.9),
       };
     }
 
-    function drawTractPolygons() {
+    function drawTractPolygons(autoFit = false) {
       tractsLayer.clearLayers();
-      if (!STATE.tracts.length) return;
+      const filtered = getFilteredFeatures();
+      document.getElementById('map-count-badge').textContent = `${filtered.length} of ${STATE.tracts.length} communities`;
+      if (!filtered.length) return;
+
       const geoLayer = L.geoJSON(
-        { type: 'FeatureCollection', features: STATE.tracts },
+        { type: 'FeatureCollection', features: filtered },
         {
           style: styleTract,
           onEachFeature: (feature, layer) => {
             const p = feature.properties;
             layer.on('mouseover', () => {
-              const funded = STATE.fundedGeoids.has(p.census_tract_geoid) ? 'FUNDED' : 'DEFERRED';
+              const st = getStatusInfo(p);
               document.getElementById('hover-hud').textContent =
-                `${p.county_name} · ${p.census_tract_geoid} · Gap +${p.predicted_gap_rf} pts · ${funded}`;
+                `${p.county_name} (${p.census_tract_geoid}) · ${st.label}`;
               if (p.census_tract_geoid !== STATE.selectedGeoid) {
                 layer.setStyle({ weight: 2.5, fillOpacity: 0.65 });
               }
             });
-            layer.on('mouseout', () => {
-              layer.setStyle(styleTract(feature));
-            });
-            layer.on('click', () => {
-              selectTract(p.census_tract_geoid, false);
-            });
+            layer.on('mouseout', () => layer.setStyle(styleTract(feature)));
+            layer.on('click', () => selectTract(p.census_tract_geoid, false));
           },
         }
       );
       geoLayer.addTo(tractsLayer);
+      if (autoFit) {
+        map.fitBounds(geoLayer.getBounds(), { padding: [24, 24] });
+        map.invalidateSize();
+      }
+    }
+
+    function applyGlobalFilters(autoFit = false) {
+      drawTractPolygons(autoFit);
+      renderTractsTable();
     }
 
     async function loadMapData() {
       try {
         const res = await fetch('/api/gis/map-data');
-        if (!res.ok) throw new Error('Failed to load Mississippi GIS layers');
+        if (!res.ok) throw new Error('Unable to load Mississippi map data');
         const data = await res.json();
         STATE.tracts = data.tracts.features || [];
         STATE.tractByGeoid.clear();
+        const counties = new Set();
         for (const f of STATE.tracts) {
           STATE.tractByGeoid.set(f.properties.census_tract_geoid, f);
+          if (f.properties.county_name) counties.add(f.properties.county_name);
         }
 
-        // Draw 90 Active Safety-Net Clinics
+        // Populate global county filter
+        const cSel = document.getElementById('county-filter');
+        cSel.innerHTML = '<option value="ALL">All Counties</option>' +
+          Array.from(counties).sort().map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+
         clinicsLayer.clearLayers();
         for (const c of (data.facilities || [])) {
           if (c.lat == null || c.lon == null) continue;
           L.circleMarker([c.lat, c.lon], {
-            radius: 4.5,
-            color: '#064e3b',
-            weight: 1,
-            fillColor: '#10b981',
-            fillOpacity: 0.9,
+            radius: 4.5, color: '#064e3b', weight: 1, fillColor: '#10b981', fillOpacity: 0.9,
           })
-            .bindPopup(`<strong>${esc(c.facility_name)}</strong><br/>${esc(c.facility_type)}<br/>${esc(c.city)}, ${esc(c.county_name)}<br/>HPSA Score: ${esc(c.hpsa_primary_care_score ?? 'N/A')}`)
+            .bindPopup(`<strong>${esc(c.facility_name)}</strong><br/>${esc(c.facility_type)}<br/>${esc(c.city)}, ${esc(c.county_name)}`)
             .addTo(clinicsLayer);
         }
 
-        // Draw 18 10-Yr Closures
         closuresLayer.clearLayers();
         for (const cl of (data.closures || [])) {
           if (cl.lat == null || cl.lon == null) continue;
           L.circleMarker([cl.lat, cl.lon], {
-            radius: 6,
-            color: '#ffffff',
-            weight: 1.5,
-            fillColor: '#ef4444',
-            fillOpacity: 0.95,
+            radius: 6, color: '#ffffff', weight: 1.5, fillColor: '#ef4444', fillOpacity: 0.95,
           })
-            .bindPopup(`<strong style="color:#dc2626">CLOSED (${esc(cl.closure_year)}): ${esc(cl.facility_name)}</strong><br/>${esc(cl.prior_facility_type)}<br/>${esc(cl.city)}, ${esc(cl.county_name)}<br/>Status: ${esc(cl.closure_reason_or_status)}`)
+            .bindPopup(`<strong style="color:#dc2626">Closed (${esc(cl.closure_year)}): ${esc(cl.facility_name)}</strong><br/>${esc(cl.city)}, ${esc(cl.county_name)}`)
             .addTo(closuresLayer);
         }
 
-        drawTractPolygons();
-        if (STATE.tracts.length) {
-          const boundsLayer = L.geoJSON({ type: 'FeatureCollection', features: STATE.tracts });
-          map.fitBounds(boundsLayer.getBounds(), { padding: [24, 24] });
-          map.invalidateSize();
-        }
-        document.getElementById('map-status').textContent =
-          `${STATE.tracts.length} Tracts · ${(data.facilities || []).length} Clinics · ${(data.closures || []).length} Closures`;
+        applyGlobalFilters(true);
         selectTract(STATE.selectedGeoid, false);
-        renderTractsTable();
       } catch (err) {
-        showError('GIS Map Error: ' + err.message);
+        showError('Map error: ' + err.message);
       }
     }
 
@@ -1354,76 +1159,39 @@
         showError('');
         const url = `/api/gis/allocate?budget_usd=${STATE.budget}&max_tablet_tracts=${STATE.tabletCap}`;
         const res = await fetch(url);
-        if (!res.ok) throw new Error('Allocation API error ' + res.status);
+        if (!res.ok) throw new Error('Unable to update budget plan');
         const data = await res.json();
-        STATE.allocation = data.allocation;
         STATE.equityAudit = data.equity_audit;
         STATE.fundedGeoids = new Set((data.allocation.funded_tracts || []).map(t => t.census_tract_geoid));
 
-        // Update KPIs
         const a = data.allocation;
         const utilPct = a.total_budget_usd > 0 ? Math.round((a.allocated_usd / a.total_budget_usd) * 100) : 0;
         document.getElementById('kpi-allocated').textContent = fmtUsd(a.allocated_usd);
-        document.getElementById('kpi-util-pct').textContent = `${utilPct}% of ${fmtUsd(a.total_budget_usd)}`;
+        document.getElementById('kpi-util-pct').textContent = `${utilPct}% used`;
         document.getElementById('kpi-util-bar').style.width = `${Math.min(100, utilPct)}%`;
         document.getElementById('kpi-tracts').textContent = `${a.funded_tract_count}`;
         const ruralCount = (a.funded_tracts || []).filter(t => t.rural_urban_context === 'Rural').length;
         document.getElementById('kpi-tracts-sub').textContent = `${ruralCount} Rural · ${a.funded_tract_count - ruralCount} Urban`;
         document.getElementById('kpi-bsls').textContent = Number(a.total_wireline_bsls || 0).toLocaleString();
         document.getElementById('kpi-tablets').textContent = Number(a.total_lte_tablet_kits || 0).toLocaleString();
-        document.getElementById('kpi-tablets-sub').textContent = `${a.tablet_tracts_funded} tablet tracts · Kiosks: ${a.kiosks_funded}`;
+        document.getElementById('kpi-tablets-sub').textContent = `${a.tablet_tracts_funded} communities receiving kits`;
         document.getElementById('kpi-blocks').textContent = `${a.dead_zone_tablet_blocks_enforced}`;
-
         document.getElementById('chat-ctx-budget').textContent = '$' + Number(STATE.budget).toLocaleString();
 
-        drawTractPolygons();
+        applyGlobalFilters(false);
         renderSelectedTract();
-        renderTractsTable();
         renderEquityAudit();
-        loadTelemetry();
+        loadActivity();
       } catch (err) {
-        showError('Allocation Error: ' + err.message);
+        showError('Budget update error: ' + err.message);
       }
-    }
-
-    async function loadModelReport() {
-      try {
-        const res = await fetch('/api/gis/model-report');
-        if (!res.ok) return;
-        const data = await res.json();
-        STATE.modelReport = data;
-        const models = data.models || [];
-        const rf = models.find(m => m.model.includes('rf'));
-        const lin = models.find(m => m.model.includes('linear'));
-        if (rf && lin) {
-          document.getElementById('kpi-r2').textContent = `${rf.holdout_r2} / ${lin.holdout_r2}`;
-          document.getElementById('kpi-r2-sub').textContent = `RF MAE ${rf.mae_pct_pts} · Lin MAE ${lin.mae_pct_pts}`;
-        }
-        const box = document.getElementById('model-report-box');
-        box.innerHTML = `
-          <table>
-            <thead><tr><th>BQML Model</th><th>Holdout R²</th><th>MAE</th><th>RMSE</th></tr></thead>
-            <tbody>
-              ${models.map(m => `
-                <tr>
-                  <td style="font-family:var(--font-mono);font-size:11px;">${esc(m.model)}</td>
-                  <td style="font-family:var(--font-mono);font-weight:700;color:var(--accent-cyan);">${esc(m.holdout_r2)}</td>
-                  <td style="font-family:var(--font-mono);">${esc(m.mae_pct_pts)}</td>
-                  <td style="font-family:var(--font-mono);">${esc(m.rmse_pct_pts)}</td>
-                </tr>`).join('')}
-            </tbody>
-          </table>`;
-      } catch (_) {}
     }
 
     function selectTract(geoid, zoomTo = true) {
       if (!STATE.tractByGeoid.has(geoid)) return;
       STATE.selectedGeoid = geoid;
       document.getElementById('chat-ctx-tract').textContent = geoid;
-      document.querySelectorAll('.proof-btn').forEach(b => {
-        b.classList.toggle('selected', b.dataset.geoid === geoid);
-      });
-      drawTractPolygons();
+      drawTractPolygons(false);
       renderSelectedTract();
       renderTractsTable();
 
@@ -1439,39 +1207,37 @@
       if (!feat) return;
       const p = feat.properties;
       const meta = BUCKET_META[p.track2_grant_bucket] || { label: p.track2_grant_bucket, badge: 'badge-slate' };
-      const isFunded = STATE.fundedGeoids.has(p.census_tract_geoid);
+      const st = getStatusInfo(p);
 
       document.getElementById('sel-title').textContent = `${p.county_name} County`;
       document.getElementById('sel-geoid').textContent = p.census_tract_geoid;
-      const fundEl = document.getElementById('sel-funded');
-      fundEl.textContent = isFunded ? 'FUNDED IN PLAN' : (p.track2_grant_bucket === 'NON_DIGITAL_OUTREACH_ONLY' ? '$0 DIGITAL' : 'DEFERRED');
-      fundEl.className = 'badge ' + (isFunded ? 'badge-emerald' : 'badge-slate');
+      const stEl = document.getElementById('sel-status');
+      stEl.textContent = st.label;
+      stEl.className = 'badge ' + st.badge;
 
-      document.getElementById('sel-bucket-row').innerHTML = `
+      document.getElementById('sel-tags').innerHTML = `
         <span class="badge ${meta.badge}">${esc(meta.label)}</span>
         <span class="badge badge-slate">${esc(p.rural_urban_context)}</span>
         <span class="badge badge-cyan">Est. Grant: ${fmtUsd(p.estimated_grant_cost_usd)}</span>
       `;
 
       const gEl = document.getElementById('sel-guardrail');
-      const gText = p.anti_waste_guardrail || 'Standard Track 2 allocation guardrail active.';
-      gEl.className = 'guardrail-box ' + (
+      gEl.className = 'callout ' + (
         p.track2_grant_bucket === 'DEAD_ZONE_WIRELINE_PLUS_KIOSK' ? 'danger' :
         p.track2_grant_bucket === 'NON_DIGITAL_OUTREACH_ONLY' ? 'ok' : ''
       );
-      gEl.innerHTML = `<strong style="font-family:var(--font-mono);font-size:11px;">ANTI-WASTE GUARDRAIL:</strong> ${esc(gText)}`;
+      gEl.innerHTML = `<strong>Recommendation Guidance:</strong> ${esc(p.anti_waste_guardrail || 'Eligible for Track 2 funding.')}`;
 
       document.getElementById('sel-metrics').innerHTML = `
-        <div class="metric-cell"><div class="m-lbl">Unserved BSLs [M]</div><div class="m-val">${esc(p.unserved_bsl_pct)}% (${esc(p.unserved_bsl_under_25_3_count)})</div></div>
-        <div class="metric-cell"><div class="m-lbl">Fiber Coverage [M]</div><div class="m-val">${esc(p.fiber_bsl_pct)}% (${esc(p.isp_provider_count)} ISPs)</div></div>
-        <div class="metric-cell"><div class="m-lbl">No Internet HH</div><div class="m-val">${esc(p.no_internet_pct)}%</div></div>
-        <div class="metric-cell"><div class="m-lbl">Cellular-Only HH</div><div class="m-val">${esc(p.cellular_only_pct)}%</div></div>
-        <div class="metric-cell"><div class="m-lbl">No Device HH</div><div class="m-val">${esc(p.no_device_pct)}% (${esc(p.hh_no_computing_device_count)})</div></div>
+        <div class="metric-cell"><div class="m-lbl">Unserved Homes</div><div class="m-val">${esc(p.unserved_bsl_pct)}%</div></div>
+        <div class="metric-cell"><div class="m-lbl">Fiber Coverage</div><div class="m-val">${esc(p.fiber_bsl_pct)}%</div></div>
+        <div class="metric-cell"><div class="m-lbl">No Internet</div><div class="m-val">${esc(p.no_internet_pct)}%</div></div>
+        <div class="metric-cell"><div class="m-lbl">Cellular-Only</div><div class="m-val">${esc(p.cellular_only_pct)}%</div></div>
+        <div class="metric-cell"><div class="m-lbl">No Computer/Tablet</div><div class="m-val">${esc(p.no_device_pct)}%</div></div>
         <div class="metric-cell"><div class="m-lbl">Poverty / No Car</div><div class="m-val">${esc(p.poverty_pct)}% / ${esc(p.no_vehicle_pct)}%</div></div>
       `;
 
-      // Drivers
-      document.getElementById('sel-gap-badge').textContent = `RF +${p.predicted_gap_rf} pts (Actual ${p.actual_checkup_gap_pts >= 0 ? '+' : ''}${p.actual_checkup_gap_pts})`;
+      document.getElementById('sel-gap-badge').textContent = `Checkup Gap: +${p.predicted_gap_rf} pts`;
       const drivers = [
         { name: p.top_driver_1, val: Number(p.attribution_1 || 0) },
         { name: p.top_driver_2, val: Number(p.attribution_2 || 0) },
@@ -1481,47 +1247,48 @@
 
       document.getElementById('sel-drivers').innerHTML = drivers.map(d => {
         const pct = Math.min(100, Math.round((Math.abs(d.val) / maxAbs) * 100));
-        const sign = d.val >= 0 ? '+' : '';
+        const impact = d.val >= 0 ? 'Increases Care Gap' : 'Reduces Care Gap';
         return `
           <div class="driver-row">
             <div class="driver-head">
-              <span>${esc(d.name)}</span>
-              <span style="color:${d.val >= 0 ? '#f87171' : '#34d399'};font-weight:700;">${sign}${d.val.toFixed(3)} pts</span>
+              <span>${esc(friendlyDriver(d.name))}</span>
+              <span style="font-size:11.5px;color:${d.val >= 0 ? '#f87171' : '#34d399'};font-weight:600;">${impact}</span>
             </div>
             <div class="driver-track">
-              <div class="${d.val >= 0 ? 'driver-fill-pos' : 'driver-fill-neg'}" style="width:${pct}%"></div>
+              <div class="${d.val >= 0 ? 'driver-pos' : 'driver-neg'}" style="width:${pct}%"></div>
             </div>
           </div>`;
       }).join('');
 
       document.getElementById('sel-access-notes').innerHTML = `
-        <div>🏥 <strong>Nearest Safety-Net Clinic:</strong> ${esc(p.nearest_safety_net_name)} (${esc(p.nearest_safety_net_km)} km)</div>
-        <div style="margin-top:3px;">🚨 <strong>Nearest 10-Yr Closure:</strong> ${esc(p.nearest_closed_facility_name || 'None within range')} (${esc(p.nearest_closure_km)} km)</div>
-        <div style="margin-top:3px;">📦 <strong>Track 2 Units:</strong> ${Number(p.funded_wireline_bsls || 0).toLocaleString()} Wireline BSLs · ${Number(p.funded_lte_tablet_kits || 0).toLocaleString()} LTE Tablet Kits</div>
+        <div><strong>Nearest Active Clinic:</strong> ${esc(p.nearest_safety_net_name)} (${esc(p.nearest_safety_net_km)} km)</div>
+        <div style="margin-top:3px;"><strong>Nearest Recent Closure:</strong> ${esc(p.nearest_closed_facility_name || 'None nearby')} (${esc(p.nearest_closure_km)} km)</div>
+        <div style="margin-top:3px;"><strong>Proposed Units:</strong> ${Number(p.funded_wireline_bsls || 0).toLocaleString()} wireline connections · ${Number(p.funded_lte_tablet_kits || 0).toLocaleString()} LTE tablet kits</div>
       `;
     }
 
     function renderTractsTable() {
-      const filter = document.getElementById('bucket-filter').value;
-      const rows = STATE.tracts
+      const rows = getFilteredFeatures()
         .map(f => f.properties)
-        .filter(p => {
-          if (filter === 'ALL') return true;
-          if (filter === 'FUNDED') return STATE.fundedGeoids.has(p.census_tract_geoid);
-          return p.track2_grant_bucket === filter;
+        .sort((a, b) => {
+          const sa = getStatusInfo(a).rank;
+          const sb = getStatusInfo(b).rank;
+          if (sa !== sb) return sa - sb; // Primary sort: Funded -> In Queue -> Outreach Only
+          return Number(b.track2_priority_score || 0) - Number(a.track2_priority_score || 0);
         });
+
+      document.getElementById('table-match-count').textContent = `Showing ${rows.length} communities`;
 
       const tbody = document.getElementById('tracts-tbody');
       tbody.innerHTML = rows.map(p => {
-        const funded = STATE.fundedGeoids.has(p.census_tract_geoid);
+        const st = getStatusInfo(p);
         const meta = BUCKET_META[p.track2_grant_bucket] || { label: p.track2_grant_bucket, badge: 'badge-slate' };
         return `
           <tr class="${p.census_tract_geoid === STATE.selectedGeoid ? 'active-row' : ''}" data-geoid="${esc(p.census_tract_geoid)}">
-            <td><span class="badge ${funded ? 'badge-emerald' : 'badge-slate'}">${funded ? 'FUNDED' : 'QUEUE'}</span></td>
+            <td><span class="badge ${st.badge}">${esc(st.label)}</span></td>
+            <td><strong>${esc(p.county_name)}</strong></td>
             <td style="font-family:var(--font-mono);font-size:11.5px;">${esc(p.census_tract_geoid)}</td>
-            <td>${esc(p.county_name)}</td>
             <td>${esc(p.rural_urban_context)}</td>
-            <td style="font-family:var(--font-mono);font-weight:700;">+${esc(p.predicted_gap_rf)}</td>
             <td><span class="badge ${meta.badge}">${esc(meta.label)}</span></td>
             <td style="font-family:var(--font-mono);">${Number(p.funded_wireline_bsls || 0).toLocaleString()}</td>
             <td style="font-family:var(--font-mono);">${Number(p.funded_lte_tablet_kits || 0).toLocaleString()}</td>
@@ -1538,19 +1305,19 @@
       const box = document.getElementById('audit-bars');
       const audit = STATE.equityAudit;
       if (!audit || !audit.comparison || audit.comparison.length < 2) {
-        box.innerHTML = `<div style="color:var(--text-secondary);font-size:12px;">${esc(audit?.unavailable_reason || 'Equity audit unavailable for current selection.')}</div>`;
+        box.innerHTML = '<div style="color:var(--text-secondary);">Increase the grant budget to view community equity comparisons.</div>';
         return;
       }
       const base = audit.comparison.find(r => r.group_label.includes('Baseline')) || audit.comparison[0];
       const cohort = audit.comparison.find(r => r.group_label.includes('Prioritized')) || audit.comparison[1];
-      document.getElementById('audit-cohort-count').textContent = `Funded: ${cohort.tracts} vs Baseline: ${base.tracts}`;
+      document.getElementById('audit-cohort-count').textContent = `Funded: ${cohort.tracts} of ${base.tracts} tracts`;
 
       const metrics = [
-        { label: 'Rural Tracts (%)', key: 'rural_tract_pct' },
-        { label: 'Poverty Rate (%)', key: 'avg_poverty_pct' },
-        { label: 'Zero-Vehicle Households (%)', key: 'avg_zero_vehicle_pct' },
-        { label: 'Post-Output Audit: Black Share (%)', key: 'avg_black_pct' },
-        { label: 'Post-Output Audit: Hispanic Share (%)', key: 'avg_hispanic_pct' },
+        { label: 'Rural Communities', key: 'rural_tract_pct' },
+        { label: 'Poverty Rate', key: 'avg_poverty_pct' },
+        { label: 'Households Without a Vehicle', key: 'avg_zero_vehicle_pct' },
+        { label: 'Black Residents Share', key: 'avg_black_pct' },
+        { label: 'Hispanic Residents Share', key: 'avg_hispanic_pct' },
       ];
 
       box.innerHTML = metrics.map(m => {
@@ -1562,63 +1329,75 @@
           <div class="audit-metric">
             <div class="audit-metric-head">
               <span>${esc(m.label)}</span>
-              <span style="font-family:var(--font-mono);font-size:11px;color:${Number(delta) >= 0 ? 'var(--accent-emerald)' : 'var(--text-secondary)'};">${sign}${delta} pts vs baseline</span>
+              <span style="font-family:var(--font-mono);font-size:11.5px;color:${Number(delta) >= 0 ? 'var(--emerald)' : 'var(--text-secondary)'};">${sign}${delta} pts vs baseline</span>
             </div>
-            <div class="dual-bar">
-              <div class="bar-line">
-                <span style="width:58px;color:var(--accent-cyan);">Funded</span>
-                <div class="bar-bg"><div class="bar-cohort" style="width:${Math.min(100, cv)}%"></div></div>
-                <span style="width:42px;text-align:right;">${cv.toFixed(1)}%</span>
-              </div>
-              <div class="bar-line">
-                <span style="width:58px;color:var(--text-muted);">Baseline</span>
-                <div class="bar-bg"><div class="bar-base" style="width:${Math.min(100, bv)}%"></div></div>
-                <span style="width:42px;text-align:right;">${bv.toFixed(1)}%</span>
-              </div>
+            <div class="bar-line">
+              <span style="width:58px;color:var(--accent);">Funded</span>
+              <div class="bar-bg"><div class="bar-cohort" style="width:${Math.min(100, cv)}%"></div></div>
+              <span style="width:44px;text-align:right;">${cv.toFixed(1)}%</span>
+            </div>
+            <div class="bar-line">
+              <span style="width:58px;color:var(--text-muted);">Baseline</span>
+              <div class="bar-bg"><div class="bar-base" style="width:${Math.min(100, bv)}%"></div></div>
+              <span style="width:44px;text-align:right;">${bv.toFixed(1)}%</span>
             </div>
           </div>`;
       }).join('');
     }
 
-    async function loadTelemetry() {
+    function sanitizeActivity(ev) {
+      const mapTitle = {
+        GIS_SYNC: 'Mississippi Map Refreshed',
+        ALLOCATION: ev.title,
+        EQUITY_AUDIT: 'Community Equity Check Updated',
+        AGENT_CHAT: 'Atlas Assistant Replied',
+        GUARDRAIL: 'Safety Check Triggered',
+      };
+      const t = ev.type || 'SYSTEM';
+      if (!mapTitle[t]) return null;
+      return {
+        time: ev.timestamp || '',
+        title: mapTitle[t],
+        detail: (ev.detail || '').replace(/m_ms_track2_\w+|v_ms_track2_\w+|t_ms_track2_\w+|audit_\*/g, 'Mississippi grant data'),
+      };
+    }
+
+    async function loadActivity() {
       try {
         const res = await fetch('/api/gis/telemetry');
         if (!res.ok) return;
         const data = await res.json();
-        document.getElementById('rev-badge').textContent = (data.revision || 'LIVE').toUpperCase();
-        document.getElementById('live-count').textContent = (data.events || []).length;
-
-        document.getElementById('guardrails-pills').innerHTML = (data.guardrails_active || [])
-          .map(g => `<span class="badge badge-emerald">🛡️ ${esc(g)}</span>`).join('');
-
-        const list = document.getElementById('telemetry-list');
-        if (!data.events || !data.events.length) {
-          list.innerHTML = '<div style="color:var(--text-secondary);font-size:12px;">No events recorded yet.</div>';
+        const items = (data.events || []).map(sanitizeActivity).filter(Boolean).slice(0, 15);
+        const list = document.getElementById('activity-list');
+        if (!items.length) {
+          list.innerHTML = '<div style="color:var(--text-secondary);">No recent activity yet.</div>';
           return;
         }
-        list.innerHTML = data.events.map(ev => {
-          const ts = ev.timestamp || '';
-          const cat = ev.type || ev.category || 'SYSTEM';
-          return `
-            <div class="telemetry-item">
-              <div class="t-time">${esc(ts)}</div>
-              <div class="t-cat cat-${esc(cat)}">${esc(cat)}</div>
-              <div>
-                <div style="font-weight:600;color:var(--text-primary);">${esc(ev.title)}</div>
-                <div style="font-size:11.5px;color:var(--text-secondary);">${esc(ev.detail)}</div>
-              </div>
-              <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);">
-                ${ev.latency_ms != null ? ev.latency_ms + ' ms' : esc(ev.severity)}
-              </div>
-            </div>`;
-        }).join('');
+        list.innerHTML = items.map(it => `
+          <div class="activity-item">
+            <span style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);">${esc(it.time)}</span>
+            <div>
+              <div style="font-weight:600;">${esc(it.title)}</div>
+              <div style="font-size:12px;color:var(--text-secondary);">${esc(it.detail)}</div>
+            </div>
+            <span class="badge badge-emerald">Done</span>
+          </div>`).join('');
       } catch (_) {}
     }
 
-    // Chatbot integration
+    function setChatCollapsed(collapsed) {
+      STATE.chatCollapsed = collapsed;
+      document.getElementById('workspace').classList.toggle('chat-collapsed', collapsed);
+      const btn = document.getElementById('toggle-chat-btn');
+      btn.textContent = collapsed ? 'Open Atlas Assistant' : 'Hide Assistant';
+      setTimeout(() => map && map.invalidateSize(), 220);
+    }
+
     async function sendChat(text) {
       const msg = text.trim();
       if (!msg) return;
+      if (STATE.chatCollapsed) setChatCollapsed(false);
+
       const box = document.getElementById('chat-messages');
       const input = document.getElementById('chat-input');
       const btn = document.getElementById('chat-send');
@@ -1630,7 +1409,7 @@
 
       const loadDiv = document.createElement('div');
       loadDiv.className = 'msg msg-bot';
-      loadDiv.innerHTML = '<span class="loading-dots" style="font-family:var(--font-mono);font-size:11.5px;color:var(--accent-cyan);">Atlas is querying BigQuery ML &amp; running guardrails</span>';
+      loadDiv.innerHTML = '<span style="color:var(--accent);font-size:12.5px;">Atlas is reviewing Mississippi grant data...</span>';
       box.appendChild(loadDiv);
       box.scrollTop = box.scrollHeight;
 
@@ -1649,20 +1428,12 @@
             budget_usd: STATE.budget,
           }),
         });
-        if (!res.ok) throw new Error('Agent HTTP ' + res.status);
+        if (!res.ok) throw new Error('Unable to reach assistant');
         const data = await res.json();
-        const toolsHtml = (data.tools_called || []).length
-          ? data.tools_called.map(t => `<span class="badge badge-cyan">${esc(t)}</span>`).join('')
-          : '<span class="badge badge-slate">direct / guardrail</span>';
-        loadDiv.innerHTML = `
-          <div>${renderMarkdown(data.reply)}</div>
-          <div class="msg-meta">
-            ${toolsHtml}
-            <span>⏱ ${esc(data.latency_ms)} ms</span>
-          </div>`;
-        loadTelemetry();
+        loadDiv.innerHTML = renderMarkdown(data.reply);
+        loadActivity();
       } catch (err) {
-        loadDiv.innerHTML = `<span style="color:#f87171;">Error reaching Atlas: ${esc(err.message)}</span>`;
+        loadDiv.innerHTML = `<span style="color:#f87171;">${esc(err.message)}</span>`;
       } finally {
         input.disabled = false;
         btn.disabled = false;
@@ -1671,15 +1442,12 @@
       }
     }
 
-    // Event Wiring
     document.addEventListener('DOMContentLoaded', () => {
       initMap();
       loadMapData();
       loadAllocation();
-      loadModelReport();
-      loadTelemetry();
 
-      // Budget slider & presets
+      // Budget controls
       let budgetTimer = null;
       const slider = document.getElementById('budget-slider');
       const display = document.getElementById('budget-display');
@@ -1709,18 +1477,35 @@
         loadAllocation();
       });
 
-      // Theme toggle & Basemap selector
-      document.getElementById('theme-toggle').addEventListener('click', (e) => {
-        STATE.theme = STATE.theme === 'dark' ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-theme', STATE.theme);
-        e.target.textContent = STATE.theme === 'dark' ? 'Light Mode' : 'Dark Mode';
+      // Unified top filters
+      document.getElementById('status-filter').addEventListener('change', (e) => {
+        STATE.statusFilter = e.target.value;
+        applyGlobalFilters(true);
+      });
+      document.getElementById('county-filter').addEventListener('change', (e) => {
+        STATE.countyFilter = e.target.value;
+        applyGlobalFilters(true);
+      });
+      document.getElementById('bucket-filter').addEventListener('change', (e) => {
+        STATE.bucketFilter = e.target.value;
+        applyGlobalFilters(true);
       });
       document.getElementById('basemap-select').addEventListener('change', (e) => {
         setBasemap(e.target.value);
       });
 
-      // Map layer toggles
-      const bindToggle = (id, key, getLayer) => {
+      document.getElementById('reset-filters-btn').addEventListener('click', () => {
+        STATE.statusFilter = 'ALL';
+        STATE.countyFilter = 'ALL';
+        STATE.bucketFilter = 'ALL';
+        document.getElementById('status-filter').value = 'ALL';
+        document.getElementById('county-filter').value = 'ALL';
+        document.getElementById('bucket-filter').value = 'ALL';
+        applyGlobalFilters(true);
+      });
+
+      // Layer toggles
+      const bindLayer = (id, key, getLayer) => {
         document.getElementById(id).addEventListener('click', (e) => {
           STATE.layersVisible[key] = !STATE.layersVisible[key];
           e.currentTarget.classList.toggle('off', !STATE.layersVisible[key]);
@@ -1728,18 +1513,20 @@
           else map.removeLayer(getLayer());
         });
       };
-      bindToggle('toggle-tracts', 'tracts', () => tractsLayer);
-      bindToggle('toggle-clinics', 'clinics', () => clinicsLayer);
-      bindToggle('toggle-closures', 'closures', () => closuresLayer);
+      bindLayer('toggle-tracts', 'tracts', () => tractsLayer);
+      bindLayer('toggle-clinics', 'clinics', () => clinicsLayer);
+      bindLayer('toggle-closures', 'closures', () => closuresLayer);
 
-      document.getElementById('reset-map-btn').addEventListener('click', () => {
-        map.setView([33.15, -90.45], 8);
-      });
+      document.getElementById('reset-map-btn').addEventListener('click', () => applyGlobalFilters(true));
 
-      // Proof tract buttons
-      document.querySelectorAll('.proof-btn').forEach(btn => {
-        btn.addEventListener('click', () => selectTract(btn.dataset.geoid, true));
+      // Theme & Collapsible Assistant
+      document.getElementById('theme-toggle').addEventListener('click', (e) => {
+        STATE.theme = STATE.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', STATE.theme);
+        e.target.textContent = STATE.theme === 'dark' ? 'Light Mode' : 'Dark Mode';
       });
+      document.getElementById('toggle-chat-btn').addEventListener('click', () => setChatCollapsed(!STATE.chatCollapsed));
+      document.getElementById('collapse-chat-btn').addEventListener('click', () => setChatCollapsed(true));
 
       // Tabs
       document.querySelectorAll('.tab-btn').forEach(btn => {
@@ -1748,26 +1535,17 @@
           document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
           btn.classList.add('active');
           document.getElementById(btn.dataset.tab).classList.add('active');
-          if (btn.dataset.tab === 'tab-live') loadTelemetry();
+          if (btn.dataset.tab === 'tab-live') loadActivity();
         });
       });
 
-      document.getElementById('bucket-filter').addEventListener('change', renderTractsTable);
-
       document.getElementById('ask-selected-btn').addEventListener('click', () => {
-        sendChat(`Explain the BQML drivers, anti-waste guardrail, and exact Track 2 recommendation for tract ${STATE.selectedGeoid}.`);
+        sendChat(`Explain the key barriers and recommended grant action for community ${STATE.selectedGeoid} in plain language.`);
       });
+      document.getElementById('refresh-activity-btn').addEventListener('click', loadActivity);
+      setInterval(loadActivity, 8000);
 
-      // Telemetry controls
-      document.getElementById('refresh-telemetry-btn').addEventListener('click', loadTelemetry);
-      document.getElementById('toggle-poll-btn').addEventListener('click', (e) => {
-        STATE.pollEnabled = !STATE.pollEnabled;
-        e.target.classList.toggle('active', STATE.pollEnabled);
-        e.target.textContent = STATE.pollEnabled ? 'Auto-Track: ON (5s)' : 'Auto-Track: PAUSED';
-      });
-      setInterval(() => { if (STATE.pollEnabled) loadTelemetry(); }, 5000);
-
-      // Chat form & quick prompts
+      // Chat form
       document.getElementById('chat-form').addEventListener('submit', (e) => {
         e.preventDefault();
         sendChat(document.getElementById('chat-input').value);
@@ -1776,9 +1554,9 @@
         chip.addEventListener('click', () => sendChat(chip.dataset.prompt));
       });
       document.getElementById('clear-chat-btn').addEventListener('click', () => {
-        STATE.sessionId = 'gis-' + Math.random().toString(36).slice(2, 9);
+        STATE.sessionId = 'planner-' + Math.random().toString(36).slice(2, 9);
         document.getElementById('chat-messages').innerHTML =
-          '<div class="msg msg-bot">Started a fresh Atlas planning session. Ask anything about Mississippi Track 2 grants.</div>';
+          '<div class="msg msg-bot">Started a new conversation. Ask anything about Mississippi communities or grant budgets.</div>';
       });
     });
   </script>
